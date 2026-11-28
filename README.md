@@ -13,6 +13,11 @@ File: `days-of-the-week.html`
 
 No internet is needed. If the computer is online, it uses a rounder, friendlier Punjabi font. Offline it uses the computer's own Punjabi font, and everything still works.
 
+### On a phone or tablet
+- Turn the phone sideways (landscape). In portrait the slide is very small, so the page asks you to rotate.
+- **Android (Chrome):** tap the square full-screen button at the top right. The browser bars disappear and the screen stays in landscape.
+- **iPhone:** web pages can't go fully full screen on iPhone, so the full-screen button is hidden there. Turning the phone sideways still gives a good view.
+
 ### Moving through the slides
 - Big yellow arrows at the bottom, or the **→ / ←** keys.
 - A presentation clicker works too (it sends Page Down / Page Up).

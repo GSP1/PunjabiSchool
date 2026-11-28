@@ -38,7 +38,8 @@ body.no-tr .tr{display:none!important}
 #fx{z-index:50}
 
 /* ---------- stage ---------- */
-#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--scale,.5));transform-origin:center}
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--scale,.2));transform-origin:center}
 .topbar{position:absolute;top:22px;left:32px;right:32px;height:64px;display:flex;justify-content:space-between;align-items:center;z-index:5}
 .brand{font-size:24px;font-weight:600;color:var(--ink-soft);letter-spacing:.01em;display:flex;gap:12px;align-items:center}
 .brand b{color:var(--ink);font-weight:700}
@@ -300,6 +301,14 @@ body.no-tr .tr{display:none!important}
 .keys kbd{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:#fff;border:1px solid var(--panel-line);border-bottom-width:3px;border-radius:6px;padding:1px 8px;color:var(--panel-ink)}
 .pbtn{padding:10px 18px;border-radius:12px;background:var(--panel-ink);color:#fff;font-weight:700;font-size:16px}
 
+#rotate{position:fixed;inset:0;z-index:90;background:var(--sky-top);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.rot-card{max-width:340px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rot-card svg{width:120px;height:120px}
+.rot-phone{transform-box:fill-box;transform-origin:center;animation:rotPhone 2.4s ease-in-out infinite}
+@keyframes rotPhone{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.rot-pa{font-size:30px;font-weight:800;margin:8px 0 0;line-height:1.4}
+.rot-card p{margin:0;font-size:18px;color:var(--ink-soft);line-height:1.4}
+#rot-ok{margin-top:18px;padding:10px 20px;border-radius:24px;border:2px solid var(--glass-line);background:var(--glass);font-size:16px;font-weight:600}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
 }
@@ -307,7 +316,7 @@ body.no-tr .tr{display:none!important}
 </head>
 <body>
 <div id="sky"><canvas id="stars"></canvas></div>
-<div id="stage" aria-label="Punjabi days of the week lesson">
+<div id="viewport"><div id="stage" aria-label="Punjabi days of the week lesson">
   <div id="slides"></div>
   <div class="topbar">
     <div class="brand"><b>ਗੁਰੂ ਨਾਨਕ ਪੰਜਾਬੀ ਸਕੂਲ</b><span class="en">Year R</span></div>
@@ -323,8 +332,16 @@ body.no-tr .tr{display:none!important}
     <div class="dots" id="dots"></div>
     <button class="navbtn" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
-</div>
+</div></div>
 <canvas id="fx"></canvas>
+<div id="rotate" hidden>
+  <div class="rot-card">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g class="rot-phone"><rect x="38" y="14" width="44" height="80" rx="9" fill="none" stroke="#FFC83D" stroke-width="6"/><circle cx="60" cy="83" r="4" fill="#FFC83D"/></g><path d="M22 96 A44 44 0 0 1 16 60" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M10 66 L16 56 L24 65" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p class="rot-pa">ਫ਼ੋਨ ਨੂੰ ਟੇਢਾ ਕਰੋ</p>
+    <p>Turn your phone sideways to see the whole slide.</p>
+    <button id="rot-ok">Continue anyway</button>
+  </div>
+</div>
 
 <div id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="panel-title">
   <div class="pcard">
@@ -1070,11 +1087,14 @@ function go(i){
 /* ---- fit stage to window ---- */
 const stage = document.getElementById('stage');
 function fit(){
-  const m = document.fullscreenElement ? 0 : (innerWidth < 700 ? 8 : 16);
+  const m = document.fullscreenElement ? 0 : (Math.min(innerWidth, innerHeight) < 500 ? 4 : 16);
   const s = Math.min((innerWidth - 2 * m) / 1600, (innerHeight - 2 * m) / 900);
   stage.style.setProperty('--scale', Math.max(.1, s));
   sizeCanvases();
+  const rot = document.getElementById('rotate');
+  if (rot) rot.hidden = rotDismissed || !(innerHeight > innerWidth && innerWidth < 700);
 }
+let rotDismissed = false;
 
 /* ---- controls ---- */
 const btnSound = document.getElementById('btn-sound');
@@ -1083,9 +1103,12 @@ function toggleMute(){ S.muted = !S.muted; if (S.muted) Voice.stop(); saveSettin
 function toggleFull(){
   try{
     if (document.fullscreenElement) document.exitFullscreen();
-    else (document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen() : Promise.reject()).catch(() => {});
+    else (document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen() : Promise.reject())
+      .then(() => { try{ screen.orientation.lock('landscape').catch(() => {}); }catch(e){} })
+      .catch(() => {});
   }catch(e){}
 }
+if (!document.fullscreenEnabled) document.getElementById('btn-full').hidden = true;
 btnSound.addEventListener('click', toggleMute);
 document.getElementById('btn-full').addEventListener('click', toggleFull);
 document.getElementById('prev').addEventListener('click', () => go(cur - 1));
@@ -1179,6 +1202,7 @@ function renderRecList(){
 /* =====================================================================
    10. START
    ===================================================================== */
+document.getElementById('rot-ok').addEventListener('click', () => { rotDismissed = true; fit(); });
 applyView(); soundIcon(); showStars(); fit(); buildSlides();
 Voice.init(); Rec.load();
 requestAnimationFrame(drawSky);
