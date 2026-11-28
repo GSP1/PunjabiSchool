@@ -22,12 +22,12 @@ No internet is needed. If the computer is online, it uses a rounder, friendlier 
 ### What is in the lesson (16 slides)
 | # | Slide | What the children do |
 |---|-------|----------------------|
-| 1 | ਹਫ਼ਤੇ ਦੇ ਦਿਨ | Planets orbit a rocket. Tap a planet to hear its day. Press ਚੱਲੋ! to blast off. |
+| 1 | ਹਫ਼ਤੇ ਦੇ ਦਿਨ | The seven day cards circle a big ੭ ਦਿਨ. Tap a card to hear its day. Press ਚੱਲੋ! to start. |
 | 2 | ਹਫ਼ਤੇ ਵਿੱਚ ਕਿੰਨੇ ਦਿਨ? | Tap the clouds one by one to count ੧ to ੭ in Punjabi. |
-| 3–9 | One slide per day | A planet character for each day. Tap it to hear the word, **Clap it** to clap the syllables (ਐਤ · ਵਾਰ), and see the link to English (Sun → Sunday, Moon → Monday, Saturn → Saturday). |
+| 3–9 | One slide per day | Each day is a smiling calendar card in its own rainbow colour, with its number (੧–੭) on top. Tap it to hear the word, **Clap it** to clap the syllables (ਐਤ · ਵਾਰ), and see which day of the week it is (ਪਹਿਲਾ ਦਿਨ, ਦੂਜਾ ਦਿਨ …). Today's day is marked ਅੱਜ. |
 | 10 | ਕੀ ਇੱਕੋ ਜਿਹਾ ਹੈ? | Press **Show me**: every day lights up its ending, ਵਾਰ. |
-| 11 | ਆਓ ਗਾਈਏ! | A sing-along. The rocket hops from planet to planet in order. Slow or fast, with repeat. |
-| 12 | ਲੱਭੋ! (game) | Hear or see a day and tap the right planet. 5 rounds. Tap **Hide word** for a listening-only challenge. |
+| 11 | ਆਓ ਗਾਈਏ! | A sing-along. A gold star bounces from day to day in order. Slow or fast, with repeat. |
+| 12 | ਲੱਭੋ! (game) | Hear or see a day and tap the right day card. 5 rounds. Tap **Hide word** for a listening-only challenge. |
 | 13 | ਕਿਹੜਾ ਦਿਨ ਗੁਆਚ ਗਿਆ? (game) | One day is missing from the week. Pick it from three. |
 | 14 | ਹਫ਼ਤਾ ਬਣਾਓ! (game) | Tap the days in the right order to build the week. A hint glows after two wrong taps. |
 | 15 | ਅੱਜ ਕਿਹੜਾ ਦਿਨ ਹੈ? | Spin the wheel. **Today** lands on today's real day. **Spin** lands anywhere so the class can guess before you press **Tell me**. |

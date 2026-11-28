@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@500;600;700;800&display=swap">
 <style>
 /* Layout: one fixed 1600×900 stage, scaled to fit any screen like a PowerPoint slide, floating over a live starfield.
-   Deliberately single-theme: a night sky with bright planets reads well on a classroom projector. */
+   Deliberately single-theme: a night sky with bright rainbow day cards reads well on a classroom projector. */
 :root{
   --sky-top:#0A1540; --sky-bot:#1A2E78;
   --ink:#FFFFFF; --ink-soft:#CFD8FF; --ink-dim:#8F9CD8;
@@ -73,10 +73,10 @@ body.no-tr .tr{display:none!important}
 .head .pa{font-size:72px;font-weight:800;line-height:1.35;text-wrap:balance}
 .head .en{font-size:32px;color:var(--ink-soft);font-weight:500;line-height:1.2}
 .row{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:flex-start}
-.planet{position:relative;width:var(--s,160px);height:var(--s,160px);display:block;flex:none;border-radius:50%}
-.planet .fl{display:block;width:100%;height:100%;animation:bob 3.2s ease-in-out infinite;animation-delay:var(--bd,0s)}
-.planet svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
-.planet:hover svg{filter:drop-shadow(0 0 22px rgba(255,255,255,.45)) drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.dtile{position:relative;width:var(--s,160px);height:var(--s,160px);display:block;flex:none;border-radius:22%}
+.dtile .fl{display:block;width:100%;height:100%;animation:bob 3.2s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.dtile svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.dtile:hover svg{filter:drop-shadow(0 0 22px rgba(255,255,255,.45)) drop-shadow(0 10px 18px rgba(0,0,0,.35))}
 .boing{animation:boing .7s ease}
 .wiggle{animation:wiggle .55s ease}
 .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite;animation-delay:var(--blink,0s)}
@@ -102,8 +102,6 @@ body.no-tr .tr{display:none!important}
 .banner{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;background:rgba(10,21,64,.97);border:4px solid var(--gold);border-radius:40px;padding:36px 64px;text-align:center;z-index:4;display:flex;flex-direction:column;align-items:center;gap:14px;animation:popIn .6s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .banner .big{font-size:110px;font-weight:800;line-height:1.3;color:var(--gold)}
 .banner .en{font-size:34px;color:var(--ink-soft)}
-.rocket{width:90px;height:165px;display:block}
-.rocket svg{width:100%;height:100%;overflow:visible}
 .flame{transform-box:fill-box;transform-origin:50% 0;animation:flame .18s ease-in-out infinite alternate}
 
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
@@ -130,15 +128,16 @@ body.no-tr .tr{display:none!important}
 .cta{height:104px;padding:0 50px;font-size:52px;border-radius:60px}
 .cta .en{font-size:34px}
 .solar{position:absolute;left:880px;top:110px;width:680px;height:640px}
-.solar .planet{position:absolute;left:0;top:0;margin:-60px 0 0 -60px}
-.solar .rocket{position:absolute;left:295px;top:220px;width:110px;height:200px;animation:bob 2.4s ease-in-out infinite;transition:transform 1s cubic-bezier(.5,0,.8,.3)}
-.solar .rocket.launch{transform:translateY(-1100px)!important;animation:none}
+.solar .dtile{position:absolute;left:0;top:0;margin:-60px 0 0 -60px}
+.seven{position:absolute;left:250px;top:240px;width:180px;height:180px;border-radius:50%;background:var(--gold);color:var(--face);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 16px rgba(255,200,61,.22);animation:bob 2.6s ease-in-out infinite;z-index:2}
+.seven b{font-size:104px;line-height:.95;font-weight:800}
+.seven span{font-size:40px;font-weight:800;line-height:1}
 .solar-ring{position:absolute;left:40px;top:110px;width:600px;height:440px;border:2px dashed rgba(255,255,255,.18);border-radius:50%}
 
 /* ---------- count ---------- */
 .cslot{position:absolute;width:170px;height:260px;margin-left:-85px;display:flex;flex-direction:column;align-items:center}
-.cslot .planet{--s:160px;opacity:0;transform:scale(.2);transition:opacity .4s,transform .5s cubic-bezier(.2,1.5,.4,1)}
-.cslot.open .planet{opacity:1;transform:scale(1)}
+.cslot .dtile{--s:160px;opacity:0;transform:scale(.2);transition:opacity .4s,transform .5s cubic-bezier(.2,1.5,.4,1)}
+.cslot.open .dtile{opacity:1;transform:scale(1)}
 .cloud{position:absolute;z-index:2;left:-25px;top:-10px;width:220px;height:180px;transition:transform .5s ease,opacity .5s ease;animation:floaty 3s ease-in-out infinite;animation-delay:var(--bd,0s)}
 .cloud svg{width:100%;height:100%;overflow:visible}
 .cslot.next .cloud{filter:drop-shadow(0 0 18px rgba(255,200,61,.9))}
@@ -156,11 +155,10 @@ body.no-tr .tr{display:none!important}
 
 /* ---------- day ---------- */
 .d-left{position:absolute;left:110px;top:130px;width:540px;height:540px}
-.d-left .planet{position:absolute;left:80px;top:80px;--s:380px}
-.orbit{position:absolute;inset:0;animation:spin 14s linear infinite;pointer-events:none}
-.orbit .rocket{position:absolute;left:225px;top:-40px;width:80px;height:146px;transform:rotate(90deg);pointer-events:auto;cursor:pointer}
-.orbit.fast{animation-duration:1.4s}
-.orbit-ring{position:absolute;inset:30px;border-radius:50%;border:2px dashed rgba(255,255,255,.2)}
+.d-left .dtile{position:absolute;left:80px;top:80px;--s:380px}
+.halo{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--dc) 45%,transparent) 0%,transparent 66%)}
+.today-pill{font-size:26px;font-weight:700;background:var(--pink);color:#fff;border-radius:20px;padding:0 16px;line-height:1.7;margin-left:8px}
+.today-pill .en{font-size:20px;color:#fff}
 .d-right{position:absolute;left:730px;top:108px;width:820px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .d-num{font-size:34px;font-weight:700;color:var(--ink-soft);display:flex;align-items:center;gap:14px}
 .d-num b{display:inline-grid;place-items:center;min-width:64px;height:64px;padding:0 12px;border-radius:32px;background:var(--dc);color:var(--face);font-size:42px;line-height:1}
@@ -173,8 +171,8 @@ body.no-tr .tr{display:none!important}
 .d-tr{font-size:46px;font-weight:600;color:var(--ink-soft);line-height:1.3}
 .d-en{font-size:46px;font-weight:700;color:var(--dc);line-height:1.3}
 .fact{margin-top:14px;display:flex;align-items:center;gap:18px;padding:12px 28px 12px 12px;border-radius:50px;background:var(--glass);border:2px solid var(--glass-line)}
-.fact .planet{--s:64px}
-.fact .planet .fl{animation:none}
+.fact .dtile{--s:64px}
+.fact .dtile .fl{animation:none}
 .fact b{font-size:36px;font-weight:700}
 .fact .en{font-size:28px;color:var(--ink-soft)}
 .d-actions{display:flex;gap:18px;margin-top:22px}
@@ -182,8 +180,8 @@ body.no-tr .tr{display:none!important}
 .clapping .clap-hands{animation:boing .35s}
 .track{position:absolute;left:0;right:0;top:704px;display:flex;justify-content:center;gap:34px}
 .tk{display:flex;flex-direction:column;align-items:center;gap:0;position:relative;opacity:.65;transition:opacity .2s,transform .2s}
-.tk .planet{--s:58px}
-.tk .planet .fl{animation:none}
+.tk .dtile{--s:58px}
+.tk .dtile .fl{animation:none}
 .tk span{font-size:22px;font-weight:600;line-height:1.5}
 .tk.cur{opacity:1;transform:scale(1.28)}
 .tk.cur span{color:var(--gold)}
@@ -193,8 +191,8 @@ body.no-tr .tr{display:none!important}
 
 /* ---------- vaar ---------- */
 .vgrid{position:absolute;left:0;right:0;top:262px;display:grid;grid-template-columns:auto auto auto;justify-content:center;column-gap:0;row-gap:2px;align-items:center}
-.vgrid .planet{--s:58px;margin-right:26px}
-.vgrid .planet .fl{animation:none}
+.vgrid .dtile{--s:58px;margin-right:26px}
+.vgrid .dtile .fl{animation:none}
 .vgrid .pre{font-size:60px;font-weight:700;text-align:right;line-height:1.18;cursor:pointer}
 .vgrid .suf{font-size:60px;font-weight:700;line-height:1.18;padding:0 10px;border-radius:16px;transition:background .3s,color .3s,transform .3s;cursor:pointer}
 .vgrid .suf.lit{background:var(--gold);color:var(--face);transform:scale(1.08)}
@@ -208,14 +206,14 @@ body.no-tr .tr{display:none!important}
 
 /* ---------- song ---------- */
 .sp{position:absolute;width:190px;margin-left:-95px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
-.sp .planet{--s:140px}
+.sp .dtile{--s:140px}
 .sp .label{opacity:.5;transition:opacity .2s,color .2s;font-size:34px}
 .sp.on{transform:scale(1.25)}
 .sp.on .label{opacity:1;color:var(--gold)}
 .sp.done .label{opacity:.95}
-.song-rocket{position:absolute;width:64px;height:118px;left:0;top:0;transition:left .45s cubic-bezier(.4,0,.2,1),top .45s cubic-bezier(.4,0,.2,1);z-index:3}
-.song-rocket .rocket{width:64px;height:118px}
-.song-rocket.hop .rocket{animation:hop .45s ease}
+.song-ball{position:absolute;width:70px;height:70px;left:0;top:0;transition:left .45s cubic-bezier(.4,0,.2,1),top .45s cubic-bezier(.4,0,.2,1);z-index:3}
+.song-ball svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 14px rgba(255,200,61,.8))}
+.song-ball.hop svg{animation:hop .45s ease}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-70px)}}
 .controls{position:absolute;left:0;right:0;top:700px;display:flex;justify-content:center;gap:18px}
 
@@ -230,24 +228,22 @@ body.no-tr .tr{display:none!important}
 .hidebtn .en{font-size:20px}
 .opt{display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .3s,transform .3s}
 .opt.dim{opacity:.3}
-.opt.right .planet{filter:drop-shadow(0 0 30px #fff)}
+.opt.right .dtile{filter:drop-shadow(0 0 30px #fff)}
 .slots{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:16px}
 .slot{width:200px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.slot .planet{--s:136px}
+.slot .dtile{--s:136px}
 .slot .label{font-size:30px}
 .qcloud{width:136px;height:136px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);border:4px dashed var(--gold);font-size:90px;font-weight:800;color:var(--gold);animation:glow 1.6s infinite}
 .qlabel{font-size:30px;font-weight:700;color:var(--gold);line-height:1.4}
 .oslot{width:150px;height:150px;border-radius:50%;border:4px dashed rgba(255,255,255,.35);display:grid;place-items:center;font-size:64px;font-weight:800;color:rgba(255,255,255,.45);position:relative}
-.oslot .planet{--s:146px;position:absolute;left:-2px;top:-2px}
+.oslot .dtile{--s:146px;position:absolute;left:-2px;top:-2px}
 .oslot.next{border-color:var(--gold);color:var(--gold);animation:glow 1.6s infinite}
 .oslot-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;width:190px}
 .oslot-wrap .label{font-size:28px;min-height:40px}
 .bank{position:absolute;left:0;right:0;top:540px;display:flex;justify-content:center;gap:22px}
-.bank .opt .planet{--s:130px}
+.bank .opt .dtile{--s:130px}
 .bank .opt .label{font-size:30px}
 .bank .opt.used{visibility:hidden}
-.order-rocket{position:absolute;top:214px;left:30px;width:60px;height:110px;transform:rotate(90deg);transition:left 2.4s cubic-bezier(.5,0,.5,1)}
-.order-rocket .rocket{width:60px;height:110px}
 
 /* ---------- spin ---------- */
 .wheel-box{position:absolute;left:180px;top:210px;width:560px;height:560px}
@@ -256,7 +252,7 @@ body.no-tr .tr{display:none!important}
 .pointer{position:absolute;left:50%;top:-34px;width:70px;height:80px;margin-left:-35px;z-index:2;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
 .pointer.tick{animation:wiggle .15s}
 .spin-card{position:absolute;left:860px;top:220px;width:640px;height:400px;border-radius:44px;background:var(--glass);border:3px solid var(--glass-line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
-.spin-card .planet{--s:170px}
+.spin-card .dtile{--s:170px}
 .spin-card .sw{font-size:84px;font-weight:800;line-height:1.35}
 .spin-card .sen{font-size:32px;color:var(--ink-soft);line-height:1.2}
 .spin-card .ph{font-size:40px;color:var(--ink-soft);font-weight:600;line-height:1.4}
@@ -267,8 +263,8 @@ body.no-tr .tr{display:none!important}
 .end-title{position:absolute;left:0;right:0;top:120px;text-align:center;font-size:190px;font-weight:800;line-height:1.3;color:var(--gold)}
 .end-sub{position:absolute;left:0;right:0;top:370px;text-align:center;font-size:44px;color:var(--ink-soft)}
 .end-row{position:absolute;left:0;right:0;top:450px;display:flex;justify-content:center;gap:26px}
-.end-row .planet{--s:150px}
-.end-row .planet .fl{animation:dance 1.2s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.end-row .dtile{--s:150px}
+.end-row .dtile .fl{animation:dance 1.2s ease-in-out infinite;animation-delay:var(--bd,0s)}
 .end-stars{position:absolute;left:0;right:0;top:648px;display:flex;justify-content:center;align-items:center;gap:30px;font-size:42px;font-weight:700}
 .end-stars .en{font-size:30px;color:var(--ink-soft)}
 
@@ -370,14 +366,16 @@ body.no-tr .tr{display:none!important}
    1. LESSON CONTENT  (edit words here)
    ===================================================================== */
 const DAYS_BASE = [
-  {id:'sun', js:0, syl:['ਐਤ','ਵਾਰ'],        tr:'Aitvaar',     en:'Sunday',    hi:'ऐतवार',     kind:'sun',     c1:'#FFE36B', c2:'#FF9416', planetPa:'ਸੂਰਜ',      fact:"The Sun's day, just like Sunday!"},
-  {id:'mon', js:1, syl:['ਸੋਮ','ਵਾਰ'],       tr:'Somvaar',     en:'Monday',    hi:'सोमवार',    kind:'moon',    c1:'#F6F3FF', c2:'#A6A0E2', planetPa:'ਚੰਨ',        fact:"The Moon's day, just like Monday!"},
-  {id:'tue', js:2, syl:['ਮੰ','ਗਲ','ਵਾਰ'],   tr:'Mangalvaar',  en:'Tuesday',   hi:'मंगलवार',   kind:'mars',    c1:'#FF8E7E', c2:'#D7332B', planetPa:'ਮੰਗਲ',      fact:"Mars's day. Mars is the red planet!"},
-  {id:'wed', js:3, syl:['ਬੁੱਧ','ਵਾਰ'],      tr:'Budhvaar',    en:'Wednesday', hi:'बुधवार',    kind:'mercury', c1:'#8DF2B8', c2:'#1C9C60', planetPa:'ਬੁੱਧ',       fact:"Mercury's day. Mercury is the smallest planet!"},
-  {id:'thu', js:4, syl:['ਵੀਰ','ਵਾਰ'],       tr:'Veervaar',    en:'Thursday',  hi:'वीरवार',    kind:'jupiter', c1:'#FFCB8E', c2:'#D7742B', planetPa:'ਬ੍ਰਹਿਸਪਤੀ', fact:"Jupiter's day. Jupiter is the biggest planet!"},
-  {id:'fri', js:5, syl:['ਸ਼ੁੱ','ਕਰ','ਵਾਰ'],  tr:'Shukkarvaar', en:'Friday',    hi:'शुक्करवार', kind:'venus',   c1:'#FFE3F2', c2:'#EC6AAE', planetPa:'ਸ਼ੁੱਕਰ',     fact:"Venus's day. Venus is the brightest planet!"},
-  {id:'sat', js:6, syl:['ਸ਼ਨਿੱ','ਚਰ','ਵਾਰ'], tr:'Shanicharvaar',en:'Saturday', hi:'शनिच्चरवार', kind:'saturn',  c1:'#8CC8FF', c2:'#2D68D8', planetPa:'ਸ਼ਨੀ',       fact:"Saturn's day, just like Saturday!"}
+  {id:'sun', js:0, syl:['ਐਤ','ਵਾਰ'],        tr:'Aitvaar',      en:'Sunday',    hi:'ऐतवार',      c1:'#FF9A9A', c2:'#F03E3E', c3:'#C92A2A'},
+  {id:'mon', js:1, syl:['ਸੋਮ','ਵਾਰ'],       tr:'Somvaar',      en:'Monday',    hi:'सोमवार',     c1:'#FFC380', c2:'#FD7E14', c3:'#D9480F'},
+  {id:'tue', js:2, syl:['ਮੰ','ਗਲ','ਵਾਰ'],   tr:'Mangalvaar',   en:'Tuesday',   hi:'मंगलवार',    c1:'#FFE680', c2:'#FCC419', c3:'#E09A00'},
+  {id:'wed', js:3, syl:['ਬੁੱਧ','ਵਾਰ'],      tr:'Budhvaar',     en:'Wednesday', hi:'बुधवार',     c1:'#96F2A6', c2:'#40C057', c3:'#2B8A3E'},
+  {id:'thu', js:4, syl:['ਵੀਰ','ਵਾਰ'],       tr:'Veervaar',     en:'Thursday',  hi:'वीरवार',     c1:'#8CCBFF', c2:'#228BE6', c3:'#1864AB'},
+  {id:'fri', js:5, syl:['ਸ਼ੁੱ','ਕਰ','ਵਾਰ'],  tr:'Shukkarvaar',  en:'Friday',    hi:'शुक्करवार',  c1:'#A5B6FF', c2:'#4C6EF5', c3:'#364FC7'},
+  {id:'sat', js:6, syl:['ਸ਼ਨਿੱ','ਚਰ','ਵਾਰ'], tr:'Shanicharvaar',en:'Saturday',  hi:'शनिच्चरवार', c1:'#D7C6FF', c2:'#845EF7', c3:'#5F3DC4'}
 ];
+// ਪਹਿਲਾ ਦਿਨ = the first day, and so on
+const ORD = [{pa:'ਪਹਿਲਾ',en:'first'},{pa:'ਦੂਜਾ',en:'second'},{pa:'ਤੀਜਾ',en:'third'},{pa:'ਚੌਥਾ',en:'fourth'},{pa:'ਪੰਜਵਾਂ',en:'fifth'},{pa:'ਛੇਵਾਂ',en:'sixth'},{pa:'ਸੱਤਵਾਂ',en:'seventh'}];
 const SAT_SHORT = {syl:['ਸ਼ਨੀ','ਵਾਰ'], tr:'Shanivaar', hi:'शनिवार'};
 const NUMS = [
   {pa:'ਇੱਕ', hi:'इक्क', en:'one'}, {pa:'ਦੋ', hi:'दो', en:'two'}, {pa:'ਤਿੰਨ', hi:'तिन्न', en:'three'},
@@ -410,6 +408,7 @@ function days(){
     return o;
   });
   if (S.start === 'mon') list = list.slice(1).concat(list.slice(0,1));
+  list.forEach((o, i) => { o.n = i + 1; });
   return list;
 }
 const gn = n => String(n).replace(/\d/g, d => '੦੧੨੩੪੫੬੭੮੯'[d]);
@@ -531,51 +530,24 @@ const Voice = {
 };
 
 /* =====================================================================
-   5. ARTWORK (planets + rocket drawn in SVG)
+   5. ARTWORK: each day is a smiling calendar page in its own colour, with its number on top
    ===================================================================== */
 let uid = 0;
-function planetSVG(d, attrs = ''){
-  const id = 'g' + (uid++), k = d.kind;
-  let back = '', deco = '', front = '';
-  const defs = `<radialGradient id="${id}" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="${d.c1}"/><stop offset="1" stop-color="${d.c2}"/></radialGradient><clipPath id="${id}c"><circle cx="100" cy="100" r="70"/></clipPath>`;
-  if (k === 'sun'){
-    let rays = '';
-    for (let i = 0; i < 12; i++) rays += `<path d="M100 8 L110 30 L90 30 Z" fill="${d.c2}" stroke="${d.c2}" stroke-width="6" stroke-linejoin="round" transform="rotate(${i * 30} 100 100)"/>`;
-    back = `<g class="rays">${rays}</g>`;
-  }
-  if (k === 'moon') deco = `<g fill="${d.c2}" opacity=".45"><circle cx="62" cy="70" r="11"/><circle cx="140" cy="76" r="8"/><circle cx="132" cy="140" r="13"/><circle cx="70" cy="140" r="6"/></g>`;
-  if (k === 'mars') deco = `<g fill="#9E1F1A" opacity=".35"><circle cx="64" cy="66" r="10"/><circle cx="142" cy="72" r="7"/><circle cx="138" cy="138" r="11"/><circle cx="62" cy="138" r="7"/></g>`;
-  if (k === 'mercury') deco = `<g fill="#0E6B40" opacity=".3"><circle cx="66" cy="68" r="7"/><circle cx="140" cy="128" r="10"/><circle cx="74" cy="142" r="5"/><circle cx="138" cy="64" r="5"/></g>`;
-  if (k === 'jupiter') deco = `<g clip-path="url(#${id}c)" opacity=".55"><rect x="20" y="50" width="160" height="12" fill="#FFF1DA"/><rect x="20" y="70" width="160" height="7" fill="#B9581C"/><rect x="20" y="128" width="160" height="10" fill="#B9581C"/><rect x="20" y="146" width="160" height="12" fill="#FFF1DA"/><ellipse cx="140" cy="135" rx="14" ry="8" fill="#B23A1A"/></g>`;
-  if (k === 'venus') deco = `<g fill="#fff"><path class="sparkle" d="M30 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path class="sparkle" style="animation-delay:.6s" d="M170 150 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path class="sparkle" style="animation-delay:1.1s" d="M168 32 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g>`;
-  if (k === 'saturn'){
-    back  = `<g transform="rotate(-14 100 124)"><path d="M2 124 A98 24 0 0 1 198 124" fill="none" stroke="#FFD27A" stroke-width="13" stroke-linecap="round"/></g>`;
-    front = `<g transform="rotate(-14 100 124)"><path d="M198 124 A98 24 0 0 1 2 124" fill="none" stroke="#FFD27A" stroke-width="13" stroke-linecap="round"/><path d="M190 128 A90 18 0 0 1 10 128" fill="none" stroke="#FFF0C4" stroke-width="3" opacity=".8"/></g>`;
-  }
-  const bd = (Math.random() * 4).toFixed(2);
-  const face = `<g class="eyes" style="--blink:${bd}s"><ellipse cx="80" cy="94" rx="10" ry="12" fill="#fff"/><ellipse cx="120" cy="94" rx="10" ry="12" fill="#fff"/><circle cx="82" cy="97" r="6" fill="${'#2B1B3D'}"/><circle cx="122" cy="97" r="6" fill="#2B1B3D"/><circle cx="84.5" cy="94" r="2.2" fill="#fff"/><circle cx="124.5" cy="94" r="2.2" fill="#fff"/></g>
-    <ellipse cx="64" cy="116" rx="10" ry="6" fill="#FF6F91" opacity=".5"/><ellipse cx="136" cy="116" rx="10" ry="6" fill="#FF6F91" opacity=".5"/>
-    <path d="M84 116 Q100 134 116 116" fill="none" stroke="#2B1B3D" stroke-width="5.5" stroke-linecap="round"/>`;
-  return `<svg viewBox="-10 -10 220 220" ${attrs} aria-hidden="true"><defs>${defs}</defs>${back}<circle cx="100" cy="100" r="70" fill="url(#${id})"/>${deco}<ellipse cx="74" cy="66" rx="20" ry="11" fill="#fff" opacity=".35" transform="rotate(-32 74 66)"/>${face}${front}</svg>`;
+function daySVG(d, attrs = ''){
+  const id = 'g' + (uid++), bd = (Math.random() * 4).toFixed(2);
+  return `<svg viewBox="0 0 200 200" ${attrs} aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d.c1}"/><stop offset="1" stop-color="${d.c2}"/></linearGradient></defs>
+    <rect x="20" y="30" width="160" height="156" rx="34" fill="url(#${id})"/>
+    <path d="M20 64 A34 34 0 0 1 54 30 H146 A34 34 0 0 1 180 64 V84 H20 Z" fill="${d.c3}"/>
+    <text x="100" y="76" text-anchor="middle" font-size="42" font-weight="800" fill="#fff" font-family="'Baloo Paaji 2','Noto Sans Gurmukhi','Raavi',sans-serif">${gn(d.n)}</text>
+    <rect x="56" y="12" width="16" height="36" rx="8" fill="#fff" stroke="${d.c3}" stroke-width="5"/><rect x="128" y="12" width="16" height="36" rx="8" fill="#fff" stroke="${d.c3}" stroke-width="5"/>
+    <rect x="32" y="96" width="9" height="56" rx="4.5" fill="#fff" opacity=".35"/>
+    <g class="eyes" style="--blink:${bd}s"><ellipse cx="78" cy="122" rx="10" ry="12" fill="#fff"/><ellipse cx="122" cy="122" rx="10" ry="12" fill="#fff"/><circle cx="80" cy="125" r="6" fill="#2B1B3D"/><circle cx="124" cy="125" r="6" fill="#2B1B3D"/><circle cx="82.5" cy="122" r="2.2" fill="#fff"/><circle cx="126.5" cy="122" r="2.2" fill="#fff"/></g>
+    <ellipse cx="60" cy="146" rx="10" ry="6" fill="#FF6F91" opacity=".55"/><ellipse cx="140" cy="146" rx="10" ry="6" fill="#FF6F91" opacity=".55"/>
+    <path d="M84 146 Q100 164 116 146" fill="none" stroke="#2B1B3D" stroke-width="5.5" stroke-linecap="round"/></svg>`;
 }
-function planetIcon(d, size){ return `<span class="planet" style="--s:${size}px">${'<span class="fl">' + planetSVG(d) + '</span>'}</span>`; }
-function planetBtn(d, size, extra = ''){
-  return `<button class="planet" data-id="${d.id}" style="--s:${size}px;--bd:-${(Math.random() * 3).toFixed(2)}s" aria-label="${d.en} ${d.pa}" ${extra}><span class="fl">${planetSVG(d)}</span></button>`;
-}
-function rocketSVG(){
-  const id = 'r' + (uid++);
-  return `<svg viewBox="0 0 120 220" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="60" cy="92" r="21"/></clipPath></defs>
-    <g class="flame"><path d="M42 172 Q60 232 78 172 Z" fill="#FF9F1C"/><path d="M50 172 Q60 210 70 172 Z" fill="#FFE36B"/></g>
-    <path d="M34 118 L8 172 L40 162 Z" fill="#FF5A5F" stroke="#2B1B3D" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M86 118 L112 172 L80 162 Z" fill="#FF5A5F" stroke="#2B1B3D" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M60 8 C96 40 100 112 88 170 L32 170 C20 112 24 40 60 8 Z" fill="#F7F4FF" stroke="#2B1B3D" stroke-width="4.5" stroke-linejoin="round"/>
-    <path d="M60 8 C74 20 83 33 88 46 Q60 54 32 46 C37 33 46 20 60 8 Z" fill="#FF5A5F" stroke="#2B1B3D" stroke-width="4.5" stroke-linejoin="round"/>
-    <circle cx="60" cy="92" r="26" fill="#2B1B3D"/><circle cx="60" cy="92" r="21" fill="#7FD6FF"/>
-    <g clip-path="url(#${id})"><circle cx="60" cy="100" r="15" fill="#B97A4C"/><circle cx="60" cy="122" r="14" fill="#2D68D8"/>
-      <path d="M44 99 Q43 80 60 79 Q77 80 76 99 Q60 90 44 99 Z" fill="#FF8A00"/><circle cx="60" cy="78" r="6.5" fill="#FF8A00"/>
-      <circle cx="54.5" cy="101" r="2.1" fill="#2B1B3D"/><circle cx="65.5" cy="101" r="2.1" fill="#2B1B3D"/><path d="M55 106 Q60 111 65 106" fill="none" stroke="#2B1B3D" stroke-width="2" stroke-linecap="round"/></g>
-    <ellipse cx="52" cy="84" rx="6" ry="3.5" fill="#fff" opacity=".6" transform="rotate(-30 52 84)"/>
-    <rect x="55" y="140" width="10" height="34" rx="5" fill="#FF5A5F" stroke="#2B1B3D" stroke-width="3.5"/></svg>`;
+function dayIcon(d, size){ return `<span class="dtile" style="--s:${size}px"><span class="fl">${daySVG(d)}</span></span>`; }
+function dayBtn(d, size, extra = ''){
+  return `<button class="dtile" data-id="${d.id}" style="--s:${size}px;--bd:-${(Math.random() * 3).toFixed(2)}s" aria-label="${d.en} ${d.pa}" ${extra}><span class="fl">${daySVG(d)}</span></button>`;
 }
 const ICON = {
   speaker:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/></svg>`,
@@ -685,7 +657,7 @@ function makeCtx(){
 }
 const $ = (s, r) => r.querySelector(s), $$ = (s, r) => Array.from(r.querySelectorAll(s));
 function wordHTML(d){ return d.syl.map((s, i) => `<span class="sy${i === d.syl.length - 1 ? ' vaar' : ''}">${s}</span>`).join(''); }
-function planetTap(btn, d){ replay(btn, 'boing'); SFX.pop(); Voice.say(d); burstAt(btn, 18); }
+function dayTap(btn, d){ replay(btn, 'boing'); SFX.pop(); Voice.say(d); burstAt(btn, 18); }
 
 /* ---- 1. Title ---- */
 function sTitle(root, c){
@@ -697,9 +669,9 @@ function sTitle(root, c){
       <p class="t-sub en pop-in" style="--d:1s">Days of the Week</p>
       <button class="pill gold cta pop-in" style="--d:1.2s" id="go">ਚੱਲੋ! <span class="en">Let's go</span></button>
     </div>
-    <div class="solar"><div class="solar-ring"></div>${D.map(d => planetBtn(d, 120)).join('')}<div class="rocket" id="trk">${rocketSVG()}</div></div>`;
-  const ps = $$('.solar .planet', root);
-  ps.forEach((p, i) => p.addEventListener('click', () => planetTap(p, D[i])));
+    <div class="solar"><div class="solar-ring"></div>${D.map(d => dayBtn(d, 120)).join('')}<button class="seven" id="seven" aria-label="Seven days"><b>੭</b><span>ਦਿਨ</span></button></div>`;
+  const ps = $$('.solar .dtile', root);
+  ps.forEach((p, i) => p.addEventListener('click', () => dayTap(p, D[i])));
   $$('.mega .w', root).forEach(w => w.addEventListener('click', () => { replay(w, 'boing'); Voice.say(PHRASES.title); }));
   const cx = 340, cy = 330, rx = 300, ry = 220;
   c.loop(t => {
@@ -710,7 +682,8 @@ function sTitle(root, c){
       p.style.transform = `scale(${.72 + depth * .5})`; p.style.zIndex = depth > .5 ? 3 : 1;
     });
   });
-  $('#go', root).addEventListener('click', () => { SFX.whoosh(); $('#trk', root).classList.add('launch'); c.later(() => go(cur + 1), 750); });
+  $('#seven', root).addEventListener('click', e => { replay(e.currentTarget, 'boing'); SFX.pop(); Voice.say(PHRASES.seven); burstAt(e.currentTarget, 30); });
+  $('#go', root).addEventListener('click', () => { SFX.whoosh(); ps.forEach((p, i) => c.later(() => replay(p, 'boing'), i * 60)); c.later(() => go(cur + 1), 500); });
 }
 
 /* ---- 2. Count to seven ---- */
@@ -719,7 +692,7 @@ function sCount(root, c){
   root.innerHTML = `
     <div class="head"><div class="pa">ਹਫ਼ਤੇ ਵਿੱਚ ਕਿੰਨੇ ਦਿਨ ਹੁੰਦੇ ਹਨ?</div><div class="en">How many days are in a week? Tap the clouds to count!</div></div>
     <button class="pill again" id="again">${ICON.again}<span class="en">Again</span></button>
-    ${D.map((d, i) => `<div class="cslot" style="left:${200 + i * 200}px;top:${300 + (i % 2 ? 50 : 0)}px"><button class="cloud" style="--bd:-${i * .4}s" aria-label="Cloud ${i + 1}">${cloudSVG}</button>${planetBtn(d, 160)}<div class="cnum">${gn(i + 1)}</div></div>`).join('')}
+    ${D.map((d, i) => `<div class="cslot" style="left:${200 + i * 200}px;top:${300 + (i % 2 ? 50 : 0)}px"><button class="cloud" style="--bd:-${i * .4}s" aria-label="Cloud ${i + 1}">${cloudSVG}</button>${dayBtn(d, 160)}<div class="cnum">${gn(i + 1)}</div></div>`).join('')}
     <div class="counter" id="counter"><span class="n">${gn(0)}</span><span class="w">&nbsp;</span><span class="en">0</span></div>`;
   const slots = $$('.cslot', root), counter = $('#counter', root);
   let n = 0;
@@ -732,7 +705,7 @@ function sCount(root, c){
       $('.n', counter).textContent = gn(n); $('.w', counter).textContent = NUMS[n - 1].pa; $('.en', counter).textContent = n;
       replay(counter, 'bump');
       Voice.say({key:'n' + n, pa: NUMS[n - 1].pa, hi: NUMS[n - 1].hi});
-      burstAt($('.planet', s), 24);
+      burstAt($('.dtile', s), 24);
       if (n === 7) c.later(() => {
         SFX.fanfare(); burst(innerWidth / 2, innerHeight / 2, 160);
         const b = document.createElement('div'); b.className = 'banner';
@@ -740,10 +713,10 @@ function sCount(root, c){
         root.appendChild(b); award(b, 1);
         c.later(() => Voice.say(PHRASES.seven), 400);
         b.addEventListener('click', () => b.remove());
-        c.later(() => { b.remove(); $$('.planet .fl', root).forEach((f, k) => { f.style.animation = `dance 1.2s ease-in-out ${k * .1}s infinite`; }); }, 3200);
+        c.later(() => { b.remove(); $$('.dtile .fl', root).forEach((f, k) => { f.style.animation = `dance 1.2s ease-in-out ${k * .1}s infinite`; }); }, 3200);
       }, 900);
     });
-    $('.planet', s).addEventListener('click', e => planetTap(e.currentTarget, D[i]));
+    $('.dtile', s).addEventListener('click', e => dayTap(e.currentTarget, D[i]));
   });
   $('#again', root).addEventListener('click', () => render(cur, 0));
 }
@@ -754,29 +727,27 @@ function sDay(root, c, d, idx){
   root.style.setProperty('--dc', d.c1);
   root.innerHTML = `
     <div class="d-left">
-      <div class="orbit-ring"></div>
-      ${planetBtn(d, 380, 'id="bigp"')}
-      <div class="orbit" id="orbit"><div class="rocket" id="orock">${rocketSVG()}</div></div>
+      <div class="halo"></div>
+      ${dayBtn(d, 380, 'id="bigp"')}
     </div>
     <div class="d-right">
-      <div class="d-num pop-in">ਦਿਨ <b>${gn(idx + 1)}</b><span class="en">Day ${idx + 1}</span></div>
+      <div class="d-num pop-in">ਦਿਨ <b>${gn(idx + 1)}</b><span class="en">Day ${idx + 1}</span>${d.js === today ? '<span class="today-pill">ਅੱਜ <span class="en">Today</span></span>' : ''}</div>
       <button class="word" id="word" aria-label="${d.en}">${wordHTML(d)}</button>
       <div class="d-sub pop-in" style="--d:.5s"><span class="d-tr tr">${d.tr}</span><span class="d-en en">${d.en}</span></div>
-      <div class="fact pop-in" style="--d:.8s">${planetBtn(d, 64)}<b>${d.planetPa}</b><span class="en">${d.fact}</span></div>
+      <div class="fact pop-in" style="--d:.8s">${dayBtn(d, 64)}<b>${ORD[idx].pa} ਦਿਨ</b><span class="en">The ${ORD[idx].en} day of the week</span></div>
       <div class="d-actions pop-in" style="--d:1s">
         <button class="pill gold" id="listen">${ICON.speaker}ਸੁਣੋ <span class="en">Listen</span></button>
         <button class="pill" id="clap"><span class="clap-hands">👏</span>ਤਾੜੀ ਮਾਰੋ <span class="en">Clap it</span></button>
       </div>
     </div>
     <div class="track-line"></div>
-    <div class="track">${D.map((x, i) => `<button class="tk${i === idx ? ' cur' : ''}" data-i="${i}" aria-label="${x.en}">${x.js === today ? '<em class="today">ਅੱਜ</em>' : ''}${planetIcon(x, 58)}<span>${x.pa}</span></button>`).join('')}</div>`;
+    <div class="track">${D.map((x, i) => `<button class="tk${i === idx ? ' cur' : ''}" data-i="${i}" aria-label="${x.en}">${x.js === today ? '<em class="today">ਅੱਜ</em>' : ''}${dayIcon(x, 58)}<span>${x.pa}</span></button>`).join('')}</div>`;
   const big = $('#bigp', root), word = $('#word', root);
   $$('.sy', word).forEach((s, i) => { s.classList.add('drop-in'); s.style.setProperty('--d', (.2 + i * .18) + 's'); });
-  big.addEventListener('click', () => { planetTap(big, d); replay(word, 'shine'); });
+  big.addEventListener('click', () => { dayTap(big, d); replay(word, 'shine'); });
   word.addEventListener('click', () => { replay(word, 'shine'); Voice.say(d); SFX.pop(); });
   $('#listen', root).addEventListener('click', () => { replay(big, 'boing'); replay(word, 'shine'); Voice.say(d); });
-  $('#orock', root).addEventListener('click', () => { const o = $('#orbit', root); SFX.whoosh(); o.classList.add('fast'); c.later(() => o.classList.remove('fast'), 1400); });
-  $$('.fact .planet', root).forEach(p => p.addEventListener('click', () => planetTap(p, d)));
+  $$('.fact .dtile', root).forEach(p => p.addEventListener('click', () => dayTap(p, d)));
   let clapping = false;
   $('#clap', root).addEventListener('click', async e => {
     if (clapping) return; clapping = true;
@@ -796,10 +767,10 @@ function sVaar(root, c){
   const D = days();
   root.innerHTML = `
     <div class="head"><div class="pa">ਕੀ ਇੱਕੋ ਜਿਹਾ ਹੈ?</div><div class="en">Look closely. What is the same in every day?</div></div>
-    <div class="vgrid" id="vg" style="left:-260px">${D.map((d, i) => `${planetBtn(d, 58, `data-i="${i}" tabindex="-1"`)}<span class="pre pop-in" data-i="${i}" style="--d:${i * .08}s">${d.syl.slice(0, -1).join('')}</span><span class="suf pop-in" data-i="${i}" style="--d:${i * .08}s">${d.syl[d.syl.length - 1]}</span>`).join('')}</div>
+    <div class="vgrid" id="vg" style="left:-260px">${D.map((d, i) => `${dayBtn(d, 58, `data-i="${i}" tabindex="-1"`)}<span class="pre pop-in" data-i="${i}" style="--d:${i * .08}s">${d.syl.slice(0, -1).join('')}</span><span class="suf pop-in" data-i="${i}" style="--d:${i * .08}s">${d.syl[d.syl.length - 1]}</span>`).join('')}</div>
     <div class="vshow"><button class="pill gold" id="show">ਵੇਖੋ! <span class="en">Show me</span></button></div>`;
   const vg = $('#vg', root), sufs = $$('.suf', vg);
-  $$('[data-i]', vg).forEach(e => e.addEventListener('click', () => { const i = +e.dataset.i; const p = $$('.planet', vg)[i]; replay(p, 'boing'); Voice.say(D[i]); }));
+  $$('[data-i]', vg).forEach(e => e.addEventListener('click', () => { const i = +e.dataset.i; const p = $$('.dtile', vg)[i]; replay(p, 'boing'); Voice.say(D[i]); }));
   let busy = false;
   $('#show', root).addEventListener('click', async () => {
     if (busy) return; busy = true;
@@ -823,8 +794,8 @@ function sSong(root, c){
   const pos = D.map((d, i) => ({x: 190 + i * 203, y: 370 + Math.round(60 * Math.sin(Math.PI * i / 6))}));
   root.innerHTML = `
     <div class="head"><div class="pa">ਆਓ ਗਾਈਏ!</div><div class="en">Let's sing the days of the week!</div></div>
-    ${D.map((d, i) => `<div class="sp" style="left:${pos[i].x}px;top:${pos[i].y}px">${planetBtn(d, 140)}<div class="label">${d.pa}<span class="en">${d.en}</span></div></div>`).join('')}
-    <div class="song-rocket" id="srk" style="left:${pos[0].x - 32 - 150}px;top:${pos[0].y - 130}px"><div class="rocket">${rocketSVG()}</div></div>
+    ${D.map((d, i) => `<div class="sp" style="left:${pos[i].x}px;top:${pos[i].y}px">${dayBtn(d, 140)}<div class="label">${d.pa}<span class="en">${d.en}</span></div></div>`).join('')}
+    <div class="song-ball" id="srk" style="left:${pos[0].x - 35 - 160}px;top:${pos[0].y - 88}px">${ICON.star}</div>
     <div class="controls">
       <button class="pill gold" id="play">${ICON.play}<span id="playtxt">ਸ਼ੁਰੂ</span> <span class="en" id="playen">Play</span></button>
       <button class="pill" id="slow">ਹੌਲੀ <span class="en">Slow</span></button>
@@ -833,9 +804,9 @@ function sSong(root, c){
     </div>`;
   const sps = $$('.sp', root), srk = $('#srk', root);
   let playing = 0, isPlaying = false, slow = false, loop = false;
-  sps.forEach((s, i) => $('.planet', s).addEventListener('click', e => planetTap(e.currentTarget, D[i])));
+  sps.forEach((s, i) => $('.dtile', s).addEventListener('click', e => dayTap(e.currentTarget, D[i])));
   const setBtn = on => { $('#play', root).firstElementChild.outerHTML = on ? ICON.stop : ICON.play; $('#playtxt', root).textContent = on ? 'ਰੁਕੋ' : 'ਸ਼ੁਰੂ'; $('#playen', root).textContent = on ? 'Stop' : 'Play'; };
-  const moveRocket = i => { srk.style.left = (pos[i].x - 32) + 'px'; srk.style.top = (pos[i].y - 150) + 'px'; replay(srk, 'hop'); };
+  const moveStar = i => { srk.style.left = (pos[i].x - 35) + 'px'; srk.style.top = (pos[i].y - 88) + 'px'; replay(srk, 'hop'); };
   async function run(){
     const token = ++playing; isPlaying = true; setBtn(true);
     do{
@@ -843,7 +814,7 @@ function sSong(root, c){
       for (let i = 0; i < D.length; i++){
         if (token !== playing || !c.alive) return;
         sps.forEach((s, k) => s.classList.toggle('on', k === i)); if (i) sps[i - 1].classList.add('done');
-        moveRocket(i); SFX.drum(); replay($('.planet', sps[i]), 'boing');
+        moveStar(i); SFX.drum(); replay($('.dtile', sps[i]), 'boing');
         await Promise.all([Voice.say(D[i]), c.wait(slow ? 1500 : 950)]);
       }
       if (token !== playing) return;
@@ -873,7 +844,7 @@ function finish(root, c, again){
 function sFind(root, c){
   const D = days(), TOTAL = 5;
   root.innerHTML = `
-    <div class="head"><div class="pa">ਲੱਭੋ!</div><div class="en">Listen, then find the right planet!</div></div>
+    <div class="head"><div class="pa">ਲੱਭੋ!</div><div class="en">Listen, then tap the right day!</div></div>
     <button class="pill hidebtn" id="hide">ਸ਼ਬਦ ਲੁਕਾਓ <span class="en">Hide word</span></button>
     <div class="prompt" id="prompt"><button class="speak" id="say" aria-label="Say the word again">${ICON.speaker}</button><div class="pw" id="pw"></div></div>
     <div class="row" style="top:460px;gap:110px" id="opts"></div>`;
@@ -887,9 +858,9 @@ function sFind(root, c){
     target = pick(D.filter(d => d !== last)); last = target;
     const opts = shuffle([target].concat(shuffle(D.filter(d => d !== target)).slice(0, 2)));
     $('#pw', root).textContent = target.pa; replay(prompt, 'boing');
-    $('#opts', root).innerHTML = opts.map((d, i) => `<div class="opt pop-in" style="--d:${i * .12}s">${planetBtn(d, 210)}<div class="label">${d.pa}<span class="en">${d.en}</span></div></div>`).join('');
+    $('#opts', root).innerHTML = opts.map((d, i) => `<div class="opt pop-in" style="--d:${i * .12}s">${dayBtn(d, 210)}<div class="label">${d.pa}<span class="en">${d.en}</span></div></div>`).join('');
     locked = false;
-    $$('.opt', root).forEach((o, i) => $('.planet', o).addEventListener('click', e => {
+    $$('.opt', root).forEach((o, i) => $('.dtile', o).addEventListener('click', e => {
       if (locked) return; const p = e.currentTarget;
       if (opts[i] === target){
         locked = true; o.classList.add('right'); replay(p, 'boing'); SFX.ding(); burstAt(p, 70); award(p, 1); Voice.say(target);
@@ -918,20 +889,20 @@ function sMissing(root, c){
     const target = D[mi];
     $('#slots', root).innerHTML = D.map((d, i) => i === mi
       ? `<div class="slot"><div class="qcloud" id="hole">?</div><div class="qlabel">ਕੌਣ?</div></div>`
-      : `<div class="slot pop-in" style="--d:${i * .06}s">${planetBtn(d, 136)}<div class="label">${d.pa}</div></div>`).join('');
-    $$('#slots .planet', root).forEach(p => p.addEventListener('click', () => planetTap(p, D.find(d => d.id === p.dataset.id))));
+      : `<div class="slot pop-in" style="--d:${i * .06}s">${dayBtn(d, 136)}<div class="label">${d.pa}</div></div>`).join('');
+    $$('#slots .dtile', root).forEach(p => p.addEventListener('click', () => dayTap(p, D.find(d => d.id === p.dataset.id))));
     const opts = shuffle([target].concat(shuffle(D.filter(d => d !== target)).slice(0, 2)));
-    $('#opts', root).innerHTML = opts.map((d, i) => `<div class="opt pop-in" style="--d:${.4 + i * .12}s">${planetBtn(d, 160)}<div class="label">${d.pa}<span class="en">${d.en}</span></div></div>`).join('');
+    $('#opts', root).innerHTML = opts.map((d, i) => `<div class="opt pop-in" style="--d:${.4 + i * .12}s">${dayBtn(d, 160)}<div class="label">${d.pa}<span class="en">${d.en}</span></div></div>`).join('');
     locked = false;
-    $$('#opts .opt', root).forEach((o, i) => $('.planet', o).addEventListener('click', async e => {
+    $$('#opts .opt', root).forEach((o, i) => $('.dtile', o).addEventListener('click', async e => {
       if (locked) return; const p = e.currentTarget;
       if (opts[i] === target){
         locked = true; SFX.whoosh(); const hole = $('#hole', root);
         o.style.visibility = 'hidden';
         await flyClone(p, hole);
         if (!c.alive) return;
-        const slot = hole.parentElement; slot.innerHTML = `${planetBtn(target, 136)}<div class="label" style="color:var(--gold)">${target.pa}</div>`;
-        replay($('.planet', slot), 'boing'); SFX.ding(); burstAt(slot, 80); award(slot, 1); Voice.say(target);
+        const slot = hole.parentElement; slot.innerHTML = `${dayBtn(target, 136)}<div class="label" style="color:var(--gold)">${target.pa}</div>`;
+        replay($('.dtile', slot), 'boing'); SFX.ding(); burstAt(slot, 80); award(slot, 1); Voice.say(target);
         round++; c.later(next, 2000);
       } else { replay(p, 'wiggle'); SFX.boing(); o.classList.add('dim'); }
     }));
@@ -945,39 +916,38 @@ function sOrder(root, c){
   root.innerHTML = `
     <div class="head"><div class="pa">ਹਫ਼ਤਾ ਬਣਾਓ!</div><div class="en">Build the week! Tap the days in the right order.</div></div>
     <button class="pill again" id="again">${ICON.again}<span class="en">Again</span></button>
-    <div class="order-rocket" id="ork"><div class="rocket">${rocketSVG()}</div></div>
     <div class="slots" style="top:300px;gap:22px">${D.map((d, i) => `<div class="oslot-wrap"><div class="oslot" data-i="${i}">${gn(i + 1)}</div><div class="label"></div></div>`).join('')}</div>
     <div class="bank" id="bank"></div>`;
   const slots = $$('.oslot', root);
   let n = 0, misses = 0, locked = false;
   const mark = () => slots.forEach((s, i) => s.classList.toggle('next', i === n));
   const bankOrder = (() => { let s; do { s = shuffle(D); } while (s.every((d, i) => d === D[i])); return s; })();
-  $('#bank', root).innerHTML = bankOrder.map((d, i) => `<div class="opt pop-in" style="--d:${i * .08}s">${planetBtn(d, 130)}<div class="label">${d.pa}</div></div>`).join('');
+  $('#bank', root).innerHTML = bankOrder.map((d, i) => `<div class="opt pop-in" style="--d:${i * .08}s">${dayBtn(d, 130)}<div class="label">${d.pa}</div></div>`).join('');
   mark();
-  $$('#bank .opt', root).forEach((o, i) => $('.planet', o).addEventListener('click', async e => {
+  $$('#bank .opt', root).forEach((o, i) => $('.dtile', o).addEventListener('click', async e => {
     if (locked) return; const p = e.currentTarget, d = bankOrder[i];
     if (d === D[n]){
-      locked = true; misses = 0; $$('#bank .planet', root).forEach(x => x.style.filter = '');
+      locked = true; misses = 0; $$('#bank .dtile', root).forEach(x => x.style.filter = '');
       const slot = slots[n]; o.classList.add('used'); SFX.whoosh();
       await flyClone(p, slot, 550); if (!c.alive) return;
-      slot.innerHTML = planetBtn(d, 146); slot.nextElementSibling.textContent = d.pa;
-      $('.planet', slot).addEventListener('click', ev => planetTap(ev.currentTarget, d));
-      replay($('.planet', slot), 'boing'); SFX.pop(); burstAt(slot, 30); Voice.say(d);
+      slot.innerHTML = dayBtn(d, 146); slot.nextElementSibling.textContent = d.pa;
+      $('.dtile', slot).addEventListener('click', ev => dayTap(ev.currentTarget, d));
+      replay($('.dtile', slot), 'boing'); SFX.pop(); burstAt(slot, 30); Voice.say(d);
       n++; mark(); locked = false;
       if (n === 7){
         locked = true;
         c.later(() => {
-          SFX.whoosh(); $('#ork', root).style.left = '1500px';
+          $$('.oslot .dtile .fl', root).forEach((f, k) => { f.style.animation = `dance 1.2s ease-in-out ${k * .1}s infinite`; });
           c.later(() => { SFX.fanfare(); burst(innerWidth / 2, innerHeight * .4, 180); award(slots[3], 2);
             const b = document.createElement('div'); b.className = 'banner'; b.style.cssText = 'top:auto;bottom:120px';
             b.innerHTML = `<div class="big" style="font-size:80px">ਸ਼ਾਬਾਸ਼! ਹਫ਼ਤਾ ਪੂਰਾ!</div><div class="en">You built the whole week!</div>`;
             root.appendChild(b); b.addEventListener('click', () => b.remove()); Voice.say(PHRASES.shabash);
-          }, 2300);
-        }, 600);
+          }, 900);
+        }, 500);
       }
     } else {
       replay(p, 'wiggle'); SFX.boing(); misses++;
-      if (misses >= 2){ const k = bankOrder.indexOf(D[n]); const h = $$('#bank .planet', root)[k]; h.style.filter = 'drop-shadow(0 0 26px #FFC83D)'; replay(h, 'boing'); }
+      if (misses >= 2){ const k = bankOrder.indexOf(D[n]); const h = $$('#bank .dtile', root)[k]; h.style.filter = 'drop-shadow(0 0 26px #FFC83D)'; replay(h, 'boing'); }
     }
   }));
   $('#again', root).addEventListener('click', () => render(cur, 0));
@@ -990,8 +960,8 @@ function sSpin(root, c){
   let segs = '';
   D.forEach((d, i) => {
     const [x0, y0] = pt(i * seg, R), [x1, y1] = pt((i + 1) * seg, R), [px, py] = pt((i + .5) * seg, 190);
-    segs += `<path d="M${CX} ${CX} L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} Z" fill="${d.c2}" stroke="#0A1540" stroke-width="5"/>`;
-    segs += `<g transform="rotate(${(i + .5) * seg} ${px} ${py})">${planetSVG(d, `x="${px - 62}" y="${py - 62}" width="124" height="124"`)}</g>`;
+    segs += `<path d="M${CX} ${CX} L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} Z" fill="${d.c3}" stroke="#0A1540" stroke-width="5"/>`;
+    segs += `<g transform="rotate(${(i + .5) * seg} ${px} ${py})">${daySVG(d, `x="${px - 62}" y="${py - 62}" width="124" height="124"`)}</g>`;
   });
   let pegs = ''; for (let i = 0; i < N; i++){ const [x, y] = pt(i * seg, R); pegs += `<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="#C98F00" stroke-width="3"/>`; }
   root.innerHTML = `
@@ -1015,16 +985,16 @@ function sSpin(root, c){
   function land(d, mode){
     SFX.ding(); burstAt(card, 90);
     if (mode === 'today'){
-      card.innerHTML = `${planetBtn(d, 170)}<div class="sw">ਅੱਜ <span style="color:${d.c1}">${d.pa}</span> ਹੈ!</div><div class="sen en">Today is ${d.en}!</div>`;
+      card.innerHTML = `${dayBtn(d, 170)}<div class="sw">ਅੱਜ <span style="color:${d.c1}">${d.pa}</span> ਹੈ!</div><div class="sen en">Today is ${d.en}!</div>`;
       Voice.say(d, {pa: `ਅੱਜ ${d.pa} ਹੈ`, hi: `अज्ज ${d.hi} है`});
     } else {
-      card.innerHTML = `${planetBtn(d, 170)}<div class="ph">ਇਹ ਕਿਹੜਾ ਦਿਨ ਹੈ?</div><div class="sen en">Which day is this planet?</div><button class="pill gold reveal" id="tell">ਦੱਸੋ! <span class="en">Tell me</span></button>`;
+      card.innerHTML = `${dayBtn(d, 170)}<div class="ph">ਇਹ ਕਿਹੜਾ ਦਿਨ ਹੈ?</div><div class="sen en">Which day is this?</div><button class="pill gold reveal" id="tell">ਦੱਸੋ! <span class="en">Tell me</span></button>`;
       $('#tell', card).addEventListener('click', e => {
         const sw = document.createElement('div'); sw.className = 'sw pop-in'; sw.style.color = d.c1; sw.textContent = d.pa;
         $('.ph', card).replaceWith(sw); e.currentTarget.remove(); $('.sen', card).textContent = d.en; SFX.ding(); burstAt(card, 60); award(card, 1); Voice.say(d);
       });
     }
-    const p = $('.planet', card); p.addEventListener('click', () => planetTap(p, d)); replay(p, 'boing');
+    const p = $('.dtile', card); p.addEventListener('click', () => dayTap(p, d)); replay(p, 'boing');
   }
   $('#today', root).addEventListener('click', () => spinTo(D.findIndex(d => d.js === new Date().getDay()), 'today'));
   $('#spin', root).addEventListener('click', () => spinTo(Math.random() * N | 0, 'guess'));
@@ -1036,10 +1006,10 @@ function sEnd(root, c){
   root.innerHTML = `
     <div class="end-title drop-in">ਸ਼ਾਬਾਸ਼!</div>
     <div class="end-sub en pop-in" style="--d:.4s">Well done, superstars! Now you know the days of the week.</div>
-    <div class="end-row">${D.map((d, i) => planetBtn(d, 150)).join('')}</div>
+    <div class="end-row">${D.map((d, i) => dayBtn(d, 150)).join('')}</div>
     <div class="end-stars pop-in" style="--d:.8s">${stars ? `<span>${ICON.star.replace('<svg', '<svg width="56" height="56"')}</span><span>ਤੁਸੀਂ <b>${gn(stars)}</b> ਤਾਰੇ ਜਿੱਤੇ!</span><span class="en">You won ${stars} stars!</span>` : ''}
       <button class="pill" id="restart">${ICON.again}ਦੁਬਾਰਾ <span class="en">Start again</span></button></div>`;
-  $$('.end-row .planet', root).forEach((p, i) => p.addEventListener('click', () => planetTap(p, D[i])));
+  $$('.end-row .dtile', root).forEach((p, i) => p.addEventListener('click', () => dayTap(p, D[i])));
   $('#restart', root).addEventListener('click', () => go(0));
   c.later(() => { SFX.fanfare(); Voice.say(PHRASES.shabash); }, 500);
   const fire = () => burst(innerWidth * (.15 + Math.random() * .7), innerHeight * (.15 + Math.random() * .35), 70);
