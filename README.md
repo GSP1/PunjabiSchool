@@ -11,6 +11,7 @@ Fun, clickable lessons that run in a web browser, used like a PowerPoint.
 index.html                  ← the lesson library (start here)
 lessons/
   days-of-the-week.html     ← one file per lesson
+  new-year.html
   thumbnails/               ← the pictures shown in the library
 ```
 
@@ -66,3 +67,38 @@ Recordings and settings are kept in the browser on that computer. If you use a d
 
 ### Changing the words
 All the words are near the top of the `<script>` section in `lessons/days-of-the-week.html`, under **LESSON CONTENT**. You can open the file in Notepad, change a word, and save.
+
+## ਨਵਾਂ ਸਾਲ ਮੁਬਾਰਕ (Celebrating the New Year) · Year R
+
+File: `lessons/new-year.html`
+
+It works the same way as Days of the Week: the same arrows, keys, clicker, full-screen button, class stars, voice recording and phone support.
+
+### What is in the lesson (13 slides)
+| # | Slide | What the children do |
+|---|-------|----------------------|
+| 1 | ਨਵਾਂ ਸਾਲ ਮੁਬਾਰਕ! | The old year's calendar card turns over into the new year, with fireworks. Tap it to turn it back and forth. |
+| 2 | ਪੁਰਾਣਾ ਸਾਲ, ਨਵਾਂ ਸਾਲ | Press **ਅਲਵਿਦਾ!** to wave goodbye to the sleepy old year, then **ਜੀ ਆਇਆਂ ਨੂੰ!** to welcome the new one. Word chips for ਸਾਲ, ਪੁਰਾਣਾ and ਨਵਾਂ. |
+| 3 | ਆਓ ਕਹੀਏ! | Tap the boy to say ਨਵਾਂ ਸਾਲ ਮੁਬਾਰਕ! and the girl answers ਤੁਹਾਨੂੰ ਵੀ! **Clap it** claps the syllables. **All together** counts ੩ ੨ ੧ and the whole class shouts it. |
+| 4 | ਵਾਹਿਗੁਰੂ ਜੀ ਦਾ ਸ਼ੁਕਰ | Tap six things we are thankful for (family, friends, home, food, water, school). Each flies into the folded hands. When all six are in, everyone says ਵਾਹਿਗੁਰੂ ਜੀ, ਤੇਰਾ ਸ਼ੁਕਰ ਹੈ! |
+| 5 | ਨਵਾਂ ਸਾਲ ਕਿਵੇਂ ਮਨਾਉਂਦੇ ਹਾਂ? | Three ways to celebrate: Gurdwara, fireworks, home with family. Count a show of hands with the **+** buttons. |
+| 6 | ਗੁਰੂ ਅਤੇ ਸੰਗਤ ਨਾਲ | A Gurdwara at night lights up with deepmala. Tap the Nishan Sahib, and the cards for ਸੰਗਤ, ਕੀਰਤਨ, ਅਰਦਾਸ and ਕੜਾਹ ਪ੍ਰਸ਼ਾਦ. |
+| 7 | ਆਤਿਸ਼ਬਾਜ਼ੀ! | Tap the sky to launch a firework. Its colour is said and written in Punjabi (ਲਾਲ, ਪੀਲਾ, ਹਰਾ …). Pick a colour, or press **Big show**. Includes a "watch from far away" reminder. |
+| 8 | ਪਰਿਵਾਰ ਨਾਲ ਘਰ | Open the curtains of six windows to meet ਦਾਦਾ ਜੀ, ਦਾਦੀ ਜੀ, ਪਾਪਾ, ਮੰਮੀ, ਭੈਣ and ਭਰਾ. |
+| 9 | ਉਲਟੀ ਗਿਣਤੀ! | The mock countdown. Press **Start**: big Punjabi numbers count down from ੧੦ while the clock ticks to midnight, then the year turns over with fireworks. Switch to **Children count** to turn the voice off so the class shouts the numbers. |
+| 10 | ਲੱਭੋ! (game) | Hear a word and tap the right picture. 5 rounds. |
+| 11 | ਨਵਾਂ ਸਾਲ ਬਣਾਓ! (game) | Pop the number balloons in the right order to build the new year (੨ ੦ ੨ ੭). |
+| 12 | ਕੀ ਕਹੀਏ? (game) | What do we say? At midnight, when a friend says Happy New Year, at Ardas, to the old year and to the new year. Pick the right speech bubble. |
+| 13 | ਸ਼ਾਬਾਸ਼! | Celebration with the family, fireworks and the class stars. |
+
+### Teacher settings (gear button, or press **T**)
+- **The new year:** type it in or use − and +. It starts at **2027** (so the lesson shows 2026 → 2027). The old year is always one before. Every slide, game and the countdown use it.
+- **Show years as** Gurmukhi numbers (੨੦੨੭) or 2027.
+- **Happy New Year:** ਨਵਾਂ ਸਾਲ ਮੁਬਾਰਕ! or ਨਵੇਂ ਸਾਲ ਦੀਆਂ ਵਧਾਈਆਂ!
+- **Thanking Vaheguru:** ਵਾਹਿਗੁਰੂ ਜੀ, ਤੇਰਾ ਸ਼ੁਕਰ ਹੈ! or ਸ਼ੁਕਰ ਹੈ ਵਾਹਿਗੁਰੂ ਜੀ! or ਵਾਹਿਗੁਰੂ ਜੀ ਦਾ ਧੰਨਵਾਦ!
+- **Countdown starts from** ੧੦ or ੫.
+- Show or hide English and the sounds-like spelling, record your own voice for every word (grouped by topic), and reset stars.
+
+The computer voice can say years from 2020 to 2040 (ਦੋ ਹਜ਼ਾਰ ਸਤਾਈ). For a year outside that, record it yourself in the settings. Each year has its own recording, so next year you only need to record the new one.
+
+All the words are near the top of the `<script>` section in `lessons/new-year.html`, under **LESSON CONTENT**.
