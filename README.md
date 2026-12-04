@@ -1,15 +1,27 @@
-# Guru Nanak Punjabi School: Year R interactive slides
+# Guru Nanak Punjabi School: interactive lessons
 
 Fun, clickable lessons that run in a web browser, used like a PowerPoint.
 
-## ਹਫ਼ਤੇ ਦੇ ਦਿਨ (Days of the Week)
+## Getting started
+1. Download this whole folder (on GitHub: green **Code** button → **Download ZIP**) and unzip it onto the classroom laptop or a USB stick. Keep the files together in their folders.
+2. Double-click **`index.html`**. It opens the lesson library in Chrome or Edge.
+3. Pick a lesson. Inside the lesson, press **F** (or the square button at the top right) to go full screen. The home button at the top left goes back to the library.
 
-File: `days-of-the-week.html`
+```
+index.html                  ← the lesson library (start here)
+lessons/
+  days-of-the-week.html     ← one file per lesson
+  thumbnails/               ← the pictures shown in the library
+```
 
-### How to open it
-1. Copy `days-of-the-week.html` onto the classroom laptop or a USB stick.
-2. Double-click it. It opens in Chrome or Edge (both work best).
-3. Press **F** (or the square button at the top right) to go full screen.
+## Adding a new lesson
+1. Put the lesson file in `lessons/`, with a home button linking to `../index.html` like the existing lesson has.
+2. Add a 16:9 picture for it in `lessons/thumbnails/` (a screenshot of its title slide works well).
+3. Open `index.html` in a text editor and copy the block in the `LESSONS` list near the bottom, then change the title, year, date, picture and description. Lessons are grouped into a row per year (Year R, Year 1, …). The newest lesson is featured at the top, and lessons from the last 30 days get a NEW badge.
+
+## ਹਫ਼ਤੇ ਦੇ ਦਿਨ (Days of the Week) · Year R
+
+File: `lessons/days-of-the-week.html`
 
 No internet is needed. If the computer is online, it uses a rounder, friendlier Punjabi font. Offline it uses the computer's own Punjabi font, and everything still works.
 
@@ -53,4 +65,4 @@ Recording your own voice gives the best result, and it only takes a few minutes.
 Recordings and settings are kept in the browser on that computer. If you use a different laptop at school, record there once (or upload the same clips).
 
 ### Changing the words
-All the words are near the top of the `<script>` section in `days-of-the-week.html`, under **LESSON CONTENT**. You can open the file in Notepad, change a word, and save.
+All the words are near the top of the `<script>` section in `lessons/days-of-the-week.html`, under **LESSON CONTENT**. You can open the file in Notepad, change a word, and save.

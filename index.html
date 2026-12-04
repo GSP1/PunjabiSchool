@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ਪਾਠ · Punjabi Lessons</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: a streaming-style lesson library. A featured lesson fills the top,
+   then one horizontal shelf of lesson cards per year group.
+   Deliberately single-theme: the same night sky as the lessons themselves. */
+:root{
+  --bg:#0A1238; --bg-2:#111B4D; --card:#16205A; --line:rgba(255,255,255,.14);
+  --ink:#FFFFFF; --ink-soft:#C3CCF2; --ink-dim:#8C97CF;
+  --gold:#FFC83D; --gold-deep:#C98F00; --pink:#FF7AB6;
+  --face:#2B1B3D;
+  --f:'Baloo Paaji 2','Noto Sans Gurmukhi','Raavi','Mukta Mahee','Nirmala UI',system-ui,sans-serif;
+  --gutter:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:dark;
+}
+@media (min-width:900px){ :root{ --gutter:max(48px, env(safe-area-inset-left, 0px)); --gutter-r:max(48px, env(safe-area-inset-right, 0px)); } }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.5;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;padding-left:var(--gutter);padding-right:var(--gutter-r);background:linear-gradient(180deg,rgba(10,18,56,.95) 0%,rgba(10,18,56,.75) 70%,rgba(10,18,56,0) 100%)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
+.logo{display:flex;align-items:center;gap:12px;min-width:0}
+.logo-mark{width:44px;height:44px;flex:none;border-radius:12px;background:var(--gold);color:var(--face);display:grid;place-items:center;font-weight:800;font-size:28px;line-height:1}
+.logo-text{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.logo-text b{font-size:20px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo-text span{font-size:14px;color:var(--ink-soft);letter-spacing:.04em}
+.count{font-size:15px;color:var(--ink-soft);white-space:nowrap}
+
+/* hero */
+.hero{position:relative;margin-top:-72px;min-height:min(78vh,620px);display:flex;align-items:flex-end;overflow:hidden}
+.hero-img{position:absolute;top:0;bottom:0;right:0;width:min(62%,980px);background-size:cover;background-position:center}
+.hero-img::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,var(--bg) 0%,rgba(10,18,56,.6) 22%,rgba(10,18,56,0) 50%),
+  linear-gradient(0deg,var(--bg) 0%,rgba(10,18,56,0) 38%)}
+.hero-body{position:relative;width:100%;padding-block:120px 48px;padding-left:var(--gutter);padding-right:var(--gutter-r);display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:760px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.hero h1{margin:0;font-size:clamp(54px,9vw,104px);line-height:1.3;font-weight:800;text-wrap:balance}
+.hero h1 .w1{color:var(--gold)} .hero h1 .w3{color:var(--pink)}
+.hero .sub{font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--ink);margin:-6px 0 0}
+.hero p.desc{margin:4px 0 0;color:var(--ink-soft);font-size:18px;max-width:58ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--ink-soft);font-size:15px;margin-top:4px}
+.facts span{display:inline-flex;align-items:center;gap:6px}
+.facts .tag{border:1px solid var(--line);border-radius:6px;padding:0 8px;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:30px;font-size:19px;font-weight:700;transition:transform .15s,background .15s}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-play{background:var(--gold);color:var(--face);box-shadow:0 5px 0 var(--gold-deep)}
+.btn-play:hover{transform:translateY(-2px)}
+.btn-play:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gold-deep)}
+.btn-ghost{background:rgba(255,255,255,.12);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+
+/* shelves */
+main{padding-bottom:40px}
+.shelf{margin-top:28px}
+.shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-left:var(--gutter);padding-right:var(--gutter-r);margin-bottom:12px}
+.shelf-head h2{margin:0;font-size:26px;font-weight:800;line-height:1.3;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.shelf-head h2 small{font-size:16px;font-weight:600;color:var(--ink-dim)}
+.arrows{display:flex;gap:8px}
+.arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);display:grid;place-items:center}
+.arrow:hover{background:rgba(255,255,255,.18)}
+.arrow[disabled]{opacity:.3;cursor:default}
+.arrow svg{width:20px;height:20px}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gutter);padding-block:10px 22px;padding-left:var(--gutter);padding-right:var(--gutter-r);scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+
+.card{flex:none;width:clamp(260px,30vw,360px);scroll-snap-align:start;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.9,.3,1.2),box-shadow .25s,border-color .25s}
+a.card:hover,a.card:focus-visible{transform:translateY(-6px) scale(1.03);box-shadow:0 22px 50px rgba(0,0,0,.5);border-color:rgba(255,200,61,.6);outline:none}
+.thumb{position:relative;aspect-ratio:16/9;max-width:100%;background:var(--bg-2);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+a.card:hover .thumb img{transform:scale(1.05)}
+.badge{position:absolute;top:10px;left:10px;background:var(--pink);color:#fff;font-size:13px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:0 8px;line-height:1.8}
+.playdot{position:absolute;right:12px;bottom:12px;width:52px;height:52px;border-radius:50%;background:var(--gold);color:var(--face);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.4);transform:scale(.85);opacity:.92;transition:transform .2s,opacity .2s}
+.playdot svg{width:24px;height:24px;margin-left:3px}
+a.card:hover .playdot{transform:scale(1);opacity:1}
+.meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px;flex:1}
+.meta h3{margin:0;font-size:26px;line-height:1.35;font-weight:800}
+.meta .en{font-size:17px;font-weight:600;color:var(--ink-soft);line-height:1.3}
+.meta p{margin:6px 0 0;font-size:15px;color:var(--ink-dim);line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:13px;font-weight:600;border-radius:999px;padding:1px 10px;background:rgba(255,255,255,.08);color:var(--ink-soft)}
+
+.card.soon{background:transparent;border-style:dashed}
+.card.soon .thumb{display:grid;place-items:center;background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 14px,transparent 14px 28px)}
+.soon-icon{width:64px;height:64px;border-radius:50%;border:2px dashed var(--ink-dim);display:grid;place-items:center;color:var(--ink-dim);font-size:36px;line-height:1}
+
+.tips{margin:44px var(--gutter-r) 0 var(--gutter);padding:20px 22px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tips div{min-width:0}
+.tips b{display:block;font-size:16px}
+.tips span{font-size:15px;color:var(--ink-dim)}
+kbd{font-family:ui-monospace,Consolas,monospace;font-size:13px;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;color:var(--ink)}
+footer{padding-block:28px;padding-left:var(--gutter);padding-right:var(--gutter-r);color:var(--ink-dim);font-size:14px}
+
+@media (max-width:700px){
+  .hero{min-height:0;flex-direction:column;align-items:stretch;margin-top:0}
+  .hero-img{position:relative;aspect-ratio:4/3;width:100%;max-width:100%;inset:auto}
+  .hero-img::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(10,18,56,0) 45%)}
+  .hero-body{padding-block:0 24px;margin-top:-28px}
+  .count{display:none}
+  .arrows{display:none}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#top" aria-label="Punjabi lessons home">
+    <span class="logo-mark" aria-hidden="true">ੳ</span>
+    <span class="logo-text"><b>ਗੁਰੂ ਨਾਨਕ ਪੰਜਾਬੀ ਸਕੂਲ</b><span>LESSON LIBRARY · ਪਾਠ</span></span>
+  </a>
+  <span class="count" id="count"></span>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero" aria-label="Featured lesson"></section>
+  <div id="shelves"></div>
+
+  <section class="tips" aria-label="Tips for teachers">
+    <div><b>Full screen</b><span>Inside a lesson press <kbd>F</kbd>, or the square button at the top right.</span></div>
+    <div><b>Clickers work</b><span>A presentation clicker or the <kbd>→</kbd> <kbd>←</kbd> keys move through the slides.</span></div>
+    <div><b>Your own voice</b><span>Press <kbd>T</kbd> in a lesson to record how you say each word.</span></div>
+    <div><b>Back to this page</b><span>Every lesson has a home button at the top left.</span></div>
+  </section>
+</main>
+<footer>Made for the volunteer teachers of Guru Nanak Punjabi School. Works offline once the files are on your computer.</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ===================================================================
+   LESSONS: add a new lesson by copying one block below.
+   year   – the shelf it appears on (e.g. 'Year R', 'Year 1')
+   added  – YYYY-MM-DD; lessons from the last 30 days get a NEW badge
+   The newest lesson is featured at the top of the page.
+   =================================================================== */
+const LESSONS = [
+  {
+    id: 'days-of-the-week',
+    href: 'lessons/days-of-the-week.html',
+    thumb: 'lessons/thumbnails/days-of-the-week.jpg',       // card picture (16:9)
+    hero: 'lessons/thumbnails/days-of-the-week-hero.jpg',   // optional bigger picture when featured
+    pa: ['ਹਫ਼ਤੇ', 'ਦੇ', 'ਦਿਨ'],
+    en: 'Days of the Week',
+    year: 'Year R',
+    added: '2026-11-28',
+    slides: 16,
+    minutes: 20,
+    desc: 'Meet the seven day friends, count to ੭, clap each word, sing the week and play three games.',
+    tags: ['Words', 'Counting', 'Song', '3 games']
+  }
+];
+
+const YEAR_ORDER = ['Year R', 'Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Year 6'];
+const YEAR_PA = {'Year R': 'ਰਿਸੈਪਸ਼ਨ', 'Year 1': 'ਪਹਿਲੀ ਜਮਾਤ', 'Year 2': 'ਦੂਜੀ ਜਮਾਤ', 'Year 3': 'ਤੀਜੀ ਜਮਾਤ', 'Year 4': 'ਚੌਥੀ ਜਮਾਤ', 'Year 5': 'ਪੰਜਵੀਂ ਜਮਾਤ', 'Year 6': 'ਛੇਵੀਂ ਜਮਾਤ'};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isNew = l => (Date.now() - new Date(l.added + 'T00:00:00').getTime()) < 30 * 864e5;
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';
+const lessons = LESSONS.slice().sort((a, b) => b.added.localeCompare(a.added));
+
+/* featured */
+const f = lessons[0];
+document.getElementById('hero').innerHTML = `
+  <div class="hero-img" style="background-image:url('${esc(f.hero || f.thumb)}')" role="img" aria-label="${esc(f.en)} title slide"></div>
+  <div class="hero-body">
+    <div class="eyebrow">${isNew(f) ? 'New lesson' : 'Featured lesson'} · ${esc(f.year)}</div>
+    <h1 lang="pa">${f.pa.map((w, i) => `<span class="w${i + 1}">${esc(w)}</span>`).join(' ')}</h1>
+    <div class="sub">${esc(f.en)}</div>
+    <p class="desc">${esc(f.desc)}</p>
+    <div class="facts"><span class="tag">${esc(f.year)}</span><span>${f.slides} slides</span><span>About ${f.minutes} minutes</span><span>${f.tags.map(esc).join(' · ')}</span></div>
+    <div class="actions">
+      <a class="btn btn-play" href="${esc(f.href)}">${PLAY}Start lesson</a>
+    </div>
+  </div>`;
+
+/* shelves, one per year group */
+const years = [...new Set(lessons.map(l => l.year))].sort((a, b) => (YEAR_ORDER.indexOf(a) + 99) % 99 - (YEAR_ORDER.indexOf(b) + 99) % 99);
+const card = l => `
+  <a class="card" href="${esc(l.href)}" aria-label="${esc(l.en)}, ${esc(l.year)}">
+    <div class="thumb"><img src="${esc(l.thumb)}" alt="" loading="lazy">${isNew(l) ? '<span class="badge">NEW</span>' : ''}<span class="playdot">${PLAY}</span></div>
+    <div class="meta">
+      <h3 lang="pa">${l.pa.map(esc).join(' ')}</h3>
+      <div class="en">${esc(l.en)}</div>
+      <p>${esc(l.desc)}</p>
+      <div class="chips"><span>${l.slides} slides</span><span>~${l.minutes} min</span>${l.tags.slice(0, 2).map(t => `<span>${esc(t)}</span>`).join('')}</div>
+    </div>
+  </a>`;
+const soon = `
+  <div class="card soon" aria-label="More lessons coming soon">
+    <div class="thumb"><span class="soon-icon" aria-hidden="true">+</span></div>
+    <div class="meta"><h3 lang="pa">ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ</h3><div class="en">More lessons coming soon</div></div>
+  </div>`;
+const ARROW = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+document.getElementById('shelves').innerHTML = years.map((y, i) => {
+  const ls = lessons.filter(l => l.year === y);
+  return `<section class="shelf" aria-labelledby="sh${i}">
+    <div class="shelf-head"><h2 id="sh${i}">${esc(y)} <small lang="pa">${esc(YEAR_PA[y] || '')} · ${ls.length} ${ls.length === 1 ? 'lesson' : 'lessons'}</small></h2>
+      <div class="arrows"><button class="arrow" data-dir="-1" aria-label="Scroll left">${ARROW('M15 5l-7 7 7 7')}</button><button class="arrow" data-dir="1" aria-label="Scroll right">${ARROW('M9 5l7 7-7 7')}</button></div></div>
+    <div class="track">${ls.map(card).join('')}${soon}</div>
+  </section>`;
+}).join('');
+document.getElementById('count').textContent = `${lessons.length} ${lessons.length === 1 ? 'lesson' : 'lessons'}`;
+
+/* shelf arrows: only enabled when there is more to scroll */
+document.querySelectorAll('.shelf').forEach(sh => {
+  const tr = sh.querySelector('.track'), [l, r] = sh.querySelectorAll('.arrow');
+  const upd = () => { l.disabled = tr.scrollLeft < 4; r.disabled = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4; };
+  sh.querySelectorAll('.arrow').forEach(b => b.addEventListener('click', () => tr.scrollBy({left: +b.dataset.dir * tr.clientWidth * .85, behavior: 'smooth'})));
+  tr.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd();
+});
+})();
+</script>
+</body>
+</html>
