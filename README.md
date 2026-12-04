@@ -115,19 +115,19 @@ File: `lessons/chaar-sahibzade.html`
 
 A Sikh history lesson about the four sons of Guru Gobind Singh Ji: who they were, their family, and their story, told gently for 4 and 5 year olds. It works the same way as the days of the week lesson (arrows, clicker, swipe, full screen, class stars, teacher settings with **T**).
 
-Out of respect, the Gurus, Matas and Sahibzade are never drawn with faces. Each person is a round emblem: a dastaar (or a chunni for the Matas) above the first Gurmukhi letter of their name. The four brothers also carry their number, ੧ for the eldest to ੪ for the youngest.
+Each person is a friendly cartoon portrait drawn inside the lesson file (no picture files needed). The elder two brothers wear armour, the younger two wear blue dastaars with a white plume, Guru Gobind Singh Ji has his kalgi, and the Matas wear chunnis. The four brothers also carry their number, ੧ for the eldest to ੪ for the youngest. Their names are always given in full with **ਬਾਬਾ** in front, e.g. ਬਾਬਾ ਅਜੀਤ ਸਿੰਘ ਜੀ.
 
 ### What is in the lesson (19 slides)
 | # | Slide | What the children do |
 |---|-------|----------------------|
 | 1 | ਚਾਰ ਸਾਹਿਬਜ਼ਾਦੇ | The four brothers circle a big ੪ ਚਾਰ. Tap one to hear his name. |
 | 2 | ਕਿੰਨੇ ਸਾਹਿਬਜ਼ਾਦੇ? | Tap the clouds to count ੧ to ੪ and find each brother. *Chaar* = four, *Sahibzade* = sons of the Guru. |
-| 3 | ਪਰਿਵਾਰ | Build the family tree: the four sons, then **ਹੋਰ ਵੇਖੋ** brings in Papa and the two mothers, then Dada ji and Dadi ji. Tap anyone to hear who they are. |
+| 3 | ਪਰਿਵਾਰ | The family tree grows by itself: the four sons, then Papa and the two mothers, then Dada ji and Dadi ji. Tap anyone to hear who they are, or press **ਕੌਣ ਕੌਣ ਹੈ? Who's who?** to go round everyone in turn. |
 | 4 | ਦਾਦਾ ਜੀ | Guru Tegh Bahadur Ji, the 9th Guru: Papa's papa. |
 | 5 | ਦਾਦੀ ਜੀ | Mata Gujri Ji: Papa's mummy, who looked after the little Sahibzade. |
 | 6 | ਪਿਤਾ ਜੀ | Guru Gobind Singh Ji, the 10th Guru, with his white hawk and blue horse. |
 | 7 | ਮਾਤਾ ਜੀ | Mata Sundari Ji (mother of Baba Ajit Singh Ji) and Mata Jito Ji (mother of the other three). |
-| 8–11 | One slide per brother | His name in big letters, **Clap it** to clap the syllables, what his name means, one fact, and his age. |
+| 8–11 | One slide per brother | His full name in big letters (ਬਾਬਾ … ਸਿੰਘ ਜੀ), **Clap it** to clap the syllables, what his name means, one fact, and his age. |
 | 12 | ਕੀ ਇੱਕੋ ਜਿਹਾ ਹੈ? | **Show me** lights up ਸਿੰਘ in every name. ਸਿੰਘ means lion! |
 | 13 | ਵੱਡੇ ਜਾਂ ਛੋਟੇ? (game) | Is each brother one of the big Sahibzade (with Papa at Chamkaur) or the little Sahibzade (with Dadi ji at Sirhind)? |
 | 14 | ਕਹਾਣੀ ਸੁਣੋ | A 7-page picture story: Anandpur Sahib, the Sarsa river, Chamkaur, the Thanda Burj, Baba Moti Ram Mehra Ji's warm milk, “Waheguru Ji Ki Fateh!”, and how we remember them at Fatehgarh Sahib. The next arrow or clicker turns the pages first. |
