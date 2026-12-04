@@ -11,6 +11,7 @@ Fun, clickable lessons that run in a web browser, used like a PowerPoint.
 index.html                  ← the lesson library (start here)
 lessons/
   days-of-the-week.html     ← one file per lesson
+  my-house.html
   thumbnails/               ← the pictures shown in the library
 ```
 
@@ -66,3 +67,43 @@ Recordings and settings are kept in the browser on that computer. If you use a d
 
 ### Changing the words
 All the words are near the top of the `<script>` section in `lessons/days-of-the-week.html`, under **LESSON CONTENT**. You can open the file in Notepad, change a word, and save.
+
+## ਮੇਰਾ ਘਰ ਤੇ ਮੇਰਾ ਆਂਢ-ਗੁਆਂਢ (My House and My Neighbourhood) · Year R
+
+File: `lessons/my-house.html`
+
+It works just like Days of the Week: the same arrows, clicker, keys, full screen, phone tips and class star counter.
+
+### What the children learn
+- **Rooms (ਕਮਰੇ):** ਬੈਠਕ (living room), ਰਸੋਈ (kitchen), ਸੌਣ ਵਾਲਾ ਕਮਰਾ (bedroom), ਗੁਸਲਖ਼ਾਨਾ (bathroom), ਬਗੀਚਾ (garden)
+- **Things in the house:** ਸੋਫ਼ਾ, ਘੜੀ, ਦਰਵਾਜ਼ਾ, ਤਵਾ, ਮੇਜ਼, ਕੁਰਸੀ, ਪਲੰਘ, ਸਿਰਹਾਣਾ, ਖਿੜਕੀ, ਬਾਲਟੀ, ਸਾਬਣ, ਤੌਲੀਆ, ਝੂਲਾ, ਫੁੱਲ
+- **Places nearby:** ਸਕੂਲ, ਦੁਕਾਨ, ਪਾਰਕ, ਗੁਰਦੁਆਰਾ, ਹਸਪਤਾਲ, ਡਾਕਖ਼ਾਨਾ
+- **Letters:** every word shows its first letter in gold, with the letter's name in a gold bubble (ਕ ਕੱਕਾ, ਬ ਬੱਬਾ …). Tap the bubble to hear the letter name, then the word.
+- **Speaking:** short sentences to say together: ਇਹ ਰਸੋਈ ਹੈ। (This is the kitchen.) and ਮੇਰੇ ਘਰ ਦੇ ਕੋਲ ਸਕੂਲ ਹੈ। (There is a school near my house.) Tap the white sentence to hear it.
+
+### The pink “ਤੁਸੀਂ ਬੋਲੋ / Your turn” button
+It says the word, then the button turns red with a microphone and counts three dots while the class says it back. The first time for each word on a slide, the class wins a star. In the teacher settings you can switch on the **parrot echo**: the computer records the class during those three seconds and plays them straight back in a squeaky parrot voice. Nothing is saved. The parrot needs the browser to be allowed to use the microphone.
+
+### What is in the lesson (14 slides)
+| # | Slide | What the children do |
+|---|-------|----------------------|
+| 1 | ਮੇਰਾ ਘਰ | Title. Tap the house to hear ਮੇਰਾ ਘਰ, tap Moti the puppy to hear him bark. |
+| 2 | ਬੱਤੀਆਂ ਜਗਾਓ! | A doll's house in the dark. Tap each room to switch its light on and hear its name, counting ੧ to ੫ as you go. |
+| 3–7 | One slide per room | The room's word with its first letter, the sentence ਇਹ … ਹੈ, **Listen** and **Your turn**. Then “What is in the room?”: tap the things in the picture to find them all. |
+| 8 | ਘਰ ਦੀਆਂ ਚੀਜ਼ਾਂ | All 14 things with their first letters. Tap one to hear its letter name and then the word. |
+| 9 | ਅੱਖਰ ਲੱਭੋ! (game) | A letter appears (ਕ ਕੱਕਾ). Tap the picture whose word starts with it. 6 rounds. |
+| 10 | ਕਿਹੜੇ ਕਮਰੇ ਵਿੱਚ? (game) | A thing appears. Tap the room it belongs in and it flies in. The rooms fill up as you play. 6 rounds. |
+| 11 | ਮੇਰਾ ਆਂਢ-ਗੁਆਂਢ | A street with ਮੇਰਾ ਘਰ in the middle. Tap a place and Moti walks there; its word, letter and sentence appear. A tick marks each place visited. |
+| 12 | ਸੁਣੋ ਤੇ ਲੱਭੋ! (game) | Hear a place and tap it. **Hide word** makes it a listening-only challenge. 5 rounds. |
+| 13 | ਜਾਦੂ ਦਾ ਡੱਬਾ (game) | Open the magic box: a room, thing or place pops out. The class says what it is (**Your turn**), then **Tell me** shows and says the answer. **Another** closes the box again. |
+| 14 | ਸ਼ਾਬਾਸ਼! | Celebration, with the number of stars the class won. |
+
+### Teacher settings (gear button, or press **T**)
+- **Bathroom:** choose ਗੁਸਲਖ਼ਾਨਾ or ਬਾਥਰੂਮ.
+- **Show or hide English** and the sounds-like spelling (e.g. “Rasoi”).
+- **Parrot echo** on or off.
+- **Record your own voice** for every word, every letter name and a few phrases, or upload clips. This works the same as in Days of the Week, and recordings for this lesson are kept separately.
+- **Reset stars.**
+
+### Changing the words
+The words are at the top of the `<script>` section in `lessons/my-house.html`, under **LESSON CONTENT**.

@@ -1,0 +1,1436 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ਮੇਰਾ ਘਰ · My House and My Neighbourhood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: one fixed 1600×900 stage, scaled to fit any screen like a PowerPoint slide, floating over a live starfield.
+   Same night-sky look as the other lessons: an evening street with lit-up windows reads well on a classroom projector. */
+:root{
+  --sky-top:#0A1540; --sky-bot:#1A2E78;
+  --ink:#FFFFFF; --ink-soft:#CFD8FF; --ink-dim:#8F9CD8;
+  --gold:#FFC83D; --gold-deep:#C98F00; --pink:#FF7AB6; --mint:#4BE08A; --coral:#FF6B5B;
+  --glass:rgba(255,255,255,.10); --glass-line:rgba(255,255,255,.24);
+  --face:#2B1B3D;
+  --panel:#F7F5FF; --panel-ink:#1E1A3A; --panel-soft:#5C5785; --panel-line:#DCD8F2;
+  --f-display:'Baloo Paaji 2','Noto Sans Gurmukhi','Raavi','Mukta Mahee','Nirmala UI',system-ui,sans-serif;
+  color-scheme:dark;
+}
+@property --tint{syntax:'<color>';inherits:true;initial-value:#3B4FD0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--sky-top);color:var(--ink);font-family:var(--f-display);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:4px;border-radius:16px}
+.en,.tr{font-family:var(--f-display)}
+body.no-en .en{display:none!important}
+body.no-tr .tr{display:none!important}
+
+/* ---------- sky ---------- */
+#sky{position:fixed;inset:0;background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-bot) 100%);--tint:#3B4FD0;transition:--tint 1.2s ease}
+#sky::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 28% 52%,color-mix(in srgb,var(--tint) 55%,transparent) 0%,transparent 70%);opacity:.55}
+#stars,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:50}
+
+/* ---------- stage ---------- */
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--scale,.2));transform-origin:center}
+.topbar{position:absolute;top:22px;left:32px;right:32px;height:64px;display:flex;justify-content:space-between;align-items:center;z-index:5;pointer-events:none}
+.topbar > *{pointer-events:auto}
+.brand{font-size:24px;font-weight:600;color:var(--ink-soft);letter-spacing:.01em;display:flex;gap:12px;align-items:center}
+.brand b{color:var(--ink);font-weight:700}
+.ibtn.home{color:var(--ink);text-decoration:none;margin-right:4px}
+.tools{display:flex;gap:12px;align-items:center}
+.ibtn{width:58px;height:58px;border-radius:50%;background:var(--glass);border:2px solid var(--glass-line);display:grid;place-items:center;transition:transform .15s,background .15s}
+.ibtn:hover{background:rgba(255,255,255,.2);transform:scale(1.06)}
+.ibtn svg{width:28px;height:28px}
+.starcount{height:58px;padding:0 22px 0 14px;border-radius:30px;background:var(--glass);border:2px solid var(--glass-line);display:flex;align-items:center;gap:8px;font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
+.starcount svg{width:40px;height:40px}
+.starcount.pulse{animation:boing .6s}
+.nav{position:absolute;bottom:20px;left:32px;right:32px;height:88px;display:flex;align-items:center;justify-content:space-between;z-index:5;pointer-events:none}
+.nav > *{pointer-events:auto}
+.navbtn{width:84px;height:84px;border-radius:50%;background:var(--gold);color:var(--face);display:grid;place-items:center;box-shadow:0 7px 0 var(--gold-deep);transition:transform .12s,box-shadow .12s}
+.navbtn:active{transform:translateY(6px);box-shadow:0 1px 0 var(--gold-deep)}
+.navbtn[disabled]{opacity:.25;cursor:default}
+.navbtn svg{width:40px;height:40px}
+.dots{display:flex;gap:12px;align-items:center}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--dc,rgba(255,255,255,.28));opacity:.55;transition:transform .25s,opacity .25s}
+.dot.on{opacity:1;transform:scale(1.6);box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+#slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0}
+.slide.in-next{animation:inNext .65s cubic-bezier(.2,.9,.3,1.15) both}
+.slide.in-prev{animation:inPrev .65s cubic-bezier(.2,.9,.3,1.15) both}
+.slide.out-next{animation:outNext .4s ease-in both;pointer-events:none}
+.slide.out-prev{animation:outPrev .4s ease-in both;pointer-events:none}
+@keyframes inNext{from{transform:translateX(160px) scale(.96);opacity:0}}
+@keyframes inPrev{from{transform:translateX(-160px) scale(.96);opacity:0}}
+@keyframes outNext{to{transform:translateX(-160px) scale(.96);opacity:0}}
+@keyframes outPrev{to{transform:translateX(160px) scale(.96);opacity:0}}
+
+/* ---------- shared pieces ---------- */
+.head{position:absolute;top:96px;left:0;right:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0;pointer-events:none}
+.head .pa{font-size:72px;font-weight:800;line-height:1.35;text-wrap:balance}
+.head .en{font-size:32px;color:var(--ink-soft);font-weight:500;line-height:1.2}
+.row{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:flex-start}
+
+/* every picture (thing, room, place) is one of these */
+.pic{position:relative;width:var(--s,160px);display:block;flex:none;border-radius:24px}
+.pic.k-item{aspect-ratio:1}
+.pic.k-place{aspect-ratio:220/240}
+.pic.k-room{aspect-ratio:4/3}
+.pic .fl{display:block;width:100%;height:100%;animation:bob 3.2s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.pic.nobob .fl{animation:none}
+.pic svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.pic.k-room .fl{border-radius:22px;overflow:hidden;border:5px solid #fff;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+.pic.k-room svg{filter:none}
+button.pic:hover svg{filter:drop-shadow(0 0 22px rgba(255,255,255,.45)) drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+button.pic.k-room:hover .fl{box-shadow:0 0 0 6px rgba(255,200,61,.6),0 12px 26px rgba(0,0,0,.4)}
+.boing{animation:boing .7s ease}
+.wiggle{animation:wiggle .55s ease}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite;animation-delay:var(--blink,0s)}
+.steam{transform-box:fill-box;transform-origin:50% 100%;animation:steam 2.4s ease-in-out infinite}
+.steam:nth-child(2){animation-delay:.6s}.steam:nth-child(3){animation-delay:1.2s}
+.smoke{transform-box:fill-box;transform-origin:center;animation:smoke 3s ease-in infinite}
+.smoke:nth-child(2){animation-delay:1s}.smoke:nth-child(3){animation-delay:2s}
+.label{font-size:36px;font-weight:700;line-height:1.4;text-align:center;white-space:nowrap}
+.label .en{display:block;font-size:22px;color:var(--ink-soft);font-weight:500;line-height:1.1}
+.f1{color:var(--gold)}
+.pill{height:76px;padding:0 30px;border-radius:40px;background:var(--glass);border:3px solid var(--glass-line);display:inline-flex;align-items:center;gap:12px;font-size:34px;font-weight:700;transition:transform .15s,background .15s;white-space:nowrap}
+.pill:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.pill .en{font-size:24px;color:var(--ink-soft);font-weight:500}
+.pill.gold{background:var(--gold);color:var(--face);border-color:var(--gold);box-shadow:0 7px 0 var(--gold-deep)}
+.pill.gold .en{color:#5a4100}
+.pill.gold:active{transform:translateY(5px);box-shadow:0 2px 0 var(--gold-deep)}
+.pill.on{background:#fff;color:var(--face);border-color:#fff}
+.pill.on .en{color:#4b456e}
+.pill svg{width:34px;height:34px;flex:none}
+/* "Your turn" speaking button */
+.pill.turn{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 7px 0 #C24E86;min-width:300px;justify-content:center}
+.pill.turn .en{color:#ffe3f0}
+.pill.turn.listening{background:#fff;color:var(--face);border-color:#fff;box-shadow:0 7px 0 #B9B3E0}
+.pill.turn.listening .en{color:#4b456e}
+.pill.turn.live{background:#E5383B;border-color:#E5383B;box-shadow:0 7px 0 #9E1F22}
+.pill.turn.live svg{animation:micpulse .7s ease-in-out infinite alternate}
+.pill.turn.parrot{background:var(--mint);border-color:var(--mint);color:var(--face);box-shadow:0 7px 0 #22995A}
+.pill.turn.yay{background:var(--gold);border-color:var(--gold);color:var(--face);box-shadow:0 7px 0 var(--gold-deep)}
+.dots3{display:inline-flex;gap:10px;margin-left:6px}
+.dots3 i{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.35);display:block;transition:background .2s,transform .2s}
+.dots3 i.on{background:#fff;transform:scale(1.2)}
+@keyframes micpulse{from{transform:scale(1)}to{transform:scale(1.25)}}
+/* letter bubble: the first letter of the word and its name */
+.lb{width:132px;height:132px;border-radius:50%;background:var(--gold);color:var(--face);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;box-shadow:0 7px 0 var(--gold-deep);transition:transform .15s}
+.lb b{font-size:76px;line-height:1;font-weight:800;margin-top:14px}
+.lb span{font-size:25px;font-weight:700;line-height:1.3}
+.lb:active{transform:translateY(5px);box-shadow:0 2px 0 var(--gold-deep)}
+.word{font-size:110px;font-weight:800;line-height:1.35;white-space:nowrap;text-align:left;display:inline-block;transition:transform .2s}
+.word.md{font-size:92px}
+.word.sm{font-size:70px}
+.word.shine{animation:boing .7s}
+.word .f1{display:inline-block;transition:transform .2s,text-shadow .2s}
+.word .f1.lit{transform:translateY(-10px) scale(1.15);text-shadow:0 0 30px var(--gold)}
+.wrow{display:flex;align-items:center;gap:28px}
+.sub2{display:flex;gap:24px;align-items:baseline}
+.sub2 .tr{font-size:38px;color:var(--ink-soft);font-weight:600;line-height:1.3}
+.sub2 .en{font-size:38px;font-weight:700;color:var(--rc,var(--gold));line-height:1.3}
+.sent{display:inline-flex;align-items:center;gap:14px;padding:8px 28px 8px 16px;border-radius:40px;background:#fff;color:var(--face);text-align:left;transition:transform .15s;box-shadow:0 6px 0 #B9B3E0}
+.sent svg{width:42px;height:42px;flex:none;color:var(--face)}
+.sent .pa2{font-size:38px;font-weight:700;line-height:1.35;display:block}
+.sent .pa2 b{color:#C2410C}
+.sent .en{font-size:22px;color:#4b456e;line-height:1.1;display:block;margin-bottom:6px}
+.sent:active{transform:translateY(4px);box-shadow:0 2px 0 #B9B3E0}
+.acts{display:flex;gap:18px;align-items:center}
+.pop-in{animation:popIn .6s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d,0s)}
+.drop-in{animation:dropIn .9s cubic-bezier(.2,1,.3,1) both;animation-delay:var(--d,0s)}
+.rounds{display:flex;gap:10px;position:absolute;top:118px;right:60px}
+.rounds i{width:26px;height:26px;border-radius:50%;border:3px solid var(--glass-line);display:block}
+.rounds i.done{background:var(--gold);border-color:var(--gold)}
+.banner{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;background:rgba(10,21,64,.97);border:4px solid var(--gold);border-radius:40px;padding:36px 64px;text-align:center;z-index:6;display:flex;flex-direction:column;align-items:center;gap:14px;animation:popIn .6s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.banner .big{font-size:110px;font-weight:800;line-height:1.3;color:var(--gold)}
+.banner .en{font-size:34px;color:var(--ink-soft)}
+
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes boing{0%{transform:scale(1)}20%{transform:scale(1.2,.84)}40%{transform:scale(.9,1.14)}60%{transform:scale(1.07,.95)}80%{transform:scale(.98,1.02)}100%{transform:scale(1)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes popIn{0%{transform:scale(0);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes dropIn{0%{transform:translateY(-220px) scale(.6);opacity:0}60%{transform:translateY(18px) scale(1.04);opacity:1}80%{transform:translateY(-6px)}100%{transform:none;opacity:1}}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-36px) rotate(-10deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-36px) rotate(10deg)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,200,61,.0)}50%{box-shadow:0 0 0 14px rgba(255,200,61,.35)}}
+@keyframes steam{0%{transform:translateY(8px);opacity:0}40%{opacity:.9}100%{transform:translateY(-18px);opacity:0}}
+@keyframes smoke{0%{transform:translate(0,10px) scale(.5);opacity:0}30%{opacity:.7}100%{transform:translate(14px,-40px) scale(1.4);opacity:0}}
+@keyframes wobble{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-5deg)}92%{transform:rotate(5deg)}95%{transform:rotate(-3deg)}98%{transform:rotate(2deg)}}
+@keyframes rise{0%{transform:translateY(220px) scale(.2);opacity:0}60%{transform:translateY(-20px) scale(1.08);opacity:1}100%{transform:none;opacity:1}}
+
+/* ---------- title ---------- */
+.t-left{position:absolute;left:110px;top:150px;width:780px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.t-chip{font-size:28px;font-weight:600;padding:6px 22px;border-radius:30px;background:var(--glass);border:2px solid var(--glass-line);color:var(--ink-soft)}
+.mega{font-size:160px;line-height:1.3;font-weight:800;margin:6px 0 0;display:flex;gap:34px;flex-wrap:wrap}
+.mega .w{display:inline-block;cursor:pointer}
+.mega .w:nth-child(1){color:var(--gold)}
+.mega .w:nth-child(2){color:var(--pink)}
+.mega2{font-size:76px;font-weight:800;line-height:1.3;margin-top:-18px;cursor:pointer}
+.t-sub{font-size:44px;font-weight:600;color:var(--ink-soft);margin:0 0 26px}
+.cta{height:104px;padding:0 50px;font-size:52px;border-radius:60px}
+.cta .en{font-size:34px}
+.t-scene{position:absolute;left:880px;top:140px;width:680px;height:640px}
+.t-ground{position:absolute;left:-30px;right:-30px;top:540px;height:90px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#3FA34D 0%,#2B8A3E 60%,transparent 72%)}
+.t-tree{position:absolute;width:160px;height:280px}
+.t-tree svg{width:100%;height:100%;display:block;overflow:visible}
+.moon{position:absolute;right:20px;top:-30px;width:110px;height:110px;border-radius:50%;box-shadow:-26px 14px 0 0 #FFE7A0;transform:rotate(-20deg)}
+
+/* ---------- puppy ---------- */
+.pup{position:absolute;width:130px;height:102px;z-index:4;transition:left var(--dur,1s) ease-in-out}
+.pup .pf{display:block;width:100%;height:100%;transition:transform .25s}
+.pup.left .pf{transform:scaleX(-1)}
+.pup svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.pup .leg{transform-box:fill-box;transform-origin:50% 0}
+.pup.walking .leg.a{animation:legs .28s ease-in-out infinite alternate}
+.pup.walking .leg.b{animation:legs .28s ease-in-out infinite alternate-reverse}
+.pup.walking svg{animation:trot .28s ease-in-out infinite alternate}
+@keyframes legs{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes trot{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+
+/* ---------- lights / doll's house ---------- */
+.dh{position:absolute;left:110px;top:222px;width:960px;height:560px}
+.dh > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dh .lamp{transition:fill .5s,filter .5s}
+.dh.g-on .lamp{fill:#FFE066;filter:drop-shadow(0 0 18px #FFE066)}
+.rm{position:absolute;border-radius:10px;overflow:hidden;background:#0B1030;transition:box-shadow .5s}
+.rm > svg{width:100%;height:100%;display:block}
+.rm .shade{position:absolute;inset:0;background:rgba(6,10,36,.9);transition:opacity .6s;display:grid;place-items:center}
+.rm .shade svg{width:64px;height:64px;opacity:.55}
+.rm:hover .shade svg{opacity:.9}
+.rm.lit .shade{opacity:0}
+.rm.lit{box-shadow:0 0 0 4px #FFE066,0 0 40px rgba(255,214,102,.75)}
+.rm .rl{position:absolute;left:50%;bottom:8px;transform:translateX(-50%) scale(0);background:#fff;color:var(--face);font-size:30px;font-weight:800;padding:0 16px;border-radius:18px;line-height:1.45;white-space:nowrap;transition:transform .4s cubic-bezier(.2,1.5,.4,1);box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.rm.lit .rl{transform:translateX(-50%) scale(1)}
+.lcount{position:absolute;left:1120px;top:300px;width:400px;display:flex;flex-direction:column;align-items:center;gap:0}
+.lcount .bulb{width:150px;height:150px}
+.lcount .bulb svg{width:100%;height:100%;overflow:visible}
+.lcount .bulb .glass{transition:fill .4s}
+.lcount.on .bulb .glass{fill:#FFE066}
+.lcount.on .bulb svg{filter:drop-shadow(0 0 30px rgba(255,224,102,.8))}
+.lcount .n{font-size:140px;font-weight:800;color:var(--gold);line-height:1.15}
+.lcount .w{font-size:60px;font-weight:700;line-height:1.2;min-height:72px}
+.lcount .en{font-size:40px;color:var(--ink-soft);font-weight:600}
+.lcount.bump .n{animation:boing .6s}
+
+/* ---------- room slides ---------- */
+.r-scene{position:absolute;left:80px;top:150px;width:720px;height:540px;border-radius:40px;overflow:hidden;border:7px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 14px color-mix(in srgb,var(--rc) 35%,transparent)}
+.r-scene > svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.hot{position:absolute;display:block;border-radius:30px}
+.hot svg{width:100%;height:100%;display:block;overflow:visible;transition:filter .2s}
+.hot:hover svg{filter:drop-shadow(0 0 14px #fff)}
+.hot.found svg{filter:drop-shadow(0 0 8px rgba(255,200,61,.95))}
+.tag{position:absolute;transform:translate(-50%,-100%);background:#fff;color:var(--face);font-size:36px;font-weight:800;line-height:1.4;padding:0 20px;border-radius:22px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.3);z-index:3;animation:popIn .4s cubic-bezier(.2,1.4,.4,1) both}
+.tag .en{font-size:22px;color:#4b456e;margin-left:8px;font-weight:600}
+.tag::after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-11px;border:11px solid transparent;border-top-color:#fff;border-bottom:0}
+.r-right{position:absolute;left:850px;top:122px;width:720px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.findbox{margin-top:4px;padding:14px 26px 16px;border-radius:30px;background:var(--glass);border:2px solid var(--glass-line);width:100%}
+.findbox .q{font-size:36px;font-weight:700;line-height:1.35}
+.findbox .q .en{font-size:22px;color:var(--ink-soft);display:block;font-weight:500;line-height:1.2}
+.fslots{display:flex;gap:22px;margin-top:10px}
+.fs{width:110px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fs .ph{width:84px;height:84px;border-radius:50%;border:4px dashed rgba(255,255,255,.4);display:grid;place-items:center;font-size:46px;font-weight:800;color:rgba(255,255,255,.5)}
+.fs .ph svg{width:84px;height:84px;display:block;overflow:visible}
+.fs .lbl{font-size:26px;font-weight:700;min-height:34px;line-height:1.3;white-space:nowrap}
+.fs.got .ph{border:none;animation:popIn .5s cubic-bezier(.2,1.4,.4,1)}
+
+/* ---------- things gallery ---------- */
+.grid{position:absolute;left:0;right:0;top:250px;display:grid;grid-template-columns:repeat(7,190px);gap:20px 20px;justify-content:center}
+.gcard{position:relative;height:230px;border-radius:30px;background:var(--glass);border:2px solid var(--glass-line);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;transition:transform .15s,background .15s}
+.gcard:hover{background:rgba(255,255,255,.18);transform:translateY(-4px)}
+.gcard .pic{position:absolute;top:10px;left:25px}
+.gw{font-size:36px;font-weight:800;line-height:1.35;white-space:nowrap}
+.lbad{position:absolute;left:-10px;top:-12px;width:56px;height:56px;border-radius:50%;background:var(--gold);color:var(--face);display:grid;place-items:center;font-size:34px;font-weight:800;line-height:1;padding-top:6px;box-shadow:0 4px 0 var(--gold-deep);z-index:2}
+.lbad.boing{animation:boing .7s}
+
+/* ---------- games ---------- */
+.prompt{position:absolute;left:50%;top:250px;transform:translateX(-50%);display:flex;align-items:center;gap:30px;padding:10px 50px 10px 16px;border-radius:80px;background:var(--glass);border:3px solid var(--glass-line);white-space:nowrap}
+.speak{width:110px;height:110px;border-radius:50%;background:var(--gold);color:var(--face);display:grid;place-items:center;box-shadow:0 7px 0 var(--gold-deep);flex:none}
+.speak svg{width:58px;height:58px}
+.speak:active{transform:translateY(5px);box-shadow:0 2px 0 var(--gold-deep)}
+.prompt .pw{font-size:90px;font-weight:800;line-height:1.35;min-width:260px;text-align:center;transition:opacity .3s}
+.prompt.hide-word .pw{opacity:0}
+.prompt .pl{font-size:120px;font-weight:800;line-height:1.2;color:var(--gold);padding-top:14px}
+.prompt .pn{font-size:48px;font-weight:700;line-height:1.3}
+.prompt .pn .tr{display:block;font-size:28px;color:var(--ink-soft);font-weight:600;line-height:1.1}
+.hidebtn{position:absolute;right:60px;top:170px;height:54px;font-size:24px;padding:0 20px}
+.hidebtn .en{font-size:20px}
+.opt{display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .3s,transform .3s}
+.opt .box{height:250px;display:flex;align-items:flex-end;justify-content:center}
+.opt.dim{opacity:.3}
+.opt.right .pic svg{filter:drop-shadow(0 0 30px #fff)}
+.opt.right .label .f1{display:inline-block;animation:boing .7s;text-shadow:0 0 24px var(--gold)}
+.sitem{position:absolute;left:0;right:0;top:236px;display:flex;justify-content:center;align-items:center;gap:30px}
+.sitem .ring{width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.12);border:4px dashed var(--gold);display:grid;place-items:center;animation:glow 1.6s infinite}
+.sitem .label{text-align:left;font-size:64px}
+.sitem .label .en{font-size:30px}
+.rooms5{position:absolute;left:0;right:0;top:476px;display:flex;justify-content:center;gap:24px}
+.rcard{display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .3s}
+.rcard .label{font-size:30px}
+.rcard .label .en{font-size:20px}
+
+/* ---------- street ---------- */
+.pave{position:absolute;left:0;right:0;top:662px;height:40px;background:#8C95BE;border-top:6px solid #B5BCDC}
+.road{position:absolute;left:0;right:0;top:702px;height:90px;background:#30354F}
+.road::after{content:"";position:absolute;left:0;right:0;top:41px;height:8px;background:repeating-linear-gradient(90deg,#FFE08A 0 60px,transparent 60px 120px);opacity:.8}
+.bwrap{position:absolute;top:444px;width:200px}
+.bwrap .pic{--s:200px}
+.bwrap.seen::after{content:"";position:absolute;right:-6px;top:-6px;width:44px;height:44px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%232B1B3D' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/30px no-repeat;box-shadow:0 4px 0 var(--gold-deep);animation:popIn .5s both}
+.bwrap .smoke,.end-row .smoke{display:none}
+.homesign{position:absolute;left:50%;top:-54px;transform:translateX(-50%);background:var(--pink);color:#fff;font-size:30px;font-weight:800;line-height:1.45;padding:0 18px;border-radius:20px;white-space:nowrap}
+.info{position:absolute;left:100px;right:100px;top:108px;height:300px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:0 44px;border-radius:44px;background:var(--glass);border:3px solid var(--glass-line)}
+.info .intro{width:100%;text-align:center}
+.info .intro .pa{font-size:84px;font-weight:800;line-height:1.35}
+.info .intro .en{font-size:32px;color:var(--ink-soft)}
+.icol{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+
+/* ---------- mystery box ---------- */
+.mbox{position:absolute;left:150px;top:200px;width:560px;height:580px}
+.mbox .boxbtn{position:absolute;left:80px;top:200px;width:400px;height:380px}
+.mbox .boxbtn svg{width:100%;height:100%;overflow:visible;display:block}
+.mbox.closed .boxbtn svg{animation:wobble 3s ease-in-out infinite;transform-origin:50% 100%}
+.mbox .lid{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .6s}
+.mbox.open .lid{transform:translate(150px,-150px) rotate(40deg);opacity:0}
+.mbox .out{position:absolute;left:0;right:0;top:0;height:300px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.mbox .out .pic{pointer-events:auto;animation:rise .8s cubic-bezier(.2,1,.3,1) both}
+.mpanel{position:absolute;left:790px;top:290px;width:760px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.mpanel .q{font-size:88px;font-weight:800;line-height:1.35}
+.mpanel .q .en{display:block;font-size:34px;color:var(--ink-soft);font-weight:500;line-height:1.2}
+
+/* ---------- end ---------- */
+.end-title{position:absolute;left:0;right:0;top:110px;text-align:center;font-size:190px;font-weight:800;line-height:1.3;color:var(--gold)}
+.end-sub{position:absolute;left:0;right:0;top:360px;text-align:center;font-size:42px;color:var(--ink-soft)}
+.end-row{position:absolute;left:0;right:0;top:474px;height:200px;display:flex;justify-content:center;align-items:flex-end;gap:30px}
+.end-row .fl{animation:dance 1.2s ease-in-out infinite!important;animation-delay:var(--bd,0s)!important}
+.end-stars{position:absolute;left:0;right:0;top:690px;display:flex;justify-content:center;align-items:center;gap:30px;font-size:42px;font-weight:700}
+.end-stars .en{font-size:30px;color:var(--ink-soft)}
+
+/* ---------- flying clones ---------- */
+.flyer{position:fixed;z-index:40;pointer-events:none;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),width .7s,height .7s}
+.flystar{position:fixed;z-index:60;width:60px;height:60px;pointer-events:none;transition:left .9s cubic-bezier(.5,0,.3,1),top .9s cubic-bezier(.6,-0.4,.4,1),transform .9s}
+
+/* ---------- teacher panel (normal responsive page, not scaled) ---------- */
+#panel{position:fixed;inset:0;z-index:80;background:rgba(5,10,35,.6);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));user-select:text;-webkit-user-select:text}
+.pcard{width:100%;max-width:760px;background:var(--panel);color:var(--panel-ink);border-radius:24px;padding:24px 28px 30px;font-size:16px;line-height:1.5;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.pcard header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
+.pcard h2{font-size:26px;margin:0}
+.pcard h3{font-size:18px;margin:22px 0 6px;letter-spacing:.02em}
+.pcard h4{font-size:16px;margin:16px 0 4px;color:var(--panel-soft)}
+.pcard p{margin:4px 0;color:var(--panel-soft)}
+.pclose{width:44px;height:44px;border-radius:50%;background:var(--panel-line);color:var(--panel-ink);font-size:22px;font-weight:700}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.seg button{padding:8px 16px;border-radius:12px;border:2px solid var(--panel-line);background:#fff;color:var(--panel-ink);font-size:17px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--panel-ink);color:#fff;border-color:var(--panel-ink)}
+.setrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:8px 0}
+.setrow > span{min-width:180px;font-weight:600}
+.voice-status{padding:10px 14px;border-radius:12px;background:#fff;border:2px solid var(--panel-line);color:var(--panel-ink)!important}
+.reclist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.rec{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:#fff;border:2px solid var(--panel-line)}
+.rec .nm{flex:1 1 200px;min-width:0;font-size:20px;font-weight:700}
+.rec .nm small{font-size:14px;font-weight:500;color:var(--panel-soft);margin-left:6px}
+.rec button,.rec label{padding:6px 12px;border-radius:10px;border:2px solid var(--panel-line);background:var(--panel);color:var(--panel-ink);font-size:15px;font-weight:600;cursor:pointer}
+.rec button.recording{background:#E5383B;border-color:#E5383B;color:#fff}
+.rec .has{width:12px;height:12px;border-radius:50%;background:var(--panel-line);flex:none}
+.rec .has.yes{background:#1E9E62}
+.rec input[type=file]{display:none}
+.pmsg{margin-top:8px;padding:8px 12px;border-radius:10px;background:#FFF3D6;color:#6A4A00!important}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;color:var(--panel-soft)}
+.keys kbd{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:#fff;border:1px solid var(--panel-line);border-bottom-width:3px;border-radius:6px;padding:1px 8px;color:var(--panel-ink)}
+.pbtn{padding:10px 18px;border-radius:12px;background:var(--panel-ink);color:#fff;font-weight:700;font-size:16px}
+
+#rotate{position:fixed;inset:0;z-index:90;background:var(--sky-top);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.rot-card{max-width:340px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rot-card svg{width:120px;height:120px}
+.rot-phone{transform-box:fill-box;transform-origin:center;animation:rotPhone 2.4s ease-in-out infinite}
+@keyframes rotPhone{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.rot-pa{font-size:30px;font-weight:800;margin:8px 0 0;line-height:1.4}
+.rot-card p{margin:0;font-size:18px;color:var(--ink-soft);line-height:1.4}
+#rot-ok{margin-top:18px;padding:10px 20px;border-radius:24px;border:2px solid var(--glass-line);background:var(--glass);font-size:16px;font-weight:600}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<div id="sky"><canvas id="stars"></canvas></div>
+<div id="viewport"><div id="stage" aria-label="Punjabi lesson: my house and my neighbourhood">
+  <div id="slides"></div>
+  <div class="topbar">
+    <div class="brand"><a class="ibtn home" id="btn-home" href="../index.html" aria-label="All lessons" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg></a><b>ਗੁਰੂ ਨਾਨਕ ਪੰਜਾਬੀ ਸਕੂਲ</b><span class="en">Year R</span></div>
+    <div class="tools">
+      <div class="starcount" id="starcount" title="Class stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z" fill="#FFC83D" stroke="#C98F00" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="starnum">0</span></div>
+      <button class="ibtn" id="btn-sound" aria-label="Sound on or off" title="Sound (M)"></button>
+      <button class="ibtn" id="btn-full" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="ibtn" id="btn-teacher" aria-label="Teacher settings" title="Teacher settings (T)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="navbtn" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="dots" id="dots"></div>
+    <button class="navbtn" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div></div>
+<canvas id="fx"></canvas>
+<div id="rotate" hidden>
+  <div class="rot-card">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g class="rot-phone"><rect x="38" y="14" width="44" height="80" rx="9" fill="none" stroke="#FFC83D" stroke-width="6"/><circle cx="60" cy="83" r="4" fill="#FFC83D"/></g><path d="M22 96 A44 44 0 0 1 16 60" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M10 66 L16 56 L24 65" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p class="rot-pa">ਫ਼ੋਨ ਨੂੰ ਟੇਢਾ ਕਰੋ</p>
+    <p>Turn your phone sideways to see the whole slide.</p>
+    <button id="rot-ok">Continue anyway</button>
+  </div>
+</div>
+
+<div id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="panel-title">
+  <div class="pcard">
+    <header><h2 id="panel-title">Teacher settings</h2><button class="pclose" id="panel-close" aria-label="Close settings">✕</button></header>
+    <p>Settings are saved in this browser, so they will still be here next lesson.</p>
+
+    <h3>Words</h3>
+    <div class="setrow"><span>Bathroom is called</span><div class="seg" data-set="bath"><button data-v="gusal">ਗੁਸਲਖ਼ਾਨਾ</button><button data-v="bath">ਬਾਥਰੂਮ</button></div></div>
+    <div class="setrow"><span>Show English</span><div class="seg" data-set="showEn"><button data-v="1">Show</button><button data-v="0">Hide</button></div></div>
+    <div class="setrow"><span>Show sounds-like spelling<br><small style="font-weight:500;color:var(--panel-soft)">e.g. “Rasoi”</small></span><div class="seg" data-set="showTr"><button data-v="1">Show</button><button data-v="0">Hide</button></div></div>
+
+    <h3>Speaking: the “Your turn” button</h3>
+    <p>The pink <b>ਤੁਸੀਂ ਬੋਲੋ / Your turn</b> button says the word, then gives the class three seconds to say it back. With the parrot switched on, the computer also records the class during those three seconds and plays it straight back in a funny parrot voice. Nothing is saved.</p>
+    <div class="setrow"><span>Parrot echo<br><small style="font-weight:500;color:var(--panel-soft)">uses the microphone</small></span><div class="seg" data-set="parrot"><button data-v="0">Off</button><button data-v="1">On</button></div></div>
+
+    <h3>Voice</h3>
+    <p class="voice-status" id="voice-status"></p>
+    <p>For the best Punjabi, record your own voice once for each word. Your recordings are kept in this browser and always play before the computer voice. You can also upload a sound file, for example one recorded on your phone. For the letters, say the letter's name (ਕੱਕਾ, ਬੱਬਾ …).</p>
+    <div class="pmsg" id="pmsg" hidden></div>
+    <div class="reclist" id="reclist"></div>
+
+    <h3>Class stars</h3>
+    <div class="setrow"><button class="pbtn" id="reset-stars">Reset stars to 0</button></div>
+
+    <h3>Keyboard and clicker</h3>
+    <div class="keys">
+      <kbd>→ / Space / Page Down</kbd><span>Next slide (works with presentation clickers)</span>
+      <kbd>← / Page Up</kbd><span>Previous slide</span>
+      <kbd>F</kbd><span>Full screen</span>
+      <kbd>M</kbd><span>Sound on or off</span>
+      <kbd>T</kbd><span>Open or close these settings</span>
+      <kbd>Home / End</kbd><span>First or last slide</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   1. LESSON CONTENT  (edit words here)
+   pa = Punjabi, hi = the same word in Hindi letters (only used when the
+   computer has no Punjabi voice), tr = sounds-like spelling, en = English
+   ===================================================================== */
+// The first letter of every word, with its name, so the class can say "ਕੱਕਾ … ਕੁਰਸੀ"
+const LETTERS = {
+  'ਬ':{name:'ਬੱਬਾ', hi:'बब्बा', tr:'Babba'},   'ਰ':{name:'ਰਾਰਾ', hi:'रारा', tr:'Raara'},
+  'ਸ':{name:'ਸੱਸਾ', hi:'सस्सा', tr:'Sassa'},   'ਗ':{name:'ਗੱਗਾ', hi:'गग्गा', tr:'Gagga'},
+  'ਘ':{name:'ਘੱਗਾ', hi:'घग्गा', tr:'Ghagga'},  'ਦ':{name:'ਦੱਦਾ', hi:'दद्दा', tr:'Dadda'},
+  'ਮ':{name:'ਮੱਮਾ', hi:'मम्मा', tr:'Mamma'},   'ਕ':{name:'ਕੱਕਾ', hi:'कक्का', tr:'Kakka'},
+  'ਤ':{name:'ਤੱਤਾ', hi:'तत्ता', tr:'Tatta'},   'ਪ':{name:'ਪੱਪਾ', hi:'पप्पा', tr:'Pappa'},
+  'ਖ':{name:'ਖੱਖਾ', hi:'खख्खा', tr:'Khakha'},  'ਫ':{name:'ਫੱਫਾ', hi:'फफ्फा', tr:'Phaphha'},
+  'ਝ':{name:'ਝੱਜਾ', hi:'झज्जा', tr:'Jhajja'},  'ਹ':{name:'ਹਾਹਾ', hi:'हाहा', tr:'Haaha'},
+  'ਡ':{name:'ਡੱਡਾ', hi:'डड्डा', tr:'Ddadda'}
+};
+// Rooms. obl = the form used before ਵਿੱਚ ("in"), e.g. ਬਗੀਚੇ ਵਿੱਚ.
+// lay = where each thing sits in the room picture: [centre x, floor y, size] on a 600×450 room.
+const ROOMS_BASE = [
+  {id:'living',  pa:'ਬੈਠਕ',          obl:'ਬੈਠਕ',          hi:'बैठक',         tr:'Baithak',          en:'Living room', c1:'#FFB27A', c2:'#F07A2A', items:['sofa','clock','door'],    lay:{door:[95,368,260], sofa:[365,402,270], clock:[485,182,120]}},
+  {id:'kitchen', pa:'ਰਸੋਈ',          obl:'ਰਸੋਈ',          hi:'रसोई',         tr:'Rasoi',            en:'Kitchen',     c1:'#7BE0A0', c2:'#2FB06A', items:['tava','table','chair'],   lay:{tava:[125,262,170], table:[335,402,240], chair:[515,404,180]}},
+  {id:'bedroom', pa:'ਸੌਣ ਵਾਲਾ ਕਮਰਾ', obl:'ਸੌਣ ਵਾਲੇ ਕਮਰੇ', hi:'सौण वाला कमरा', tr:'Saun vaala kamra', en:'Bedroom',     c1:'#B7A6FF', c2:'#7B61FF', items:['bed','pillow','window'],  lay:{window:[480,232,170], bed:[265,412,330], pillow:[215,302,120]}},
+  {id:'bath',    pa:'ਗੁਸਲਖ਼ਾਨਾ',     obl:'ਗੁਸਲਖ਼ਾਨੇ',     hi:'गुसलख़ाना',    tr:'Gusalkhaana',      en:'Bathroom',    c1:'#8ED1FF', c2:'#2D9CDB', items:['bucket','soap','towel'],  lay:{bucket:[140,416,180], soap:[300,272,90], towel:[505,292,180]}},
+  {id:'garden',  pa:'ਬਗੀਚਾ',         obl:'ਬਗੀਚੇ',         hi:'बगीचा',        tr:'Bagicha',          en:'Garden',      c1:'#9BE08A', c2:'#3FA34D', items:['swing','flower'],         lay:{swing:[200,432,300], flower:[455,420,150]}}
+];
+const BATH_ALT = {pa:'ਬਾਥਰੂਮ', obl:'ਬਾਥਰੂਮ', hi:'बाथरूम', tr:'Baathroom'};
+// Things in the house. room = where it belongs; sort = used in the "which room?" game
+const ITEMS = {
+  sofa:   {pa:'ਸੋਫ਼ਾ',    hi:'सोफ़ा',    tr:'Sofa',     en:'Sofa',      room:'living',  sort:true},
+  clock:  {pa:'ਘੜੀ',     hi:'घड़ी',     tr:'Gharri',   en:'Clock',     room:'living'},
+  door:   {pa:'ਦਰਵਾਜ਼ਾ',  hi:'दरवाज़ा',  tr:'Darvaaza', en:'Door',      room:'living'},
+  tava:   {pa:'ਤਵਾ',     hi:'तवा',      tr:'Tava',     en:'Roti pan',  room:'kitchen', sort:true},
+  table:  {pa:'ਮੇਜ਼',     hi:'मेज़',     tr:'Mez',      en:'Table',     room:'kitchen'},
+  chair:  {pa:'ਕੁਰਸੀ',   hi:'कुरसी',    tr:'Kursi',    en:'Chair',     room:'kitchen'},
+  bed:    {pa:'ਪਲੰਘ',    hi:'पलंघ',     tr:'Palangh',  en:'Bed',       room:'bedroom', sort:true},
+  pillow: {pa:'ਸਿਰਹਾਣਾ', hi:'सिरहाणा',  tr:'Sirhaana', en:'Pillow',    room:'bedroom', sort:true},
+  window: {pa:'ਖਿੜਕੀ',   hi:'खिड़की',   tr:'Khirrki',  en:'Window',    room:'bedroom'},
+  bucket: {pa:'ਬਾਲਟੀ',   hi:'बालटी',    tr:'Baalti',   en:'Bucket',    room:'bath',    sort:true},
+  soap:   {pa:'ਸਾਬਣ',    hi:'साबण',     tr:'Saaban',   en:'Soap',      room:'bath',    sort:true},
+  towel:  {pa:'ਤੌਲੀਆ',   hi:'तौलिया',   tr:'Tauliya',  en:'Towel',     room:'bath',    sort:true},
+  swing:  {pa:'ਝੂਲਾ',    hi:'झूला',     tr:'Jhoola',   en:'Swing',     room:'garden',  sort:true},
+  flower: {pa:'ਫੁੱਲ',     hi:'फुल्ल',    tr:'Phull',    en:'Flower',    room:'garden',  sort:true}
+};
+// Places in the neighbourhood, in the order they stand on the street (ਮੇਰਾ ਘਰ goes in the middle)
+const PLACES = [
+  {id:'school',   pa:'ਸਕੂਲ',     hi:'सकूल',     tr:'Sakool',     en:'School'},
+  {id:'shop',     pa:'ਦੁਕਾਨ',    hi:'दुकान',    tr:'Dukaan',     en:'Shop'},
+  {id:'park',     pa:'ਪਾਰਕ',     hi:'पार्क',    tr:'Paark',      en:'Park'},
+  {id:'gurdwara', pa:'ਗੁਰਦੁਆਰਾ', hi:'गुरदुआरा', tr:'Gurduaara',  en:'Gurdwara'},
+  {id:'hospital', pa:'ਹਸਪਤਾਲ',   hi:'हसपताल',   tr:'Haspataal',  en:'Hospital'},
+  {id:'post',     pa:'ਡਾਕਖ਼ਾਨਾ', hi:'डाकख़ाना', tr:'Daakkhaana', en:'Post office'}
+];
+const PHRASES = {
+  title:   {key:'title',   pa:'ਮੇਰਾ ਘਰ',          hi:'मेरा घर',          en:'My house'},
+  hood:    {key:'hood',    pa:'ਮੇਰਾ ਆਂਢ-ਗੁਆਂਢ',   hi:'मेरा आंढ-गुआंढ',   en:'My neighbourhood'},
+  what:    {key:'what',    pa:'ਇਹ ਕੀ ਹੈ?',        hi:'इह की है?',        en:'What is this?'},
+  shabash: {key:'shabash', pa:'ਸ਼ਾਬਾਸ਼!',          hi:'शाबाश!',           en:'Well done!'}
+};
+// The sentences the children practise saying
+function sentence(v){
+  if (v.kind === 'place') return {pa:`ਮੇਰੇ ਘਰ ਦੇ ਕੋਲ ${v.pa} ਹੈ`, hi:`मेरे घर दे कोल ${v.hi} है`, lead:'ਮੇਰੇ ਘਰ ਦੇ ਕੋਲ', en:`There is a ${v.en.toLowerCase()} near my house.`};
+  if (v.kind === 'home') return {pa:'ਇਹ ਮੇਰਾ ਘਰ ਹੈ', hi:'इह मेरा घर है', lead:'ਇਹ', en:'This is my house.'};
+  return {pa:`ਇਹ ${v.pa} ਹੈ`, hi:`इह ${v.hi} है`, lead:'ਇਹ', en:`This is ${v.kind === 'room' ? 'the' : 'a'} ${v.en.toLowerCase()}.`};
+}
+const NUMS = [{pa:'ਇੱਕ', hi:'इक्क'}, {pa:'ਦੋ', hi:'दो'}, {pa:'ਤਿੰਨ', hi:'तिन्न'}, {pa:'ਚਾਰ', hi:'चार'}, {pa:'ਪੰਜ', hi:'पंज'}];
+
+/* =====================================================================
+   2. SETTINGS + STORAGE
+   ===================================================================== */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const S = Object.assign({bath:'gusal', showEn:'1', showTr:'1', parrot:'0', muted:false}, store.get('gnps-house-settings', {}));
+let stars = store.get('gnps-house-stars', 0) | 0;
+function saveSettings(){ store.set('gnps-house-settings', S); }
+
+function rooms(){
+  return ROOMS_BASE.map(r => {
+    const o = Object.assign({}, r, {kind:'room', key:'r-' + r.id});
+    if (r.id === 'bath' && S.bath === 'bath') Object.assign(o, BATH_ALT);
+    return o;
+  });
+}
+const ITEM_LIST = Object.keys(ITEMS).map(id => Object.assign({id, kind:'item', key:'i-' + id}, ITEMS[id]));
+const PLACE_LIST = PLACES.map(p => Object.assign({kind:'place', key:'p-' + p.id}, p));
+const HOME = {id:'home', kind:'home', key:'title', pa:'ਮੇਰਾ ਘਰ', hi:'मेरा घर', tr:'Mera ghar', en:'My house'};
+const itemById = id => ITEM_LIST.find(i => i.id === id);
+const f1 = v => v.pa[0];
+function letterOf(v){ const ch = f1(v), L = LETTERS[ch] || {name:ch, hi:'', tr:''}; return {key:'L-' + ch, ch, pa:L.name, hi:L.hi, tr:L.tr, en:'Letter ' + ch}; }
+const gn = n => String(n).replace(/\d/g, d => '੦੧੨੩੪੫੬੭੮੯'[d]);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+// first letter + its vowel signs, so it can be coloured without breaking the word
+const FIRST = /^.[ਁ-ਃ਼ਾ-੍ੑੰੱੵ]*/;
+function wordHTML(v){ const m = v.pa.match(FIRST)[0]; return `<span class="f1">${m}</span>${v.pa.slice(m.length)}`; }
+const wsize = v => v.pa.length > 10 ? 'sm' : v.pa.length > 6 ? 'md' : '';
+
+/* =====================================================================
+   3. SOUND EFFECTS (generated, no files needed)
+   ===================================================================== */
+const SFX = {
+  ctx:null,
+  get(){
+    if (!this.ctx){ const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; this.ctx = new C(); }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  },
+  tone(f, d = .15, type = 'sine', v = .2, t0 = 0, f2 = null){
+    if (S.muted) return; const c = this.get(); if (!c) return;
+    const t = c.currentTime + t0, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + .05);
+  },
+  noise(d = .12, v = .3, t0 = 0, freq = 1500, q = 1, freq2 = null){
+    if (S.muted) return; const c = this.get(); if (!c) return;
+    const t = c.currentTime + t0, len = Math.max(1, c.sampleRate * d | 0), buf = c.createBuffer(1, len, c.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+    const s = c.createBufferSource(); s.buffer = buf;
+    const fl = c.createBiquadFilter(); fl.type = 'bandpass'; fl.Q.value = q; fl.frequency.setValueAtTime(freq, t);
+    if (freq2) fl.frequency.exponentialRampToValueAtTime(freq2, t + d);
+    const g = c.createGain(); g.gain.value = v;
+    s.connect(fl).connect(g).connect(c.destination); s.start(t);
+  },
+  pop(){ this.tone(380, .12, 'sine', .28, 0, 950); },
+  ding(){ this.tone(880, .4, 'triangle', .2); this.tone(1320, .5, 'triangle', .18, .09); },
+  boing(){ this.tone(320, .35, 'sine', .25, 0, 110); },
+  whoosh(){ this.noise(.8, .7, 0, 300, .7, 2600); },
+  tick(){ this.tone(1500, .035, 'square', .04); },
+  click(){ this.tone(2200, .025, 'square', .06); this.tone(900, .05, 'square', .04, .03); },
+  light(){ this.click(); this.tone(660, .3, 'triangle', .14, .05, 1320); },
+  bark(){ [0, .2].forEach(t => { this.tone(560, .09, 'sawtooth', .1, t, 260); this.noise(.08, .25, t, 900, 1.5); }); },
+  step(){ this.tone(220, .05, 'sine', .08); },
+  twinkle(){ [1568, 2093, 2637].forEach((f, i) => this.tone(f, .22, 'sine', .08, i * .06)); },
+  fanfare(){ [523, 659, 784].forEach((f, i) => this.tone(f, .22, 'triangle', .17, i * .13)); this.tone(1047, .7, 'triangle', .2, .39); this.tone(784, .7, 'triangle', .1, .39); }
+};
+
+/* =====================================================================
+   4. VOICE: teacher recordings > Punjabi computer voice > Hindi voice reading Devanagari
+   ===================================================================== */
+const DB = {
+  open(){
+    if (this._p) return this._p;
+    this._p = new Promise((res, rej) => {
+      try{
+        const r = indexedDB.open('gnps-house', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('clips');
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      }catch(e){ rej(e); }
+    });
+    return this._p;
+  },
+  async tx(mode, fn){
+    const db = await this.open();
+    return new Promise((res, rej) => { const t = db.transaction('clips', mode); const st = t.objectStore('clips'); const out = fn(st); t.oncomplete = () => res(out && out.result); t.onerror = () => rej(t.error); });
+  },
+  async all(){
+    const db = await this.open();
+    return new Promise(res => { const out = {}; const req = db.transaction('clips').objectStore('clips').openCursor(); req.onsuccess = () => { const c = req.result; if (c){ out[c.key] = c.value; c.continue(); } else res(out); }; req.onerror = () => res(out); });
+  },
+  put(k, v){ return this.tx('readwrite', st => st.put(v, k)); },
+  del(k){ return this.tx('readwrite', st => st.delete(k)); }
+};
+const Rec = {
+  urls:{},
+  async load(){ try{ const all = await DB.all(); for (const k in all) this.urls[k] = URL.createObjectURL(all[k]); }catch(e){} },
+  has(k){ return !!this.urls[k]; },
+  async save(k, blob){ if (this.urls[k]) URL.revokeObjectURL(this.urls[k]); this.urls[k] = URL.createObjectURL(blob); try{ await DB.put(k, blob); }catch(e){ showMsg('This browser could not save the recording permanently. It will work until the page is closed.'); } },
+  async remove(k){ if (this.urls[k]) URL.revokeObjectURL(this.urls[k]); delete this.urls[k]; try{ await DB.del(k); }catch(e){} }
+};
+const Voice = {
+  pa:null, hi:null, audio:null, seqId:0,
+  init(){
+    if (!('speechSynthesis' in window)) return;
+    const choose = () => {
+      const vs = speechSynthesis.getVoices();
+      const score = v => (/natural|online|google/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
+      const by = pre => vs.filter(v => (v.lang || '').toLowerCase().replace('_','-').startsWith(pre)).sort((a, b) => score(b) - score(a))[0] || null;
+      this.pa = by('pa'); this.hi = by('hi');
+      voiceStatus();
+    };
+    choose();
+    speechSynthesis.addEventListener ? speechSynthesis.addEventListener('voiceschanged', choose) : (speechSynthesis.onvoiceschanged = choose);
+  },
+  halt(){ try{ speechSynthesis.cancel(); }catch(e){} if (this.audio){ this.audio.pause(); this.audio = null; } if (this._fin){ const f = this._fin; this._fin = null; f(false); } },
+  stop(){ this.seqId++; this.halt(); },
+  // opts.pa / opts.hi: say a whole sentence instead of the word (a teacher recording of the word wins)
+  say(item, opts = {}, inSeq = false){
+    if (!inSeq) this.seqId++;
+    return new Promise(res => {
+      if (S.muted || !item) return res(false);
+      this.halt();
+      const key = item.key;
+      let done = false; const fin = ok => { if (!done){ done = true; if (this._fin === fin) this._fin = null; res(ok); } };
+      this._fin = fin;
+      if (key && Rec.has(key)){
+        const a = new Audio(Rec.urls[key]); this.audio = a;
+        a.onended = () => fin(true); a.onerror = () => fin(false);
+        a.play().catch(() => fin(false));
+        return;
+      }
+      const v = this.pa || this.hi;
+      if (!v) return fin(false);
+      const text = this.pa ? (opts.pa || item.pa) : (opts.hi || item.hi);
+      if (!text) return fin(false);
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = v; u.lang = v.lang; u.rate = .78; u.pitch = 1.1;
+      u.onend = () => fin(true); u.onerror = () => fin(false);
+      setTimeout(() => fin(true), 1200 + text.length * 260);
+      setTimeout(() => { try{ speechSynthesis.speak(u); }catch(e){ fin(false); } }, 60);
+    });
+  },
+  // say several things one after another, e.g. the letter name then the word
+  async seq(items){
+    const my = ++this.seqId;
+    for (const it of items){
+      if (my !== this.seqId) return;
+      await this.say(it, {}, true);
+      if (my !== this.seqId) return;
+      await new Promise(r => setTimeout(r, 180));
+    }
+  },
+  canSpeak(key){ return !S.muted && (Rec.has(key) || !!this.pa || !!this.hi); }
+};
+// Parrot echo: records the class for a few seconds and plays it straight back. Nothing is saved.
+const Parrot = {
+  stream:null, rec:null, chunks:[], audio:null,
+  async ready(){
+    if (this.stream) return true;
+    if (!navigator.mediaDevices || !window.MediaRecorder) return false;
+    try{ this.stream = await navigator.mediaDevices.getUserMedia({audio:true}); return true; }catch(e){ return false; }
+  },
+  start(){ this.chunks = []; try{ this.rec = new MediaRecorder(this.stream); this.rec.ondataavailable = e => { if (e.data && e.data.size) this.chunks.push(e.data); }; this.rec.start(); }catch(e){ this.rec = null; } },
+  stopAndPlay(){
+    return new Promise(res => {
+      const r = this.rec; this.rec = null;
+      if (!r || r.state === 'inactive') return res();
+      const t = setTimeout(res, 7000);
+      r.onstop = () => {
+        const blob = new Blob(this.chunks, {type: r.mimeType || 'audio/webm'});
+        if (!blob.size || S.muted){ clearTimeout(t); return res(); }
+        const url = URL.createObjectURL(blob), a = new Audio(url); this.audio = a;
+        a.preservesPitch = false; a.mozPreservesPitch = false; a.webkitPreservesPitch = false; a.playbackRate = 1.3;
+        const end = () => { clearTimeout(t); URL.revokeObjectURL(url); res(); };
+        a.onended = end; a.onerror = end; a.play().catch(end);
+      };
+      r.stop();
+    });
+  },
+  cancel(){ if (this.rec && this.rec.state !== 'inactive'){ this.rec.onstop = null; try{ this.rec.stop(); }catch(e){} } this.rec = null; if (this.audio){ this.audio.pause(); this.audio = null; } },
+  release(){ this.cancel(); if (this.stream){ this.stream.getTracks().forEach(t => t.stop()); this.stream = null; } }
+};
+
+/* =====================================================================
+   5. ARTWORK (all drawn here, no picture files needed)
+   ===================================================================== */
+const FONT = `font-family="'Baloo Paaji 2','Noto Sans Gurmukhi','Raavi',sans-serif"`;
+// a little smiling face, used on lots of the pictures
+function face(x, y, s = 1){
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="eyes" style="--blink:${(Math.random() * 4).toFixed(2)}s"><ellipse cx="-17" cy="0" rx="7.5" ry="9" fill="#2B1B3D"/><ellipse cx="17" cy="0" rx="7.5" ry="9" fill="#2B1B3D"/><circle cx="-14.5" cy="-3.5" r="2.8" fill="#fff"/><circle cx="19.5" cy="-3.5" r="2.8" fill="#fff"/></g><ellipse cx="-30" cy="15" rx="8" ry="5" fill="#FF6F91" opacity=".55"/><ellipse cx="30" cy="15" rx="8" ry="5" fill="#FF6F91" opacity=".55"/><path d="M-10 14 Q0 25 10 14" fill="none" stroke="#2B1B3D" stroke-width="4.5" stroke-linecap="round"/></g>`;
+}
+// two windows that are also eyes, for the buildings
+function winEyes(x1, x2, y, w, h, fill = '#FFF6C8'){
+  const p = (x) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${fill}" stroke="#fff" stroke-width="5"/>`;
+  const cy = y + h / 2 + 3;
+  return p(x1) + p(x2) + `<g class="eyes" style="--blink:${(Math.random() * 4).toFixed(2)}s"><circle cx="${x1 + w / 2}" cy="${cy}" r="9" fill="#2B1B3D"/><circle cx="${x2 + w / 2}" cy="${cy}" r="9" fill="#2B1B3D"/><circle cx="${x1 + w / 2 + 3}" cy="${cy - 3}" r="3" fill="#fff"/><circle cx="${x2 + w / 2 + 3}" cy="${cy - 3}" r="3" fill="#fff"/></g>`;
+}
+const smile = (x, y, w = 14) => `<path d="M${x - w} ${y} Q${x} ${y + w * .8} ${x + w} ${y}" fill="none" stroke="#2B1B3D" stroke-width="5" stroke-linecap="round"/>`;
+const cheeks = (x1, x2, y) => `<ellipse cx="${x1}" cy="${y}" rx="9" ry="5.5" fill="#FF6F91" opacity=".5"/><ellipse cx="${x2}" cy="${y}" rx="9" ry="5.5" fill="#FF6F91" opacity=".5"/>`;
+const swingAnim = (cx, cy, a, dur) => `<animateTransform attributeName="transform" type="rotate" values="-${a} ${cx} ${cy};${a} ${cx} ${cy};-${a} ${cx} ${cy}" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="${dur}s" repeatCount="indefinite"/>`;
+
+// Things: each drawn on a 200×200 square, standing on y≈190
+const ART = {
+  sofa: () => `<rect x="24" y="60" width="152" height="86" rx="28" fill="#FF7A8A"/><rect x="40" y="114" width="120" height="44" rx="14" fill="#FFA3AF"/><path d="M100 118v38" stroke="#FF7A8A" stroke-width="4"/><rect x="26" y="150" width="148" height="22" rx="9" fill="#E8546A"/><rect x="8" y="96" width="42" height="76" rx="20" fill="#E8546A"/><rect x="150" y="96" width="42" height="76" rx="20" fill="#E8546A"/><rect x="28" y="170" width="13" height="22" rx="4" fill="#7A4A2A"/><rect x="159" y="170" width="13" height="22" rx="4" fill="#7A4A2A"/>${face(100, 90, .85)}`,
+  clock: () => {
+    let t = ''; for (let i = 0; i < 12; i++){ const a = i * Math.PI / 6, r = i % 3 ? 4 : 6.5; t += `<circle cx="${(100 + Math.sin(a) * 54).toFixed(1)}" cy="${(100 - Math.cos(a) * 54).toFixed(1)}" r="${r}" fill="${i % 3 ? '#9AA5C8' : '#3D7BE0'}"/>`; }
+    return `<circle cx="100" cy="100" r="84" fill="#3D7BE0"/><circle cx="100" cy="100" r="70" fill="#fff"/>${t}<rect x="95" y="62" width="10" height="44" rx="5" fill="#2B1B3D" transform="rotate(-60 100 100)"/><rect x="97" y="44" width="6" height="60" rx="3" fill="#FF5A5F"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="12s" repeatCount="indefinite"/></rect><circle cx="100" cy="100" r="8" fill="#2B1B3D"/>`;
+  },
+  door: () => `<rect x="44" y="4" width="112" height="190" rx="14" fill="#7A4220"/><rect x="55" y="15" width="90" height="179" rx="8" fill="#C27A44"/><rect x="66" y="28" width="68" height="56" rx="10" fill="#FFE08A"/><path d="M100 28v56M66 56h68" stroke="#C27A44" stroke-width="5"/><rect x="68" y="100" width="64" height="78" rx="8" fill="#B06C3A"/><circle cx="133" cy="112" r="8" fill="#FFC83D" stroke="#C98F00" stroke-width="2.5"/>`,
+  table: () => `<circle cx="78" cy="62" r="15" fill="#FF5A5F"/><circle cx="102" cy="55" r="16" fill="#FFA94D"/><circle cx="125" cy="63" r="14" fill="#69DB7C"/><path d="M103 40q4-9 12-9" stroke="#2B8A3E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M56 66H144Q140 94 100 94Q60 94 56 66Z" fill="#6FB7FF"/><rect x="10" y="92" width="180" height="22" rx="10" fill="#D08A4E"/><rect x="26" y="112" width="148" height="14" fill="#A8652F"/><rect x="30" y="112" width="15" height="80" rx="5" fill="#A8652F"/><rect x="155" y="112" width="15" height="80" rx="5" fill="#A8652F"/>`,
+  chair: () => `<rect x="52" y="12" width="96" height="86" rx="24" fill="#38C3A0"/><rect x="64" y="24" width="72" height="62" rx="15" fill="#5ED9B9"/><rect x="58" y="94" width="14" height="22" fill="#2C9A7E"/><rect x="128" y="94" width="14" height="22" fill="#2C9A7E"/><rect x="40" y="110" width="120" height="26" rx="12" fill="#2C9A7E"/><rect x="50" y="134" width="14" height="58" rx="5" fill="#227A64"/><rect x="136" y="134" width="14" height="58" rx="5" fill="#227A64"/>${face(100, 54, .75)}`,
+  tava: () => `<g fill="none" stroke="#AEB8CC" stroke-width="6" stroke-linecap="round" opacity=".9"><path class="steam" d="M66 118q-10-14 0-28q10-14 0-28"/><path class="steam" d="M92 112q-10-14 0-28q10-14 0-28"/><path class="steam" d="M118 118q-10-14 0-28q10-14 0-28"/></g><rect x="148" y="146" width="50" height="15" rx="7.5" fill="#5A5A66"/><ellipse cx="90" cy="158" rx="84" ry="30" fill="#2E2E38"/><ellipse cx="90" cy="151" rx="74" ry="22" fill="#4A4A57"/><ellipse cx="90" cy="147" rx="54" ry="16" fill="#F2C27B"/><circle cx="70" cy="145" r="4" fill="#C9883F"/><circle cx="96" cy="152" r="5" fill="#C9883F"/><circle cx="112" cy="142" r="3.5" fill="#C9883F"/><circle cx="84" cy="139" r="3" fill="#C9883F"/>`,
+  bed: () => `<rect x="8" y="44" width="38" height="148" rx="15" fill="#7B61FF"/><circle cx="27" cy="70" r="8" fill="#B7A6FF"/><rect x="30" y="110" width="150" height="38" rx="12" fill="#fff"/><path d="M82 102H170Q182 102 182 114V152H82Z" fill="#FFB84D"/><circle cx="104" cy="122" r="5" fill="#fff" opacity=".7"/><circle cx="132" cy="134" r="5" fill="#fff" opacity=".7"/><circle cx="158" cy="118" r="5" fill="#fff" opacity=".7"/><rect x="166" y="90" width="28" height="102" rx="12" fill="#7B61FF"/><rect x="22" y="146" width="164" height="22" rx="8" fill="#5B43D6"/><rect x="30" y="166" width="12" height="26" rx="3" fill="#5B43D6"/><rect x="166" y="166" width="12" height="26" rx="3" fill="#5B43D6"/>`,
+  pillow: () => `<path d="M28 74Q100 54 172 74Q188 114 172 154Q100 174 28 154Q12 114 28 74Z" fill="#fff" stroke="#CFC4FF" stroke-width="6"/><path d="M40 84Q100 70 160 84" stroke="#ECE7FF" stroke-width="6" fill="none" stroke-linecap="round"/>${face(100, 112, .85)}`,
+  window: () => `<rect x="16" y="14" width="168" height="154" rx="16" fill="#fff"/><rect x="28" y="26" width="144" height="130" rx="8" fill="#2B3A80"/><circle cx="118" cy="62" r="20" fill="#FFE08A"/><circle cx="127" cy="55" r="17" fill="#2B3A80"/><circle cx="62" cy="50" r="3" fill="#fff"/><circle cx="80" cy="120" r="2.5" fill="#fff"/><circle cx="140" cy="118" r="3" fill="#fff"/><path d="M100 26v130M28 92h144" stroke="#fff" stroke-width="8"/><path d="M20 16H58Q44 80 58 162H20Z" fill="#FF7AB6"/><path d="M180 16H142Q156 80 142 162H180Z" fill="#FF7AB6"/><rect x="6" y="160" width="188" height="20" rx="9" fill="#E9E4FF"/>`,
+  soap: () => `<g fill="#fff" fill-opacity=".5" stroke="#5BC0EB" stroke-width="4"><circle cx="58" cy="66" r="17"/><circle cx="138" cy="52" r="13"/><circle cx="98" cy="34" r="10"/></g><ellipse cx="100" cy="174" rx="86" ry="16" fill="#5BC0EB"/><rect x="34" y="98" width="132" height="72" rx="28" fill="#FF8EC4"/><rect x="50" y="106" width="60" height="12" rx="6" fill="#fff" opacity=".55"/>${face(100, 136, .85)}`,
+  towel: () => `<rect x="6" y="24" width="188" height="13" rx="6.5" fill="#9AA5B8"/><circle cx="12" cy="30" r="11" fill="#7D889C"/><circle cx="188" cy="30" r="11" fill="#7D889C"/><path d="M42 30H158V176Q158 188 146 188H54Q42 188 42 176Z" fill="#FFB84D"/><path d="M42 30H158V64H42Z" fill="#F08C00"/><rect x="42" y="140" width="116" height="12" fill="#fff"/><rect x="42" y="160" width="116" height="6" fill="#fff"/>${face(100, 100, .8)}`,
+  bucket: () => `<path d="M42 74Q100-6 158 74" fill="none" stroke="#7D889C" stroke-width="7"/><path d="M34 74H166L150 184Q100 198 50 184Z" fill="#3D8BFF"/><ellipse cx="100" cy="74" rx="66" ry="16" fill="#2F6FD6"/><ellipse cx="100" cy="76" rx="55" ry="11" fill="#9AD8FF"/><rect x="38" y="96" width="124" height="10" fill="#2F6FD6" opacity=".55"/>${face(100, 138, .85)}`,
+  flower: () => {
+    let p = ''; for (let i = 0; i < 6; i++){ const a = i * Math.PI / 3; p += `<circle cx="${(100 + Math.cos(a) * 36).toFixed(1)}" cy="${(72 + Math.sin(a) * 36).toFixed(1)}" r="26" fill="${i % 2 ? '#FF6FA8' : '#FF8FBF'}"/>`; }
+    return `<path d="M100 194V104" stroke="#2F9E44" stroke-width="10" stroke-linecap="round"/><ellipse cx="74" cy="152" rx="26" ry="12" fill="#40C057" transform="rotate(-30 74 152)"/><ellipse cx="126" cy="140" rx="26" ry="12" fill="#40C057" transform="rotate(30 126 140)"/>${p}<circle cx="100" cy="72" r="30" fill="#FFD43B"/>${face(100, 70, .68)}`;
+  },
+  swing: () => `<path d="M24 28L6 194M176 28L194 194" stroke="#B0682F" stroke-width="12" stroke-linecap="round"/><rect x="8" y="18" width="184" height="17" rx="8.5" fill="#C97B3B"/><g>${swingAnim(100, 30, 14, 2.6)}<path d="M64 30V148M136 30V148" stroke="#7A4A2A" stroke-width="4.5"/><rect x="50" y="144" width="100" height="17" rx="8" fill="#FF5A5F"/></g>`
+};
+const itemSVG = id => `<svg viewBox="0 0 200 200" aria-hidden="true">${ART[id]()}</svg>`;
+
+// Places and my house: drawn on 220×240, standing on y≈236
+const PLACE_ART = {
+  home: () => `<g fill="#fff" opacity=".7"><circle class="smoke" cx="160" cy="10" r="9"/><circle class="smoke" cx="166" cy="0" r="11"/><circle class="smoke" cx="156" cy="-8" r="8"/></g><rect x="146" y="26" width="28" height="56" fill="#B23A2B"/><rect x="140" y="18" width="40" height="12" rx="4" fill="#8F2D21"/><rect x="24" y="98" width="172" height="138" rx="6" fill="#FFD9A0"/><path d="M8 104L110 22L212 104Z" fill="#E0533D" stroke="#B23A2B" stroke-width="7" stroke-linejoin="round"/><circle cx="110" cy="74" r="15" fill="#FFE97A" stroke="#fff" stroke-width="5"/>${winEyes(38, 132, 116, 50, 46, '#FFE97A')}${cheeks(52, 168, 180)}${smile(110, 170, 13)}<rect x="88" y="184" width="44" height="52" rx="6" fill="#3D8BFF"/><circle cx="123" cy="212" r="4" fill="#FFC83D"/><rect x="80" y="232" width="60" height="6" rx="3" fill="#C99B6A"/>`,
+  school: () => `<rect x="18" y="92" width="184" height="144" rx="6" fill="#FF8C6B"/><path d="M8 98L110 24L212 98Z" fill="#C94A3A" stroke="#A53A2D" stroke-width="6" stroke-linejoin="round"/><rect x="72" y="52" width="76" height="36" rx="6" fill="#2E7D4F" stroke="#fff" stroke-width="3"/><text x="110" y="80" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" ${FONT}>ੳ ਅ ੲ</text>${winEyes(32, 136, 110, 52, 46)}${cheeks(48, 172, 174)}${smile(110, 166, 13)}<rect x="88" y="182" width="44" height="54" rx="6" fill="#7A3B2A"/><path d="M110 182v54" stroke="#5E2A1C" stroke-width="3"/><rect x="18" y="226" width="184" height="10" fill="#C96B4F"/>`,
+  shop: () => {
+    let aw = ''; for (let i = 0; i < 6; i++){ const x = 14 + i * 32; aw += `<rect x="${x}" y="80" width="32" height="34" fill="${i % 2 ? '#fff' : '#FF5A5F'}"/><circle cx="${x + 16}" cy="114" r="16" fill="${i % 2 ? '#fff' : '#FF5A5F'}"/>`; }
+    return `<rect x="18" y="70" width="184" height="166" rx="6" fill="#FFD166"/><rect x="34" y="30" width="152" height="44" rx="12" fill="#7B61FF" stroke="#fff" stroke-width="4"/><circle cx="84" cy="52" r="10" fill="#FF5A5F"/><circle cx="110" cy="52" r="10" fill="#FFA94D"/><circle cx="136" cy="52" r="10" fill="#69DB7C"/>${aw}<rect x="28" y="140" width="98" height="80" rx="9" fill="#BDE8FF" stroke="#fff" stroke-width="5"/>${face(77, 168, .7)}<circle cx="48" cy="206" r="9" fill="#FF5A5F"/><circle cx="66" cy="208" r="8" fill="#FFA94D"/><circle cx="88" cy="206" r="9" fill="#69DB7C"/><circle cx="106" cy="208" r="8" fill="#FFD43B"/><rect x="140" y="140" width="50" height="96" rx="6" fill="#3D8BFF"/><circle cx="180" cy="190" r="4" fill="#FFC83D"/>`;
+  },
+  park: () => `<ellipse cx="110" cy="232" rx="110" ry="12" fill="#40C057"/><rect x="42" y="128" width="22" height="104" rx="6" fill="#8A5A2B"/><circle cx="30" cy="120" r="30" fill="#2F9E44"/><circle cx="78" cy="118" r="32" fill="#2F9E44"/><circle cx="53" cy="90" r="46" fill="#40C057"/>${face(53, 96, .72)}<path d="M136 232L148 106M164 232L176 106" stroke="#FFC83D" stroke-width="7" stroke-linecap="round"/><path d="M144 204h24M146 178h24M149 152h24M152 126h24" stroke="#FFC83D" stroke-width="5"/><rect x="144" y="98" width="38" height="11" rx="5" fill="#FF7AB6"/><path d="M178 104Q194 168 214 230" stroke="#FF7AB6" stroke-width="15" fill="none" stroke-linecap="round"/><circle cx="104" cy="222" r="6" fill="#FFD43B"/><circle cx="118" cy="226" r="5" fill="#FF8FBF"/>`,
+  gurdwara: () => `<rect x="12" y="8" width="6" height="228" rx="3" fill="#B8BFD6"/><circle cx="15" cy="8" r="6" fill="#FFC83D"/><path d="M18 14Q46 22 72 30Q46 40 18 50Z" fill="#FF8C1A"><animate attributeName="d" values="M18 14Q46 22 72 30Q46 40 18 50Z;M18 14Q46 30 72 30Q46 32 18 50Z;M18 14Q46 22 72 30Q46 40 18 50Z" dur="1.8s" repeatCount="indefinite"/></path><rect x="40" y="112" width="170" height="124" fill="#fff"/><rect x="34" y="104" width="182" height="14" rx="4" fill="#EDE6FF"/><path d="M40 106Q40 84 54 78Q68 84 68 106Z" fill="#FFC83D"/><path d="M182 106Q182 84 196 78Q210 84 210 106Z" fill="#FFC83D"/><path d="M85 106Q80 58 125 38Q170 58 165 106Z" fill="#FFC83D" stroke="#E0A800" stroke-width="3"/><path d="M125 38V18" stroke="#E0A800" stroke-width="5"/><circle cx="125" cy="15" r="6" fill="#FFC83D"/><path d="M56 172V146Q68 130 80 146V172Z" fill="#8ED1FF"/><path d="M170 172V146Q182 130 194 146V172Z" fill="#8ED1FF"/><path d="M104 236V186Q125 158 146 186V236Z" fill="#FFC83D"/><path d="M112 236V190Q125 172 138 190V236Z" fill="#7B61FF"/><rect x="30" y="230" width="190" height="8" rx="3" fill="#E6E0F5"/>`,
+  hospital: () => `<rect x="20" y="40" width="180" height="196" rx="8" fill="#F4F7FF"/><rect x="14" y="30" width="192" height="18" rx="7" fill="#5C7CFA"/><circle cx="110" cy="82" r="27" fill="#fff" stroke="#E5383B" stroke-width="5"/><path d="M110 67v30M95 82h30" stroke="#E5383B" stroke-width="10" stroke-linecap="round"/>${winEyes(34, 136, 120, 50, 40, '#BDE8FF')}${cheeks(48, 172, 176)}${smile(110, 164, 12)}<rect x="78" y="178" width="64" height="58" rx="5" fill="#8ED1FF" stroke="#5C7CFA" stroke-width="4"/><path d="M110 178v58" stroke="#5C7CFA" stroke-width="4"/>`,
+  post: () => `<rect x="18" y="88" width="166" height="148" rx="6" fill="#8ECAE6"/><path d="M8 94L28 54H174L194 94Z" fill="#23608F"/><rect x="74" y="60" width="54" height="30" rx="4" fill="#fff"/><path d="M76 62L101 78L126 62" stroke="#E5383B" stroke-width="3.5" fill="none" stroke-linejoin="round"/>${winEyes(30, 118, 104, 50, 42)}${cheeks(46, 158, 164)}${smile(101, 158, 12)}<rect x="80" y="176" width="42" height="60" rx="6" fill="#23608F"/><rect x="176" y="162" width="36" height="72" rx="6" fill="#E5383B"/><path d="M176 170Q194 140 212 170Z" fill="#C92A2A"/><rect x="183" y="180" width="22" height="6" rx="3" fill="#2B1B3D"/><rect x="172" y="230" width="44" height="8" rx="3" fill="#2B1B3D"/>`
+};
+const placeSVG = id => `<svg viewBox="0 0 220 240" aria-hidden="true">${PLACE_ART[id]()}</svg>`;
+
+// Room backgrounds: 600×450 with the floor at y≈340
+const ROOM_BG = {
+  living: () => `<rect width="600" height="450" fill="#FFD9B0"/><g fill="#FFC896">${[60, 180, 300, 420, 540].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 50 : 90}" r="8"/><circle cx="${x + 60}" cy="${i % 2 ? 130 : 200}" r="8"/>`).join('')}</g><rect x="252" y="66" width="96" height="74" rx="8" fill="#fff"/><rect x="262" y="76" width="76" height="54" fill="#8ED1FF"/><path d="M262 130L290 98L310 116L322 104L338 130Z" fill="#40C057"/><circle cx="322" cy="88" r="7" fill="#FFD43B"/><rect y="340" width="600" height="110" fill="#C98B5A"/><path d="M0 378H600M0 414H600M150 340V378M420 378V414M260 414V450" stroke="#B07646" stroke-width="3"/><rect y="330" width="600" height="14" fill="#fff" opacity=".75"/><ellipse cx="370" cy="412" rx="190" ry="26" fill="#FF8A3D" opacity=".85"/><ellipse cx="370" cy="412" rx="150" ry="17" fill="none" stroke="#FFD166" stroke-width="5" stroke-dasharray="14 10"/>`,
+  kitchen: () => `<rect width="600" height="450" fill="#CFF3D9"/><rect x="0" y="150" width="262" height="96" fill="#fff"/><path d="M0 182H262M0 214H262M44 150V246M88 150V246M132 150V246M176 150V246M220 150V246" stroke="#BDE8CC" stroke-width="3"/><rect x="300" y="96" width="230" height="12" rx="4" fill="#A8652F"/><rect x="316" y="58" width="36" height="40" rx="8" fill="#FF8C6B"/><rect x="364" y="48" width="40" height="50" rx="8" fill="#FFD166"/><rect x="416" y="62" width="34" height="36" rx="8" fill="#8ED1FF"/><circle cx="488" cy="76" r="22" fill="#fff" stroke="#9AA5B8" stroke-width="4"/><rect y="340" width="600" height="110" fill="#E9C46A"/><path d="M0 395H600M60 340V450M180 340V450M300 340V450M420 340V450M540 340V450" stroke="#D4AE52" stroke-width="3"/><rect x="0" y="240" width="270" height="16" rx="4" fill="#E8EEF2"/><rect x="8" y="256" width="252" height="96" rx="6" fill="#2FB06A"/><path d="M134 262V346" stroke="#24914F" stroke-width="4"/><circle cx="118" cy="304" r="6" fill="#FFD166"/><circle cx="150" cy="304" r="6" fill="#FFD166"/>`,
+  bedroom: () => `<rect width="600" height="450" fill="#DCD3FF"/><g fill="#fff" opacity=".6">${[[60, 60], [150, 120], [250, 50], [330, 150], [90, 200], [560, 90], [580, 260]].map(([x, y]) => `<path transform="translate(${x} ${y}) scale(.9)" d="M0-12L3.5-3.8L12-3.5L5.3 2L7.4 10.6L0 5.8L-7.4 10.6L-5.3 2L-12-3.5L-3.5-3.8Z"/>`).join('')}</g><rect y="340" width="600" height="110" fill="#A58BE0"/><path d="M0 390H600" stroke="#9378D6" stroke-width="3"/><rect y="330" width="600" height="14" fill="#fff" opacity=".6"/><ellipse cx="290" cy="424" rx="230" ry="20" fill="#FFB84D" opacity=".6"/><rect x="498" y="290" width="84" height="66" rx="8" fill="#8C6BE8"/><rect x="530" y="250" width="10" height="42" fill="#5B43D6"/><path d="M508 254H562L552 222H518Z" fill="#FFE066"/>`,
+  bath: () => `<rect width="600" height="450" fill="#D2F1FF"/><rect y="170" width="600" height="170" fill="#B9E6FA"/><path d="M0 212H600M0 254H600M0 296H600M50 170V340M100 170V340M150 170V340M200 170V340M250 170V340M300 170V340M350 170V340M400 170V340M450 170V340M500 170V340M550 170V340" stroke="#fff" stroke-width="3"/><rect x="262" y="64" width="96" height="120" rx="40" fill="#E8FAFF" stroke="#9AA5B8" stroke-width="6"/><path d="M286 96L312 74M292 120L330 88" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="316" y="226" width="10" height="28" rx="4" fill="#9AA5B8"/><rect x="300" y="222" width="42" height="10" rx="5" fill="#9AA5B8"/><rect x="250" y="258" width="142" height="32" rx="14" fill="#fff"/><rect x="306" y="288" width="30" height="62" fill="#fff"/><rect y="340" width="600" height="110" fill="#6FBFE4"/><path d="M0 395H600M75 340V450M150 340V450M225 340V450M300 340V450M375 340V450M450 340V450M525 340V450" stroke="#5AAED6" stroke-width="3"/>`,
+  garden: () => `<rect width="600" height="450" fill="#9FDBFF"/><circle cx="530" cy="70" r="38" fill="#FFD43B"/><g fill="#fff"><ellipse cx="120" cy="70" rx="50" ry="20"/><ellipse cx="150" cy="58" rx="34" ry="20"/><ellipse cx="350" cy="110" rx="44" ry="16"/></g><ellipse cx="160" cy="330" rx="260" ry="90" fill="#8CE07A"/><ellipse cx="500" cy="340" rx="220" ry="80" fill="#7AD468"/><g fill="#fff">${Array.from({length: 13}, (_, i) => `<path d="M${10 + i * 46} 336V250l11-14l11 14V336Z"/>`).join('')}<rect y="268" width="600" height="10"/><rect y="306" width="600" height="10"/></g><rect y="320" width="600" height="130" fill="#6BCB5A"/><path d="M40 360l6-14l6 14M560 380l6-14l6 14M300 440l6-14l6 14M380 360l6-14l6 14" stroke="#3FA34D" stroke-width="4" fill="none"/><svg x="530" y="350" width="60" height="60" viewBox="0 0 200 200" overflow="visible">${ART.flower()}</svg><svg x="300" y="372" width="48" height="48" viewBox="0 0 200 200" overflow="visible">${ART.flower()}</svg>`
+};
+const roomBg = r => `<svg class="bg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ROOM_BG[r.id]()}</svg>`;
+// a whole room picture; only = draw just these things (used in the sorting game)
+function roomSVG(r, only){
+  const its = Object.keys(r.lay).filter(k => !only || only.has(k));
+  return `<svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ROOM_BG[r.id]()}${its.map(k => { const [cx, b, w] = r.lay[k]; return `<svg x="${cx - w / 2}" y="${b - w * .95}" width="${w}" height="${w}" viewBox="0 0 200 200" overflow="visible">${ART[k]()}</svg>`; }).join('')}</svg>`;
+}
+function picSVG(v){ return v.kind === 'item' ? itemSVG(v.id) : v.kind === 'room' ? roomSVG(v) : placeSVG(v.id); }
+// a picture, as a button (default) or a plain picture: o = {btn, id, cls, style}
+function pic(v, size, o = {}){
+  const tag = o.btn === false ? 'span' : 'button', k = v.kind === 'home' ? 'place' : v.kind;
+  return `<${tag} class="pic k-${k} ${o.cls || ''}" ${o.id ? `id="${o.id}"` : ''} ${tag === 'button' ? `data-key="${v.key}" aria-label="${v.en}"` : ''} style="--s:${size}px;--bd:-${(Math.random() * 3).toFixed(2)}s;${o.style || ''}"><span class="fl">${picSVG(v)}</span></${tag}>`;
+}
+const PUP = `<svg viewBox="0 0 140 110" aria-hidden="true"><path d="M26 56Q8 44 12 22" stroke="#C47A3A" stroke-width="10" fill="none" stroke-linecap="round">${swingAnim(26, 56, 18, .5)}</path><rect class="leg a" x="34" y="72" width="13" height="30" rx="6.5" fill="#B06A2E"/><rect class="leg b" x="52" y="72" width="13" height="30" rx="6.5" fill="#C47A3A"/><rect class="leg b" x="82" y="72" width="13" height="30" rx="6.5" fill="#B06A2E"/><rect class="leg a" x="99" y="72" width="13" height="30" rx="6.5" fill="#C47A3A"/><ellipse cx="68" cy="64" rx="46" ry="27" fill="#E0954F"/><ellipse cx="56" cy="54" rx="18" ry="10" fill="#fff" opacity=".3"/><path d="M88 50Q96 66 108 64" stroke="#FF5A5F" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="100" cy="68" r="6" fill="#FFC83D"/><circle cx="110" cy="40" r="27" fill="#E0954F"/><ellipse cx="96" cy="40" rx="11" ry="21" fill="#8A4B1E" transform="rotate(22 96 40)"/><ellipse cx="126" cy="50" rx="14" ry="11" fill="#F6C99A"/><circle cx="136" cy="45" r="5.5" fill="#2B1B3D"/><g class="eyes"><circle cx="115" cy="33" r="5" fill="#2B1B3D"/><circle cx="116.5" cy="31.5" r="1.8" fill="#fff"/></g><path d="M122 58q4 12 11 3" fill="#FF6F91"/><ellipse cx="108" cy="48" rx="6" ry="3.5" fill="#FF6F91" opacity=".5"/></svg>`;
+const TREE = `<svg viewBox="0 0 160 280" aria-hidden="true"><rect x="66" y="150" width="28" height="130" rx="8" fill="#6B4423"/><circle cx="80" cy="100" r="64" fill="#2B8A3E"/><circle cx="40" cy="140" r="40" fill="#2F9E44"/><circle cx="120" cy="140" r="40" fill="#2F9E44"/><circle cx="66" cy="76" r="20" fill="#40C057" opacity=".6"/></svg>`;
+const BOX = `<svg viewBox="0 0 400 380" aria-hidden="true"><ellipse cx="200" cy="368" rx="170" ry="12" fill="rgba(0,0,0,.3)"/><rect x="50" y="150" width="300" height="214" rx="22" fill="#7B61FF"/><rect x="50" y="150" width="300" height="34" fill="#6447E8"/><rect x="180" y="150" width="40" height="214" fill="#FFC83D"/><text x="115" y="310" text-anchor="middle" font-size="120" font-weight="800" fill="#fff" ${FONT}>?</text><text x="285" y="310" text-anchor="middle" font-size="120" font-weight="800" fill="#fff" ${FONT}>?</text><g class="lid"><path d="M200 116C164 54 116 74 148 116Z" fill="#FFC83D"/><path d="M200 116C236 54 284 74 252 116Z" fill="#FFC83D"/><rect x="28" y="110" width="344" height="54" rx="16" fill="#9C86FF"/><rect x="180" y="110" width="40" height="54" fill="#FFD95C"/><circle cx="200" cy="112" r="16" fill="#E0A800"/></g></svg>`;
+const BULB = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="glass" d="M12 2.5a7 7 0 0 0-4 12.7V18h8v-2.8A7 7 0 0 0 12 2.5z" fill="#5A6496"/><rect x="8.5" y="18.5" width="7" height="2" rx="1" fill="#C9CEE8"/><rect x="9.5" y="21" width="5" height="1.6" rx=".8" fill="#C9CEE8"/></svg>`;
+const ICON = {
+  speaker:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/></svg>`,
+  mute:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="#fff"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>`,
+  sound:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/></svg>`,
+  mic:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></svg>`,
+  parrot:`<svg viewBox="0 0 24 24"><path d="M13.5 3C9.4 3 6.5 6 6.5 10v5.5c0 2.3 1.2 4.3 3.2 5.5l1-4h2.3c3 0 5-2.2 5-5.2V8.5l3 .9-1-3.2C19 4.4 16.6 3 13.5 3z" fill="#2B8A3E"/><path d="M18 8.2l3.2 1.1-1.3 3.1-2-.9z" fill="#FFA94D"/><circle cx="14.2" cy="7.6" r="1.5" fill="#fff"/><circle cx="14.5" cy="7.7" r=".8" fill="#2B1B3D"/><path d="M8 13c1.5 1.5 3.5 2 5 1.6" stroke="#FFD43B" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
+  play:`<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>`,
+  again:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5V9h4.5"/></svg>`,
+  next:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`,
+  star:`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z" fill="#FFC83D" stroke="#C98F00" stroke-width="1.2" stroke-linejoin="round"/></svg>`
+};
+
+/* =====================================================================
+   6. EFFECTS: starfield, confetti, flying stars
+   ===================================================================== */
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const starsCv = document.getElementById('stars'), fxCv = document.getElementById('fx');
+let skyStars = [], shoot = null, parts = [], fxRunning = false;
+function sizeCanvases(){
+  const r = devicePixelRatio || 1;
+  [starsCv, fxCv].forEach(c => { c.width = innerWidth * r; c.height = innerHeight * r; c.getContext('2d').setTransform(r, 0, 0, r, 0, 0); });
+  skyStars = Array.from({length: Math.round(innerWidth * innerHeight / 5200)}, () => ({x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 1.6 + .3, p: Math.random() * 6.28, s: Math.random() * 1.5 + .4}));
+}
+function drawSky(t){
+  const g = starsCv.getContext('2d');
+  g.clearRect(0, 0, innerWidth, innerHeight);
+  for (const s of skyStars){
+    const a = reduced ? .7 : .35 + .65 * Math.abs(Math.sin(s.p + t / 1000 * s.s));
+    g.globalAlpha = a; g.fillStyle = '#fff'; g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.283); g.fill();
+  }
+  if (!reduced){
+    if (!shoot && Math.random() < .003) shoot = {x: Math.random() * innerWidth * .7, y: Math.random() * innerHeight * .4, life: 0};
+    if (shoot){
+      shoot.life += 1; const L = shoot.life, x = shoot.x + L * 14, y = shoot.y + L * 6;
+      const grd = g.createLinearGradient(x - 120, y - 52, x, y); grd.addColorStop(0, 'rgba(255,255,255,0)'); grd.addColorStop(1, 'rgba(255,255,255,.9)');
+      g.globalAlpha = Math.max(0, 1 - L / 45); g.strokeStyle = grd; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x - 120, y - 52); g.lineTo(x, y); g.stroke();
+      if (L > 45) shoot = null;
+    }
+  }
+  g.globalAlpha = 1;
+  requestAnimationFrame(drawSky);
+}
+const CONF = ['#FFC83D', '#FF7AB6', '#4BE08A', '#6FB7FF', '#FF6B5B', '#FFFFFF', '#B79CFF'];
+function burst(x, y, n = 70, colors = CONF){
+  if (reduced) n = Math.min(n, 20);
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * 6.283, sp = 4 + Math.random() * 9;
+    parts.push({x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4, g: .32, life: 0, max: 60 + Math.random() * 50, c: pick(colors), w: 6 + Math.random() * 8, h: 4 + Math.random() * 6, rot: Math.random() * 6, vr: (Math.random() - .5) * .4, star: Math.random() < .25});
+  }
+  if (!fxRunning){ fxRunning = true; requestAnimationFrame(drawFx); }
+}
+function burstAt(elm, n){ const r = elm.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, n); }
+function starPath(g, r){ g.beginPath(); for (let i = 0; i < 10; i++){ const rr = i % 2 ? r * .45 : r, a = i * Math.PI / 5 - Math.PI / 2; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); }
+function drawFx(){
+  const g = fxCv.getContext('2d');
+  g.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life < p.max);
+  for (const p of parts){
+    p.life++; p.vy += p.g; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    g.save(); g.globalAlpha = Math.max(0, 1 - p.life / p.max); g.translate(p.x, p.y); g.rotate(p.rot); g.fillStyle = p.c;
+    if (p.star){ starPath(g, p.w * .8); g.fill(); } else g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    g.restore();
+  }
+  if (parts.length) requestAnimationFrame(drawFx); else { fxRunning = false; g.clearRect(0, 0, innerWidth, innerHeight); }
+}
+const starcount = document.getElementById('starcount'), starnum = document.getElementById('starnum');
+function showStars(){ starnum.textContent = stars; }
+function award(fromEl, n = 1){
+  const r = fromEl.getBoundingClientRect(), t = starcount.getBoundingClientRect();
+  for (let i = 0; i < n; i++){
+    setTimeout(() => {
+      const s = document.createElement('div'); s.className = 'flystar'; s.innerHTML = ICON.star;
+      s.style.left = (r.left + r.width / 2 - 30) + 'px'; s.style.top = (r.top + r.height / 2 - 30) + 'px'; s.style.transform = 'scale(1.6)';
+      document.body.appendChild(s);
+      requestAnimationFrame(() => requestAnimationFrame(() => { s.style.left = (t.left + 10) + 'px'; s.style.top = (t.top) + 'px'; s.style.transform = 'scale(.7) rotate(360deg)'; }));
+      setTimeout(() => { s.remove(); stars++; store.set('gnps-house-stars', stars); showStars(); starcount.classList.remove('pulse'); void starcount.offsetWidth; starcount.classList.add('pulse'); SFX.twinkle(); }, 950);
+    }, i * 250);
+  }
+}
+function replay(elm, cls){ if (!elm) return; elm.classList.remove(cls); void elm.offsetWidth; elm.classList.add(cls); }
+function flyClone(fromEl, toEl, ms = 700){
+  return new Promise(res => {
+    const a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+    const c = document.createElement('div'); c.className = 'flyer'; c.innerHTML = fromEl.querySelector('svg').outerHTML;
+    c.firstElementChild.style.cssText = 'width:100%;height:100%;overflow:visible';
+    Object.assign(c.style, {left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px'});
+    document.body.appendChild(c);
+    requestAnimationFrame(() => requestAnimationFrame(() => Object.assign(c.style, {left: b.left + 'px', top: b.top + 'px', width: b.width + 'px', height: b.height + 'px'})));
+    setTimeout(() => { c.remove(); res(); }, ms + 20);
+  });
+}
+
+/* =====================================================================
+   7. SLIDES
+   ===================================================================== */
+function makeCtx(){
+  const timers = new Set();
+  const c = {
+    alive: true, raf: 0, praised: new Set(),
+    later(fn, ms){ const t = setTimeout(() => { timers.delete(t); if (c.alive) fn(); }, ms); timers.add(t); return t; },
+    wait(ms){ return new Promise(r => c.later(r, ms)); },
+    every(fn, ms){ const t = setInterval(() => { if (c.alive) fn(); }, ms); timers.add(t); return t; },
+    kill(){ c.alive = false; timers.forEach(t => { clearTimeout(t); clearInterval(t); }); cancelAnimationFrame(c.raf); }
+  };
+  return c;
+}
+const $ = (s, r) => r.querySelector(s), $$ = (s, r) => Array.from(r.querySelectorAll(s));
+function tap(el, v, n = 18){ replay(el, 'boing'); SFX.pop(); Voice.say(v); burstAt(el, n); }
+const letterBubble = L => `<button class="lb pop-in" data-l="${L.key}" aria-label="Letter ${L.tr}"><b>${L.ch}</b><span>${L.pa}</span></button>`;
+const turnBtn = () => `<button class="pill turn" data-turn>${ICON.mic}<span>ਤੁਸੀਂ ਬੋਲੋ</span> <span class="en">Your turn</span></button>`;
+function sentHTML(v){ const s = sentence(v); return `${ICON.speaker}<span><span class="pa2">${s.lead} <b>${v.pa}</b> ਹੈ।</span><span class="en">${s.en}</span></span>`; }
+
+// "Your turn": the computer says it, then the class has three seconds to say it back
+async function yourTurn(btn, v, c, o = {}){
+  if (btn.dataset.busy) return; btn.dataset.busy = '1';
+  const orig = btn.innerHTML, set = (cls, html) => { btn.className = 'pill turn ' + cls; btn.innerHTML = html; };
+  if (o.listen !== false){
+    set('listening', `${ICON.speaker}<span>ਸੁਣੋ…</span> <span class="en">Listen</span>`);
+    await Promise.all([Voice.say(v, o.say || {}), c.wait(800)]);
+    if (!c.alive) return;
+  }
+  const parrot = S.parrot === '1' && await Parrot.ready();
+  if (!c.alive) return;
+  set('live', `${ICON.mic}<span>ਹੁਣ ਤੁਸੀਂ!</span><span class="dots3"><i></i><i></i><i></i></span>`);
+  if (parrot) Parrot.start();
+  for (let i = 0; i < 3; i++){
+    await c.wait(1000);
+    if (!c.alive){ Parrot.cancel(); return; }
+    const d = $$('.dots3 i', btn)[i]; if (d) d.classList.add('on'); SFX.tick();
+  }
+  if (parrot){ set('parrot', `${ICON.parrot}<span>ਤੋਤਾ…</span> <span class="en">Parrot</span>`); await Parrot.stopAndPlay(); if (!c.alive) return; }
+  set('yay', `<span>ਸ਼ਾਬਾਸ਼!</span> <span class="en">Well done!</span>`); SFX.ding(); burstAt(btn, 40);
+  if (!c.praised.has(v.key)){ c.praised.add(v.key); award(btn, 1); }
+  await c.wait(1300);
+  if (!c.alive) return;
+  set('', orig); delete btn.dataset.busy;
+}
+// wire up the shared word panel: letter bubble, word, sentence, listen and your turn
+function wireWord(root, c, v){
+  const word = $('.word', root), lb = $('.lb', root), L = letterOf(v);
+  if (lb) lb.addEventListener('click', () => { replay(lb, 'boing'); const f = word && $('.f1', word); if (f){ f.classList.add('lit'); c.later(() => f.classList.remove('lit'), 900); } Voice.seq([L, v]); });
+  if (word) word.addEventListener('click', () => { replay(word, 'shine'); SFX.pop(); Voice.say(v); });
+  const sent = $('.sent', root); if (sent) sent.addEventListener('click', () => { replay(sent, 'boing'); const s = sentence(v); Voice.say(v, {pa: s.pa, hi: s.hi}); });
+  const li = $('[data-listen]', root); if (li) li.addEventListener('click', () => { if (word) replay(word, 'shine'); Voice.say(v); });
+  const t = $('[data-turn]', root); if (t) t.addEventListener('click', () => yourTurn(t, v, c));
+}
+
+/* ---- 1. Title ---- */
+function sTitle(root, c){
+  root.innerHTML = `
+    <div class="t-left">
+      <div class="t-chip pop-in" style="--d:.1s">ਆਓ ਸਿੱਖੀਏ! <span class="en">Let's learn!</span></div>
+      <h1 class="mega"><span class="w drop-in" style="--d:.2s">ਮੇਰਾ</span><span class="w drop-in" style="--d:.45s">ਘਰ</span></h1>
+      <div class="mega2 drop-in" style="--d:.7s" id="hood">ਤੇ ਮੇਰਾ ਆਂਢ-ਗੁਆਂਢ</div>
+      <p class="t-sub en pop-in" style="--d:1s">My House and My Neighbourhood</p>
+      <button class="pill gold cta pop-in" style="--d:1.2s" id="go">ਚੱਲੋ! <span class="en">Let's go</span></button>
+    </div>
+    <div class="t-scene">
+      <div class="moon"></div>
+      <div class="t-ground"></div>
+      <span class="t-tree" style="left:-20px;top:262px">${TREE}</span>
+      <span class="t-tree" style="left:540px;top:290px;width:140px;height:245px">${TREE}</span>
+      ${pic(HOME, 420, {id:'house', style:'position:absolute;left:125px;top:96px'})}
+      <button class="pup" id="pup" style="left:480px;top:476px" aria-label="Moti the puppy"><span class="pf">${PUP}</span></button>
+    </div>`;
+  const house = $('#house', root), pup = $('#pup', root);
+  house.addEventListener('click', () => tap(house, PHRASES.title, 40));
+  $$('.mega .w', root).forEach(w => w.addEventListener('click', () => { replay(w, 'boing'); Voice.say(PHRASES.title); }));
+  $('#hood', root).addEventListener('click', e => { replay(e.currentTarget, 'boing'); Voice.say(PHRASES.hood); });
+  pup.addEventListener('click', () => { replay(pup, 'boing'); SFX.bark(); burstAt(pup, 14); });
+  $('#go', root).addEventListener('click', () => { SFX.whoosh(); replay(house, 'boing'); c.later(() => go(cur + 1), 450); });
+}
+
+/* ---- 2. Switch on the lights in every room ---- */
+const DH_SLOT = {bedroom:[76, 204, 240, 160], bath:[344, 204, 240, 160], living:[76, 388, 240, 160], kitchen:[344, 388, 240, 160], garden:[648, 388, 288, 160]};
+const DOLLHOUSE = (() => {
+  let fence = ''; for (let x = 652; x < 930; x += 34) fence += `<path d="M${x} 552V352l12-15l12 15V552Z" fill="#E9ECF5"/>`;
+  return `<svg viewBox="0 0 960 560" aria-hidden="true"><ellipse cx="480" cy="552" rx="490" ry="22" fill="#2B8A3E"/>
+    <rect x="470" y="40" width="54" height="110" fill="#B23A2B"/><rect x="462" y="30" width="70" height="20" rx="6" fill="#8F2D21"/>
+    <rect x="60" y="186" width="540" height="368" rx="10" fill="#F6E2BE"/>
+    <path d="M30 196L330 24L630 196Z" fill="#E0533D" stroke="#B23A2B" stroke-width="12" stroke-linejoin="round"/>
+    <circle cx="330" cy="124" r="46" fill="#FFE08A" stroke="#fff" stroke-width="8"/>${face(330, 124, 1.05)}
+    <rect x="60" y="370" width="540" height="12" fill="#C99B6A"/><rect x="321" y="196" width="18" height="356" fill="#E9CFA3"/>
+    ${fence}<rect x="648" y="392" width="290" height="9" fill="#E9ECF5"/><rect x="648" y="364" width="290" height="9" fill="#E9ECF5"/>
+    <rect x="944" y="246" width="9" height="306" rx="4" fill="#5C677D"/><circle class="lamp" cx="948" cy="240" r="19" fill="#3A4170"/><path d="M928 228h40" stroke="#5C677D" stroke-width="6" stroke-linecap="round"/></svg>`;
+})();
+function sLights(root, c){
+  const R = rooms();
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਬੱਤੀਆਂ ਜਗਾਓ!</div><div class="en">It's dark! Tap each room to switch on the light.</div></div>
+    <div class="dh" id="dh">${DOLLHOUSE}${R.map(r => { const [x, y, w, h] = DH_SLOT[r.id]; return `<button class="rm" data-id="${r.id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" aria-label="${r.en}">${roomSVG(r)}<span class="shade">${BULB}</span><span class="rl">${r.pa}</span></button>`; }).join('')}</div>
+    <div class="lcount" id="lc"><div class="bulb">${BULB}</div><div class="n">${gn(0)}</div><div class="w"></div><div class="en">0</div></div>`;
+  const lc = $('#lc', root), dh = $('#dh', root);
+  let n = 0;
+  $$('.rm', root).forEach(b => b.addEventListener('click', () => {
+    const r = R.find(x => x.id === b.dataset.id);
+    if (b.classList.contains('lit')){ replay(b, 'boing'); Voice.say(r); return; }
+    b.classList.add('lit'); if (r.id === 'garden') dh.classList.add('g-on');
+    SFX.light(); burstAt(b, 30); Voice.say(r); n++;
+    lc.classList.add('on'); $('.n', lc).textContent = gn(n); $('.w', lc).textContent = NUMS[n - 1].pa; $('.en', lc).textContent = n; replay(lc, 'bump');
+    if (n === R.length) c.later(() => {
+      SFX.fanfare(); burst(innerWidth / 2, innerHeight / 2, 160);
+      const bn = document.createElement('div'); bn.className = 'banner';
+      bn.innerHTML = `<div class="big">ਸਾਰਾ ਘਰ ਜਗਮਗ!</div><div class="en">The whole house is lit up! Now let's visit each room.</div>`;
+      root.appendChild(bn); award(bn, 1);
+      c.later(() => Voice.say(PHRASES.shabash), 400);
+      bn.addEventListener('click', () => bn.remove());
+      c.later(() => bn.remove(), 3400);
+    }, 1100);
+  }));
+}
+
+/* ---- 3–7. One slide per room ---- */
+function sRoom(root, c, r){
+  const its = r.items.map(itemById);
+  root.style.setProperty('--rc', r.c1);
+  root.innerHTML = `
+    <div class="r-scene pop-in" id="scene">${roomBg(r)}${Object.keys(r.lay).map(k => { const [cx, b, w] = r.lay[k]; return `<button class="hot" data-k="${k}" style="left:${(cx - w / 2) / 6}%;top:${(b - w * .95) / 4.5}%;width:${w / 6}%;height:${w / 4.5}%" aria-label="${ITEMS[k].en}">${itemSVG(k)}</button>`; }).join('')}</div>
+    <div class="r-right">
+      <div class="wrow">${letterBubble(letterOf(r))}<button class="word ${wsize(r)}" aria-label="${r.en}">${wordHTML(r)}</button></div>
+      <div class="sub2 pop-in" style="--d:.3s"><span class="tr">${r.tr}</span><span class="en">${r.en}</span></div>
+      <button class="sent pop-in" style="--d:.45s">${sentHTML(r)}</button>
+      <div class="acts pop-in" style="--d:.6s"><button class="pill gold" data-listen>${ICON.speaker}ਸੁਣੋ <span class="en">Listen</span></button>${turnBtn()}</div>
+      <div class="findbox pop-in" style="--d:.8s" id="fb"><div class="q">${r.obl} ਵਿੱਚ ਕੀ ਹੈ? <span class="en">What is in the ${r.en.toLowerCase()}? Tap the things in the picture!</span></div>
+        <div class="fslots">${its.map(i => `<button class="fs" data-k="${i.id}" aria-label="${i.en}"><span class="ph">?</span><span class="lbl"></span></button>`).join('')}</div></div>
+    </div>`;
+  wireWord(root, c, r);
+  const scene = $('#scene', root), fb = $('#fb', root), found = new Set();
+  let tagT = null;
+  function showTag(k){
+    $$('.tag', scene).forEach(t => t.remove()); clearTimeout(tagT);
+    const [cx, b, w] = r.lay[k], it = itemById(k), t = document.createElement('div');
+    t.className = 'tag'; t.innerHTML = `${it.pa}<span class="en">${it.en}</span>`;
+    t.style.left = Math.min(84, Math.max(16, cx / 6)) + '%'; t.style.top = Math.max(12, (b - w * .95) / 4.5 + 4) + '%';
+    scene.appendChild(t); tagT = setTimeout(() => t.remove(), 2600);
+  }
+  $$('.hot', scene).forEach(h => h.addEventListener('click', () => {
+    const it = itemById(h.dataset.k);
+    replay(h, 'boing'); SFX.pop(); Voice.say(it); showTag(it.id); h.classList.add('found');
+    if (found.has(it.id)) return;
+    found.add(it.id); burstAt(h, 24);
+    const slot = $(`.fs[data-k="${it.id}"]`, fb);
+    if (slot){ slot.classList.add('got'); $('.ph', slot).innerHTML = itemSVG(it.id); $('.lbl', slot).innerHTML = wordHTML(it); }
+    if (found.size === its.length) c.later(() => { SFX.fanfare(); burstAt(fb, 80); award(fb, 1); }, 900);
+  }));
+  $$('.fs', fb).forEach(s => s.addEventListener('click', () => { if (!s.classList.contains('got')) return; const it = itemById(s.dataset.k); replay(s, 'boing'); Voice.seq([letterOf(it), it]); }));
+}
+
+/* ---- 8. Things in the house: first letter + word ---- */
+function sThings(root, c){
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਘਰ ਦੀਆਂ ਚੀਜ਼ਾਂ</div><div class="en">Things in our house. Tap one to hear its first letter, then the word.</div></div>
+    <div class="grid">${ITEM_LIST.map((v, i) => `<button class="gcard pop-in" style="--d:${(i * .04).toFixed(2)}s" data-i="${i}" aria-label="${v.en}"><span class="lbad">${f1(v)}</span>${pic(v, 140, {btn:false})}<span class="gw">${wordHTML(v)}</span></button>`).join('')}</div>`;
+  $$('.gcard', root).forEach(card => card.addEventListener('click', () => {
+    const v = ITEM_LIST[+card.dataset.i];
+    replay($('.pic', card), 'boing'); replay($('.lbad', card), 'boing'); SFX.pop(); burstAt(card, 16);
+    Voice.seq([letterOf(v), v]);
+  }));
+}
+
+/* ---- shared game shell ---- */
+function rounds(root, total){ const r = document.createElement('div'); r.className = 'rounds'; r.innerHTML = '<i></i>'.repeat(total); root.appendChild(r); return n => $$('i', r).forEach((e, i) => e.classList.toggle('done', i < n)); }
+function finish(root, c, again){
+  SFX.fanfare(); burst(innerWidth / 2, innerHeight / 2, 180);
+  const b = document.createElement('div'); b.className = 'banner';
+  b.innerHTML = `<div class="big">ਸ਼ਾਬਾਸ਼!</div><div class="en">Well done, everyone!</div><button class="pill gold" id="replay">${ICON.again}ਦੁਬਾਰਾ <span class="en">Play again</span></button>`;
+  root.appendChild(b); c.later(() => Voice.say(PHRASES.shabash), 300);
+  $('#replay', b).addEventListener('click', () => { b.remove(); again(); });
+}
+const optHTML = (v, i, size = 220) => `<div class="opt pop-in" style="--d:${i * .12}s"><div class="box">${pic(v, size)}</div><div class="label">${wordHTML(v)}<span class="en">${v.en}</span></div></div>`;
+
+/* ---- 9. Game: which picture starts with this letter? ---- */
+function sLetters(root, c){
+  const pool = ITEM_LIST.concat(PLACE_LIST), TOTAL = 6;
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਅੱਖਰ ਲੱਭੋ!</div><div class="en">Which picture starts with this letter?</div></div>
+    <div class="prompt" id="prompt"><button class="speak" id="say" aria-label="Say the letter">${ICON.speaker}</button><div class="pl" id="pl"></div><div class="pn" id="pn"></div></div>
+    <div class="row" style="top:430px;gap:100px" id="opts"></div>`;
+  const setR = rounds(root, TOTAL), prompt = $('#prompt', root);
+  let round = 0, locked = false, target = null, L = null, used = [];
+  $('#say', root).addEventListener('click', () => { replay($('#say', root), 'boing'); Voice.say(L); });
+  function next(){
+    setR(round);
+    if (round >= TOTAL){ finish(root, c, () => { round = 0; used = []; next(); }); return; }
+    const fresh = pool.filter(v => !used.includes(f1(v)));
+    target = pick(fresh.length ? fresh : pool); used.push(f1(target)); L = letterOf(target);
+    const others = shuffle(pool.filter(v => f1(v) !== f1(target))), o2 = others[0], o3 = others.find(v => f1(v) !== f1(o2));
+    const opts = shuffle([target, o2, o3]);
+    $('#pl', root).textContent = L.ch; $('#pn', root).innerHTML = `${L.pa}<span class="tr">${L.tr}</span>`; replay(prompt, 'boing');
+    $('#opts', root).innerHTML = opts.map((v, i) => optHTML(v, i)).join('');
+    locked = false;
+    $$('#opts .opt', root).forEach((o, i) => $('.pic', o).addEventListener('click', e => {
+      if (locked) return; const p = e.currentTarget, v = opts[i];
+      if (v === target){
+        locked = true; o.classList.add('right'); replay(p, 'boing'); SFX.ding(); burstAt(p, 70); award(p, 1); Voice.seq([L, v]);
+        $$('#opts .opt', root).forEach(x => { if (x !== o) x.classList.add('dim'); });
+        round++; c.later(next, 2600);
+      } else { replay(p, 'wiggle'); SFX.boing(); o.classList.add('dim'); Voice.say(v); }
+    }));
+    c.later(() => Voice.say(L), 700);
+  }
+  next();
+}
+
+/* ---- 10. Game: which room does it go in? ---- */
+function sSort(root, c){
+  const R = rooms(), TOTAL = 6;
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਕਿਹੜੇ ਕਮਰੇ ਵਿੱਚ?</div><div class="en">Which room does it go in? Tap the right room.</div></div>
+    <div class="sitem" id="sitem"></div>
+    <div class="rooms5">${R.map(r => `<div class="rcard" data-id="${r.id}">${pic(r, 250, {cls:'nobob'})}<div class="label">${r.pa}<span class="en">${r.en}</span></div></div>`).join('')}</div>`;
+  const setR = rounds(root, TOTAL), placed = {}, cards = $$('.rcard', root);
+  let round = 0, locked = false, target = null, deck = [];
+  // the rooms start empty: each right answer puts the thing into its room
+  const draw = () => cards.forEach(cd => { const r = R.find(x => x.id === cd.dataset.id); $('.fl', cd).innerHTML = roomSVG(r, new Set(placed[r.id] || [])); });
+  function next(){
+    setR(round);
+    if (round >= TOTAL){ finish(root, c, () => { round = 0; for (const k in placed) delete placed[k]; draw(); next(); }); return; }
+    if (!deck.length) deck = shuffle(ITEM_LIST.filter(i => i.sort));
+    target = deck.pop();
+    $('#sitem', root).innerHTML = `<div class="ring pop-in">${pic(target, 170, {id:'ti'})}</div><div class="label pop-in" style="--d:.2s">${wordHTML(target)}<span class="en">${target.en}</span></div>`;
+    $('#ti', root).addEventListener('click', e => tap(e.currentTarget, target));
+    locked = false; c.later(() => Voice.say(target), 500);
+  }
+  cards.forEach(cd => $('.pic', cd).addEventListener('click', async e => {
+    if (locked) return; const p = e.currentTarget, r = R.find(x => x.id === cd.dataset.id);
+    if (r.id === target.room){
+      locked = true; SFX.whoosh();
+      const ti = $('#ti', root); ti.style.visibility = 'hidden';
+      await flyClone(ti, p, 650); if (!c.alive) return;
+      (placed[r.id] = placed[r.id] || []).push(target.id); draw();
+      replay(p, 'boing'); SFX.ding(); burstAt(p, 70); award(p, 1);
+      Voice.seq([target, r]);
+      round++; c.later(next, 2200);
+    } else { replay(p, 'wiggle'); SFX.boing(); Voice.say(r); }
+  }));
+  draw(); next();
+}
+
+/* ---- 11. My neighbourhood: walk down the street with Moti ---- */
+function sStreet(root, c){
+  const order = [PLACE_LIST[0], PLACE_LIST[1], PLACE_LIST[2], HOME, PLACE_LIST[3], PLACE_LIST[4], PLACE_LIST[5]];
+  const xs = order.map((_, i) => 58 + i * 214), seen = new Set();
+  root.innerHTML = `
+    <div class="info" id="info"></div>
+    <div class="pave"></div><div class="road"></div>
+    ${order.map((v, i) => `<div class="bwrap" data-i="${i}" style="left:${xs[i]}px">${v.kind === 'home' ? '<div class="homesign">ਮੇਰਾ ਘਰ</div>' : ''}${pic(v, 200, {cls:'nobob'})}</div>`).join('')}
+    <button class="pup" id="pup" style="left:${xs[3] + 36}px;top:598px" aria-label="Moti the puppy"><span class="pf">${PUP}</span></button>`;
+  const info = $('#info', root), pup = $('#pup', root);
+  let at = 3, walkT = null;
+  function intro(){ info.innerHTML = `<div class="intro pop-in"><div class="pa">ਮੇਰਾ ਆਂਢ-ਗੁਆਂਢ</div><div class="en">My neighbourhood. Tap a place and Moti the puppy will walk you there!</div></div>`; }
+  function card(v){
+    info.innerHTML = `<div class="wrow">${letterBubble(letterOf(v))}<div><button class="word ${wsize(v)} pop-in" aria-label="${v.en}">${wordHTML(v)}</button><div class="sub2 pop-in" style="--d:.2s">${v.tr ? `<span class="tr">${v.tr}</span>` : ''}<span class="en">${v.en}</span></div></div></div>
+      <div class="icol"><button class="sent pop-in" style="--d:.3s">${sentHTML(v)}</button><div class="acts pop-in" style="--d:.45s"><button class="pill gold" data-listen>${ICON.speaker}ਸੁਣੋ <span class="en">Listen</span></button>${turnBtn()}</div></div>`;
+    wireWord(info, c, v);
+  }
+  function walkTo(i){
+    return new Promise(res => {
+      const dx = Math.abs(i - at); if (!dx) return res();
+      const dur = .35 + dx * .38;
+      pup.classList.toggle('left', i < at); pup.classList.add('walking'); pup.style.setProperty('--dur', dur + 's');
+      pup.style.left = (xs[i] + 36) + 'px'; at = i;
+      const steps = c.every(() => SFX.step(), 280);
+      clearTimeout(walkT); walkT = c.later(() => { clearInterval(steps); pup.classList.remove('walking'); res(); }, dur * 1000);
+    });
+  }
+  let busy = false;
+  $$('.bwrap', root).forEach(w => $('.pic', w).addEventListener('click', async e => {
+    if (busy) return; busy = true;
+    const i = +w.dataset.i, v = order[i], p = e.currentTarget;
+    await walkTo(i); if (!c.alive) return;
+    replay(p, 'boing'); SFX.ding(); burstAt(p, 30); card(v);
+    Voice.say(v.kind === 'home' ? PHRASES.title : v);
+    busy = false;
+    if (v.kind === 'place' && !seen.has(v.id)){
+      seen.add(v.id); w.classList.add('seen');
+      if (seen.size === PLACE_LIST.length) c.later(() => { SFX.fanfare(); burst(innerWidth / 2, innerHeight * .4, 140); award(info, 2); }, 1200);
+    }
+  }));
+  pup.addEventListener('click', () => { replay($('.pf', pup), 'boing'); SFX.bark(); burstAt(pup, 12); });
+  intro();
+  c.later(() => SFX.bark(), 700);
+}
+
+/* ---- 12. Game: listen and find the place ---- */
+function sFind(root, c){
+  const TOTAL = 5;
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਸੁਣੋ ਤੇ ਲੱਭੋ!</div><div class="en">Listen, then tap the right place!</div></div>
+    <button class="pill hidebtn" id="hide">ਸ਼ਬਦ ਲੁਕਾਓ <span class="en">Hide word</span></button>
+    <div class="prompt" id="prompt"><button class="speak" id="say" aria-label="Say the word again">${ICON.speaker}</button><div class="pw" id="pw"></div></div>
+    <div class="row" style="top:440px;gap:110px" id="opts"></div>`;
+  const setR = rounds(root, TOTAL), prompt = $('#prompt', root);
+  let round = 0, target = null, locked = false, last = null;
+  $('#hide', root).addEventListener('click', e => { const on = prompt.classList.toggle('hide-word'); e.currentTarget.classList.toggle('on', on); });
+  $('#say', root).addEventListener('click', () => { replay($('#say', root), 'boing'); Voice.say(target); });
+  function next(){
+    setR(round);
+    if (round >= TOTAL){ finish(root, c, () => { round = 0; next(); }); return; }
+    target = pick(PLACE_LIST.filter(d => d !== last)); last = target;
+    const opts = shuffle([target].concat(shuffle(PLACE_LIST.filter(d => d !== target)).slice(0, 2)));
+    $('#pw', root).innerHTML = wordHTML(target); replay(prompt, 'boing');
+    $('#opts', root).innerHTML = opts.map((v, i) => optHTML(v, i, 210)).join('');
+    locked = false;
+    $$('#opts .opt', root).forEach((o, i) => $('.pic', o).addEventListener('click', e => {
+      if (locked) return; const p = e.currentTarget;
+      if (opts[i] === target){
+        locked = true; o.classList.add('right'); replay(p, 'boing'); SFX.ding(); burstAt(p, 70); award(p, 1); Voice.say(target);
+        $$('#opts .opt', root).forEach(x => { if (x !== o) x.classList.add('dim'); });
+        round++; c.later(next, 2000);
+      } else { replay(p, 'wiggle'); SFX.boing(); o.classList.add('dim'); }
+    }));
+    c.later(() => Voice.say(target), 700);
+  }
+  next();
+}
+
+/* ---- 13. Speaking game: the magic box ---- */
+function sBox(root, c){
+  let deck = [];
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਜਾਦੂ ਦਾ ਡੱਬਾ</div><div class="en">The magic box! What will come out?</div></div>
+    <div class="mbox closed" id="mbox"><div class="out" id="out"></div><button class="boxbtn" id="boxbtn" aria-label="Open the box">${BOX}</button></div>
+    <div class="mpanel" id="mp"></div>`;
+  const mbox = $('#mbox', root), out = $('#out', root), mp = $('#mp', root);
+  let v = null, state = 'closed';
+  function closed(){
+    state = 'closed'; mbox.className = 'mbox closed'; out.innerHTML = '';
+    mp.innerHTML = `<div class="q pop-in">ਡੱਬੇ ਵਿੱਚ ਕੀ ਹੈ?<span class="en">What is in the box? Tap it to find out!</span></div>
+      <button class="pill gold cta pop-in" style="--d:.2s" id="open">ਖੋਲ੍ਹੋ! <span class="en">Open</span></button>`;
+    $('#open', mp).addEventListener('click', open);
+  }
+  function open(){
+    if (state !== 'closed') return; state = 'open';
+    if (!deck.length) deck = shuffle([...rooms(), ...ITEM_LIST, ...PLACE_LIST]);
+    v = deck.pop();
+    mbox.className = 'mbox open'; SFX.whoosh(); c.later(() => SFX.pop(), 300);
+    out.innerHTML = pic(v, v.kind === 'room' ? 330 : 260, {id:'mv'});
+    c.later(() => burstAt($('#mv', root), 60), 500);
+    $('#mv', root).addEventListener('click', e => { replay(e.currentTarget, 'boing'); if (state === 'told') Voice.say(v); });
+    mp.innerHTML = `<div class="q pop-in">ਇਹ ਕੀ ਹੈ?<span class="en">What is it? Say it together!</span></div>
+      <div class="acts pop-in" style="--d:.2s">${turnBtn()}<button class="pill gold" id="tell">ਦੱਸੋ! <span class="en">Tell me</span></button></div>`;
+    const t = $('[data-turn]', mp); t.addEventListener('click', () => yourTurn(t, v, c, {listen:false}));
+    $('#tell', mp).addEventListener('click', tell);
+    c.later(() => Voice.say(PHRASES.what), 700);
+  }
+  function tell(){
+    state = 'told';
+    mp.innerHTML = `<div class="wrow">${letterBubble(letterOf(v))}<button class="word ${wsize(v)} pop-in" aria-label="${v.en}">${wordHTML(v)}</button></div>
+      <div class="sub2 pop-in" style="--d:.15s"><span class="tr">${v.tr}</span><span class="en" style="color:var(--gold)">${v.en}</span></div>
+      <button class="sent pop-in" style="--d:.3s">${sentHTML(v)}</button>
+      <div class="acts pop-in" style="--d:.45s">${turnBtn()}<button class="pill gold" id="again">ਹੋਰ! <span class="en">Another</span></button></div>`;
+    wireWord(mp, c, v);
+    $('#again', mp).addEventListener('click', () => { SFX.pop(); closed(); });
+    SFX.ding(); burstAt(mp, 60); award($('.word', mp), 1);
+    const s = sentence(v); Voice.say(v, {pa: s.pa, hi: s.hi});
+  }
+  $('#boxbtn', root).addEventListener('click', () => { if (state === 'closed') open(); });
+  closed();
+}
+
+/* ---- 14. Celebration ---- */
+function sEnd(root, c){
+  const cast = [itemById('sofa'), itemById('bed'), PLACE_LIST[0], HOME, PLACE_LIST[3], itemById('swing'), itemById('flower')];
+  root.innerHTML = `
+    <div class="end-title drop-in">ਸ਼ਾਬਾਸ਼!</div>
+    <div class="end-sub en pop-in" style="--d:.4s">Well done, superstars! Now you can talk about your house and your neighbourhood.</div>
+    <div class="end-row">${cast.map(v => pic(v, v.kind === 'home' ? 200 : 150)).join('')}<button class="pup" id="pup" style="position:relative;flex:none" aria-label="Moti the puppy"><span class="pf">${PUP}</span></button></div>
+    <div class="end-stars pop-in" style="--d:.8s">${stars ? `<span>${ICON.star.replace('<svg', '<svg width="56" height="56"')}</span><span>ਤੁਸੀਂ <b>${gn(stars)}</b> ਤਾਰੇ ਜਿੱਤੇ!</span><span class="en">You won ${stars} stars!</span>` : ''}
+      <button class="pill" id="restart">${ICON.again}ਦੁਬਾਰਾ <span class="en">Start again</span></button></div>`;
+  $$('.end-row .pic', root).forEach(p => p.addEventListener('click', () => { const v = cast.find(x => x.key === p.dataset.key); tap(p, v.kind === 'home' ? PHRASES.title : v); }));
+  $('#pup', root).addEventListener('click', e => { replay(e.currentTarget, 'boing'); SFX.bark(); });
+  $('#restart', root).addEventListener('click', () => go(0));
+  c.later(() => { SFX.fanfare(); Voice.say(PHRASES.shabash); }, 500);
+  const fire = () => burst(innerWidth * (.15 + Math.random() * .7), innerHeight * (.15 + Math.random() * .35), 70);
+  fire(); const fw = c.every(fire, 1400);
+  c.later(() => clearInterval(fw), 12000); // let the room calm down
+}
+
+/* =====================================================================
+   8. DECK ENGINE
+   ===================================================================== */
+let SLIDES = [], cur = 0, curEl = null, curCtx = null;
+function buildSlides(){
+  SLIDES = [
+    {id:'title',  tint:'#3B4FD0', fn:sTitle},
+    {id:'lights', tint:'#C98F00', fn:sLights},
+    ...rooms().map(r => ({id:'room-' + r.id, tint:r.c2, dot:r.c1, fn:(el, c) => sRoom(el, c, r)})),
+    {id:'things',  tint:'#D9480F', fn:sThings},
+    {id:'letters', tint:'#1C9C60', fn:sLetters},
+    {id:'sort',    tint:'#8A4FD6', fn:sSort},
+    {id:'street',  tint:'#2F7FD6', fn:sStreet},
+    {id:'find',    tint:'#D7332B', fn:sFind},
+    {id:'box',     tint:'#EC6AAE', fn:sBox},
+    {id:'end',     tint:'#FF9416', fn:sEnd}
+  ];
+  const dots = document.getElementById('dots');
+  dots.innerHTML = SLIDES.map((s, i) => `<button class="dot" data-i="${i}" aria-label="Slide ${i + 1}" style="${s.dot ? '--dc:' + s.dot : ''}"></button>`).join('');
+  $$('.dot', dots).forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
+}
+const slideIndex = id => Math.max(0, SLIDES.findIndex(s => s.id === id));
+const slidesEl = document.getElementById('slides'), sky = document.getElementById('sky');
+function render(i, dir){
+  Voice.stop(); Parrot.cancel();
+  if (curCtx) curCtx.kill();
+  const old = curEl;
+  if (old){ old.className = 'slide ' + (dir < 0 ? 'out-prev' : 'out-next'); setTimeout(() => old.remove(), 420); }
+  const el = document.createElement('section');
+  el.className = 'slide' + (dir ? (dir < 0 ? ' in-prev' : ' in-next') : '');
+  el.setAttribute('aria-label', 'Slide ' + (i + 1));
+  slidesEl.appendChild(el);
+  curEl = el; curCtx = makeCtx(); cur = i;
+  try{ SLIDES[i].fn(el, curCtx); }catch(err){ console.error(err); }
+  sky.style.setProperty('--tint', SLIDES[i].tint);
+  $$('.dot', document).forEach((d, k) => d.classList.toggle('on', k === i));
+  document.getElementById('prev').disabled = i === 0;
+  document.getElementById('next').disabled = i === SLIDES.length - 1;
+  try{ history.replaceState(null, '', '#s' + (i + 1)); }catch(e){}
+}
+function go(i){
+  i = Math.max(0, Math.min(SLIDES.length - 1, i));
+  if (i === cur && curEl) return;
+  const dir = i > cur ? 1 : -1;
+  if (Math.abs(i - cur) === 1 || i === 0) SFX.whoosh();
+  render(i, dir);
+}
+
+/* ---- fit stage to window ---- */
+const stage = document.getElementById('stage');
+function fit(){
+  const m = document.fullscreenElement ? 0 : (Math.min(innerWidth, innerHeight) < 500 ? 4 : 16);
+  const s = Math.min((innerWidth - 2 * m) / 1600, (innerHeight - 2 * m) / 900);
+  stage.style.setProperty('--scale', Math.max(.1, s));
+  sizeCanvases();
+  const rot = document.getElementById('rotate');
+  if (rot) rot.hidden = rotDismissed || !(innerHeight > innerWidth && innerWidth < 700);
+}
+let rotDismissed = false;
+
+/* ---- controls ---- */
+const btnSound = document.getElementById('btn-sound');
+function soundIcon(){ btnSound.innerHTML = S.muted ? ICON.mute : ICON.sound; btnSound.setAttribute('aria-pressed', String(!S.muted)); }
+function toggleMute(){ S.muted = !S.muted; if (S.muted){ Voice.stop(); Parrot.cancel(); } saveSettings(); soundIcon(); voiceStatus(); }
+function toggleFull(){
+  try{
+    if (document.fullscreenElement) document.exitFullscreen();
+    else (document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen() : Promise.reject())
+      .then(() => { try{ screen.orientation.lock('landscape').catch(() => {}); }catch(e){} })
+      .catch(() => {});
+  }catch(e){}
+}
+if (!document.fullscreenEnabled) document.getElementById('btn-full').hidden = true;
+btnSound.addEventListener('click', toggleMute);
+document.getElementById('btn-full').addEventListener('click', toggleFull);
+document.getElementById('prev').addEventListener('click', () => go(cur - 1));
+document.getElementById('next').addEventListener('click', () => go(cur + 1));
+document.addEventListener('fullscreenchange', fit);
+addEventListener('resize', fit);
+document.addEventListener('keydown', e => {
+  if (!panel.hidden){ if (e.key === 'Escape' || e.key === 't' || e.key === 'T') closePanel(); return; }
+  const onBtn = e.target && e.target.tagName === 'BUTTON';
+  switch (e.key){
+    case 'ArrowRight': case 'PageDown': go(cur + 1); e.preventDefault(); break;
+    case ' ': if (!onBtn){ go(cur + 1); e.preventDefault(); } break;
+    case 'ArrowLeft': case 'PageUp': case 'Backspace': go(cur - 1); e.preventDefault(); break;
+    case 'Home': go(0); break;
+    case 'End': go(SLIDES.length - 1); break;
+    case 'f': case 'F': toggleFull(); break;
+    case 'm': case 'M': toggleMute(); break;
+    case 't': case 'T': openPanel(); break;
+  }
+});
+// swipe on touch screens
+let sx = null, sy0 = null;
+stage.addEventListener('touchstart', e => { if (e.touches.length === 1){ sx = e.touches[0].clientX; sy0 = e.touches[0].clientY; } }, {passive:true});
+stage.addEventListener('touchend', e => {
+  if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy0; sx = null;
+  if (Math.abs(dx) > 120 && Math.abs(dx) > Math.abs(dy) * 2) go(cur + (dx < 0 ? 1 : -1));
+}, {passive:true});
+
+/* =====================================================================
+   9. TEACHER PANEL
+   ===================================================================== */
+const panel = document.getElementById('panel');
+function openPanel(){ panel.hidden = false; syncSeg(); renderRecList(); voiceStatus(); document.getElementById('panel-close').focus(); }
+function closePanel(){ panel.hidden = true; stopRec(); }
+document.getElementById('btn-teacher').addEventListener('click', openPanel);
+document.getElementById('panel-close').addEventListener('click', closePanel);
+panel.addEventListener('click', e => { if (e.target === panel) closePanel(); });
+function syncSeg(){ $$('.seg', panel).forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(String(S[g.dataset.set]) === b.dataset.v)))); }
+$$('.seg', panel).forEach(g => $$('button', g).forEach(b => b.addEventListener('click', async () => {
+  const k = g.dataset.set, v = b.dataset.v;
+  if (k === 'parrot'){
+    showMsg('');
+    if (v === '1' && !(await Parrot.ready())){ showMsg('The microphone could not be used, so the parrot is off. Check that the browser is allowed to use the microphone.'); S.parrot = '0'; saveSettings(); syncSeg(); return; }
+    if (v === '0') Parrot.release();
+    S.parrot = v; saveSettings(); syncSeg(); return;
+  }
+  S[k] = v; saveSettings(); syncSeg(); applyView();
+  const id = SLIDES[cur] && SLIDES[cur].id; buildSlides(); renderRecList(); render(slideIndex(id), 0);
+})));
+function applyView(){ document.body.classList.toggle('no-en', S.showEn === '0'); document.body.classList.toggle('no-tr', S.showTr === '0'); }
+document.getElementById('reset-stars').addEventListener('click', () => { stars = 0; store.set('gnps-house-stars', 0); showStars(); });
+function showMsg(t){ const m = document.getElementById('pmsg'); m.textContent = t; m.hidden = !t; }
+function voiceStatus(){
+  const el = document.getElementById('voice-status'); if (!el) return;
+  let t;
+  if (S.muted) t = 'Sound is switched off. Press the speaker button at the top (or M) to switch it on.';
+  else if (Voice.pa) t = 'Computer voice: Punjabi (' + Voice.pa.name + '). Your own recordings will be used instead where you have made them.';
+  else if (Voice.hi) t = 'No Punjabi computer voice on this device, so a Hindi voice reads the words. It sounds close, but your own recordings will sound best.';
+  else t = 'This device has no Punjabi or Hindi computer voice. Record your voice below, or simply say the words yourself while the children tap. Everything else still works.';
+  el.textContent = t;
+}
+function recGroups(){
+  const words = [...rooms(), ...ITEM_LIST, ...PLACE_LIST], seen = new Set(), letters = [];
+  words.forEach(v => { const L = letterOf(v); if (!seen.has(L.key)){ seen.add(L.key); letters.push(Object.assign({}, L, {en:L.tr})); } });
+  return [
+    {t:'Rooms', items: rooms()},
+    {t:'Things in the house', items: ITEM_LIST},
+    {t:'Places', items: PLACE_LIST},
+    {t:'Letter names', items: letters},
+    {t:'Phrases', items: [PHRASES.title, PHRASES.hood, PHRASES.what, PHRASES.shabash]}
+  ];
+}
+const recItems = () => recGroups().flatMap(g => g.items);
+let mrec = null, mstream = null, recKey = null;
+function stopRec(){ if (mrec && mrec.state !== 'inactive') mrec.stop(); }
+async function startRec(key){
+  showMsg('');
+  if (mrec && mrec.state !== 'inactive'){ const was = recKey; stopRec(); if (was === key) return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder){ showMsg('Recording is not available in this browser. Try Chrome or Edge, or use Upload with a sound file.'); return; }
+  try{
+    mstream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks = []; mrec = new MediaRecorder(mstream); recKey = key;
+    mrec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mrec.onstop = async () => { mstream.getTracks().forEach(t => t.stop()); const blob = new Blob(chunks, {type: mrec.mimeType || 'audio/webm'}); recKey = null; if (blob.size) await Rec.save(key, blob); renderRecList(); if (blob.size) playKey(key); };
+    mrec.start(); renderRecList();
+  }catch(e){ showMsg('The microphone could not be used. Check that the browser is allowed to use it, or use Upload with a sound file.'); }
+}
+function playKey(k){ const was = S.muted; S.muted = false; Voice.say(recItems().find(x => x.key === k)); S.muted = was; }
+function renderRecList(){
+  const list = document.getElementById('reclist'); if (!list) return;
+  const row = it => `<div class="rec"><span class="has${Rec.has(it.key) ? ' yes' : ''}" title="${Rec.has(it.key) ? 'Recorded' : 'Not recorded'}"></span><span class="nm">${it.pa}<small>${it.en}</small></span>
+    <button data-a="rec" data-k="${it.key}" class="${recKey === it.key ? 'recording' : ''}">${recKey === it.key ? '■ Stop' : '● Record'}</button>
+    <button data-a="play" data-k="${it.key}" ${Rec.has(it.key) ? '' : 'disabled style="opacity:.4"'}>▶ Play</button>
+    <label>Upload<input type="file" accept="audio/*" data-k="${it.key}"></label>
+    <button data-a="del" data-k="${it.key}" ${Rec.has(it.key) ? '' : 'disabled style="opacity:.4"'} aria-label="Delete recording">Delete</button></div>`;
+  list.innerHTML = recGroups().map(g => `<h4>${g.t}</h4>${g.items.map(row).join('')}`).join('');
+  $$('button[data-a]', list).forEach(b => b.addEventListener('click', async () => {
+    const k = b.dataset.k;
+    if (b.dataset.a === 'rec') startRec(k);
+    if (b.dataset.a === 'play') playKey(k);
+    if (b.dataset.a === 'del'){ await Rec.remove(k); renderRecList(); }
+  }));
+  $$('input[type=file]', list).forEach(inp => inp.addEventListener('change', async () => { const f = inp.files && inp.files[0]; if (f){ await Rec.save(inp.dataset.k, f); renderRecList(); playKey(inp.dataset.k); } }));
+}
+
+/* =====================================================================
+   10. START
+   ===================================================================== */
+document.getElementById('rot-ok').addEventListener('click', () => { rotDismissed = true; fit(); });
+applyView(); soundIcon(); showStars(); fit(); buildSlides();
+Voice.init(); Rec.load();
+requestAnimationFrame(drawSky);
+const fromHash = () => { const m = /^#s(\d+)$/.exec(location.hash); return m ? Math.min(SLIDES.length - 1, Math.max(0, m[1] - 1)) : 0; };
+render(fromHash(), 0);
+addEventListener('hashchange', () => { const i = fromHash(); if (i !== cur) go(i); });
+})();
+</script>
+</body>
+</html>
