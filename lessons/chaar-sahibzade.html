@@ -1,0 +1,1533 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ਚਾਰ ਸਾਹਿਬਜ਼ਾਦੇ · The Chaar Sahibzade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: one fixed 1600×900 stage, scaled to fit any screen like a PowerPoint slide, floating over a live starfield.
+   Same night-sky look as the other Year R lessons.
+   Out of respect, the Gurus, Matas and Sahibzade are never drawn with faces: each person is an emblem
+   (a dastaar or chunni, with the first Gurmukhi letter of their name). */
+:root{
+  --sky-top:#0A1540; --sky-bot:#1A2E78;
+  --ink:#FFFFFF; --ink-soft:#CFD8FF; --ink-dim:#8F9CD8;
+  --gold:#FFC83D; --gold-deep:#C98F00; --pink:#FF7AB6; --mint:#4BE08A; --kesri:#FF9A1F;
+  --glass:rgba(255,255,255,.10); --glass-line:rgba(255,255,255,.24);
+  --face:#2B1B3D;
+  --panel:#F7F5FF; --panel-ink:#1E1A3A; --panel-soft:#5C5785; --panel-line:#DCD8F2;
+  --f-display:'Baloo Paaji 2','Noto Sans Gurmukhi','Raavi','Mukta Mahee','Nirmala UI',system-ui,sans-serif;
+  color-scheme:dark;
+}
+@property --tint{syntax:'<color>';inherits:true;initial-value:#3B4FD0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--sky-top);color:var(--ink);font-family:var(--f-display);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:4px;border-radius:16px}
+body.no-tr .tr{display:none!important}
+body.no-age .age{display:none!important}
+
+/* ---------- sky ---------- */
+#sky{position:fixed;inset:0;background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-bot) 100%);--tint:#3B4FD0;transition:--tint 1.2s ease}
+#sky::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 28% 52%,color-mix(in srgb,var(--tint) 55%,transparent) 0%,transparent 70%);opacity:.55}
+#stars,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:50}
+
+/* ---------- stage ---------- */
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--scale,.2));transform-origin:center}
+.topbar{position:absolute;top:22px;left:32px;right:32px;height:64px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.brand{font-size:24px;font-weight:600;color:var(--ink-soft);letter-spacing:.01em;display:flex;gap:12px;align-items:center}
+.brand b{color:var(--ink);font-weight:700}
+.ibtn.home{color:var(--ink);text-decoration:none;margin-right:4px}
+.tools{display:flex;gap:12px;align-items:center}
+.ibtn{width:58px;height:58px;border-radius:50%;background:var(--glass);border:2px solid var(--glass-line);display:grid;place-items:center;transition:transform .15s,background .15s}
+.ibtn:hover{background:rgba(255,255,255,.2);transform:scale(1.06)}
+.ibtn svg{width:28px;height:28px}
+.starcount{height:58px;padding:0 22px 0 14px;border-radius:30px;background:var(--glass);border:2px solid var(--glass-line);display:flex;align-items:center;gap:8px;font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
+.starcount svg{width:40px;height:40px}
+.starcount.pulse{animation:boing .6s}
+.nav{position:absolute;bottom:20px;left:32px;right:32px;height:88px;display:flex;align-items:center;justify-content:space-between;z-index:5;pointer-events:none}
+.nav > *{pointer-events:auto}
+.navbtn{width:84px;height:84px;border-radius:50%;background:var(--gold);color:var(--face);display:grid;place-items:center;box-shadow:0 7px 0 var(--gold-deep);transition:transform .12s,box-shadow .12s}
+.navbtn:active{transform:translateY(6px);box-shadow:0 1px 0 var(--gold-deep)}
+.navbtn[disabled]{opacity:.25;cursor:default}
+.navbtn svg{width:40px;height:40px}
+.dots{display:flex;gap:12px;align-items:center}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--dc,rgba(255,255,255,.28));opacity:.55;transition:transform .25s,opacity .25s}
+.dot.on{opacity:1;transform:scale(1.6);box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+#slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0}
+.slide.in-next{animation:inNext .65s cubic-bezier(.2,.9,.3,1.15) both}
+.slide.in-prev{animation:inPrev .65s cubic-bezier(.2,.9,.3,1.15) both}
+.slide.out-next{animation:outNext .4s ease-in both;pointer-events:none}
+.slide.out-prev{animation:outPrev .4s ease-in both;pointer-events:none}
+@keyframes inNext{from{transform:translateX(160px) scale(.96);opacity:0}}
+@keyframes inPrev{from{transform:translateX(-160px) scale(.96);opacity:0}}
+@keyframes outNext{to{transform:translateX(-160px) scale(.96);opacity:0}}
+@keyframes outPrev{to{transform:translateX(160px) scale(.96);opacity:0}}
+
+/* ---------- shared pieces ---------- */
+.head{position:absolute;top:96px;left:0;right:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0}
+.head .pa{font-size:68px;font-weight:800;line-height:1.35;text-wrap:balance}
+.head .en{font-size:32px;color:var(--ink-soft);font-weight:500;line-height:1.2}
+.head.sm .pa{font-size:56px}
+.head.sm .en{font-size:28px}
+.row{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:flex-start}
+.ptile{position:relative;width:var(--s,160px);height:var(--s,160px);display:block;flex:none;border-radius:50%}
+.ptile .fl{display:block;width:100%;height:100%;animation:bob 3.4s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.ptile svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.ptile:hover svg{filter:drop-shadow(0 0 22px rgba(255,255,255,.45)) drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.still .fl,.ptile.still .fl{animation:none}
+.boing{animation:boing .7s ease}
+.wiggle{animation:wiggle .55s ease}
+.label{font-size:32px;font-weight:700;line-height:1.4;text-align:center;white-space:nowrap}
+.label .en{display:block;font-size:21px;color:var(--ink-soft);font-weight:500;line-height:1.15}
+.gold-t{color:var(--gold)}
+.pill{white-space:nowrap;height:76px;padding:0 30px;border-radius:40px;background:var(--glass);border:3px solid var(--glass-line);display:inline-flex;align-items:center;gap:12px;font-size:34px;font-weight:700;transition:transform .15s,background .15s}
+.pill:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.pill .en{font-size:24px;color:var(--ink-soft);font-weight:500}
+.pill.gold{background:var(--gold);color:var(--face);border-color:var(--gold);box-shadow:0 7px 0 var(--gold-deep)}
+.pill.gold .en{color:#5a4100}
+.pill.gold:active{transform:translateY(5px);box-shadow:0 2px 0 var(--gold-deep)}
+.pill.on{background:#fff;color:var(--face);border-color:#fff}
+.pill.on .en{color:#4b456e}
+.pill[disabled]{opacity:.35;pointer-events:none}
+.pill svg{width:34px;height:34px;flex:none}
+.pop-in{animation:popIn .6s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d,0s)}
+.drop-in{animation:dropIn .9s cubic-bezier(.2,1,.3,1) both;animation-delay:var(--d,0s)}
+.fade-in{animation:fadeIn .8s ease both;animation-delay:var(--d,0s)}
+.rounds{display:flex;gap:10px;position:absolute;top:118px;right:60px}
+.rounds i{width:26px;height:26px;border-radius:50%;border:3px solid var(--glass-line);display:block}
+.rounds i.done{background:var(--gold);border-color:var(--gold)}
+.banner{position:absolute;inset:0;margin:auto;width:fit-content;max-width:1300px;height:fit-content;background:rgba(10,21,64,.97);border:4px solid var(--gold);border-radius:40px;padding:36px 64px;text-align:center;z-index:4;display:flex;flex-direction:column;align-items:center;gap:14px;animation:popIn .6s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.banner .big{font-size:96px;font-weight:800;line-height:1.3;color:var(--gold)}
+.banner .en{font-size:34px;color:var(--ink-soft)}
+.banner .ban-row{display:flex;gap:18px}
+.glossary{display:inline-flex;align-items:center;gap:14px;padding:8px 22px;border-radius:30px;background:rgba(255,200,61,.14);border:2px solid rgba(255,200,61,.5);font-size:26px;line-height:1.35;color:var(--ink)}
+.glossary b{color:var(--gold);font-size:30px}
+
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes boing{0%{transform:scale(1)}20%{transform:scale(1.2,.84)}40%{transform:scale(.9,1.14)}60%{transform:scale(1.07,.95)}80%{transform:scale(.98,1.02)}100%{transform:scale(1)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes twinkle{0%,100%{transform:scale(.6);opacity:.5}50%{transform:scale(1.2);opacity:1}}
+@keyframes popIn{0%{transform:scale(0);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes dropIn{0%{transform:translateY(-220px) scale(.6);opacity:0}60%{transform:translateY(18px) scale(1.04);opacity:1}80%{transform:translateY(-6px)}100%{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,200,61,.0)}50%{box-shadow:0 0 0 14px rgba(255,200,61,.35)}}
+@keyframes halo{0%,100%{filter:drop-shadow(0 0 10px rgba(255,200,61,.5))}50%{filter:drop-shadow(0 0 34px rgba(255,200,61,.95))}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-120px)}}
+@keyframes rain{from{transform:translateY(-60px)}to{transform:translateY(60px)}}
+@keyframes snow{from{transform:translateY(-80px)}to{transform:translateY(480px)}}
+@keyframes steam{0%{transform:translateY(10px);opacity:0}40%{opacity:.9}100%{transform:translateY(-50px);opacity:0}}
+@keyframes flag{0%,100%{transform:skewY(0)}50%{transform:skewY(-6deg)}}
+.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 2s ease-in-out infinite;animation-delay:var(--d,0s)}
+
+/* ---------- title ---------- */
+.t-left{position:absolute;left:110px;top:130px;width:780px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.t-chip{font-size:28px;font-weight:600;padding:6px 22px;border-radius:30px;background:var(--glass);border:2px solid var(--glass-line);color:var(--ink-soft)}
+.mega{font-size:140px;line-height:1.3;font-weight:800;margin:10px 0 0;display:flex;gap:0 34px;flex-wrap:wrap}
+.mega .w{display:inline-block;cursor:pointer}
+.mega .w:nth-child(1){color:var(--gold)}
+.t-sub{font-size:36px;font-weight:600;color:var(--ink-soft);margin:0 0 30px;line-height:1.35}
+.cta{height:104px;padding:0 50px;font-size:52px;border-radius:60px}
+.cta .en{font-size:34px}
+.orbit{position:absolute;left:880px;top:110px;width:680px;height:640px}
+.orbit .ptile{position:absolute;left:0;top:0;margin:-75px 0 0 -75px}
+.four{position:absolute;left:250px;top:240px;width:180px;height:180px;border-radius:50%;background:var(--gold);color:var(--face);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 16px rgba(255,200,61,.22);animation:bob 2.6s ease-in-out infinite;z-index:2}
+.four b{font-size:104px;line-height:.95;font-weight:800}
+.four span{font-size:40px;font-weight:800;line-height:1}
+.orbit-ring{position:absolute;left:40px;top:110px;width:600px;height:440px;border:2px dashed rgba(255,255,255,.18);border-radius:50%}
+
+/* ---------- count ---------- */
+.cslot{position:absolute;width:260px;height:400px;margin-left:-130px;display:flex;flex-direction:column;align-items:center}
+.cslot .ptile{opacity:0;transform:scale(.2);transition:opacity .4s,transform .5s cubic-bezier(.2,1.5,.4,1)}
+.cslot.open .ptile{opacity:1;transform:scale(1)}
+.cloud{position:absolute;z-index:2;left:5px;top:-20px;width:250px;height:204px;transition:transform .5s ease,opacity .5s ease;animation:floaty 3s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.cloud svg{width:100%;height:100%;overflow:visible}
+.cslot.next .cloud{filter:drop-shadow(0 0 18px rgba(255,200,61,.9))}
+.cslot.next .cloud .hint{opacity:1}
+.cloud .hint{opacity:0;transition:opacity .3s}
+.cslot.open .cloud{transform:scale(1.8);opacity:0;pointer-events:none}
+.cnum{margin-top:4px;font-size:64px;font-weight:800;line-height:1.25;color:var(--gold);opacity:0;transform:translateY(20px);transition:all .4s}
+.cname{font-size:30px;font-weight:700;line-height:1.3;opacity:0;transition:opacity .4s .2s}
+.cslot.open .cnum,.cslot.open .cname{opacity:1;transform:none}
+.counter{position:absolute;left:0;right:0;top:690px;display:flex;justify-content:center;align-items:baseline;gap:34px}
+.counter .n{font-size:110px;font-weight:800;color:var(--gold);line-height:1}
+.counter .w{font-size:66px;font-weight:700}
+.counter .en{font-size:56px;color:var(--ink-soft);font-weight:600}
+.counter.bump .n{animation:boing .6s}
+.again{position:absolute;right:60px;top:120px}
+
+/* ---------- family tree ---------- */
+.tree-lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+.tree-lines path{fill:none;stroke:rgba(255,200,61,.75);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1s ease}
+.tree-lines path.on{stroke-dashoffset:0}
+.tnode{position:absolute;width:300px;margin-left:-150px;display:flex;flex-direction:column;align-items:center;gap:0;transition:opacity .5s,transform .6s cubic-bezier(.2,1.4,.4,1)}
+.tnode.hid{opacity:0;transform:scale(.3);pointer-events:none}
+.tnode .rel{font-size:24px;font-weight:700;color:var(--gold);line-height:1.3;margin-top:2px}
+.tnode .nm{font-size:24px;font-weight:700;line-height:1.3;white-space:nowrap}
+.tnode .nm .en{display:block;font-size:17px;font-weight:500;color:var(--ink-soft);line-height:1.1}
+.tree-btn{position:absolute;right:60px;top:130px}
+.tree-say{position:absolute;left:60px;top:140px;width:330px;padding:18px 22px;border-radius:26px;background:#fff;color:var(--face);font-size:30px;font-weight:800;line-height:1.3;animation:popIn .5s cubic-bezier(.2,1.4,.4,1) both}
+.tree-say .en{display:block;font-size:21px;font-weight:600;color:#4b456e;line-height:1.3;margin-top:4px}
+
+/* ---------- person slides (family + brothers) ---------- */
+.p-left{position:absolute;left:100px;top:110px;width:540px;height:540px}
+.p-left .ptile{position:absolute;left:80px;top:80px;--s:380px}
+.halo-bg{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--pc) 45%,transparent) 0%,transparent 66%)}
+.p-right{position:absolute;left:700px;top:118px;width:860px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.p-rel{font-size:34px;font-weight:700;color:var(--ink-soft);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.p-rel b{display:inline-grid;place-items:center;height:60px;padding:0 22px;border-radius:32px;background:var(--pc);color:var(--face);font-size:34px;line-height:1}
+.p-rel .en{font-size:26px}
+.p-pre{font-size:44px;font-weight:700;color:var(--ink-soft);line-height:1.3;margin-top:6px}
+.p-name{font-size:120px;font-weight:800;line-height:1.3;text-align:left;display:flex;align-items:baseline;gap:0;white-space:nowrap}
+.p-name.long{font-size:84px;white-space:normal;flex-wrap:wrap;gap:0 24px}
+.p-name .sy{display:inline-block;transition:transform .2s,color .2s,text-shadow .2s;border-radius:20px}
+.p-name .sy.lit{transform:translateY(-14px) scale(1.12);color:#fff;text-shadow:0 0 30px var(--pc)}
+.p-name .singh{color:var(--gold);margin-left:24px}
+.p-name.shine{animation:boing .7s}
+.p-tr{font-size:36px;font-weight:600;color:var(--ink-soft);line-height:1.3}
+.facts{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.fact{display:flex;align-items:center;gap:16px;padding:10px 28px 10px 12px;border-radius:50px;background:var(--glass);border:2px solid var(--glass-line);max-width:860px}
+.fact .ic{flex:none;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:34px;line-height:1}
+.fact .ic svg{width:40px;height:40px}
+.fact .tx{display:flex;flex-direction:column;line-height:1.25}
+.fact .tx b{font-size:30px;font-weight:700}
+.fact .tx .en{font-size:24px;color:var(--ink-soft)}
+.p-actions{position:absolute;left:40px;width:660px;top:672px;display:flex;justify-content:center;gap:18px}
+.clap-hands{font-size:34px;display:inline-block}
+.clapping .clap-hands{animation:boing .35s}
+
+/* ---------- mothers ---------- */
+.moms{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center;gap:120px}
+.mom{width:560px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 20px 24px;border-radius:44px;background:var(--glass);border:3px solid var(--glass-line)}
+.mom .ptile{--s:200px}
+.mom .mn{font-size:56px;font-weight:800;line-height:1.3}
+.mom .mn .en{display:block;font-size:24px;font-weight:600;color:var(--ink-soft);text-align:center;line-height:1.2}
+.mom .kids{display:flex;gap:16px;margin-top:10px;align-items:flex-end}
+.mom .kids .ptile{--s:84px}
+.mom .kl{font-size:24px;color:var(--ink-soft);line-height:1.3;text-align:center;margin-top:4px}
+
+/* ---------- singh ---------- */
+.sgrid{position:absolute;left:150px;top:262px;display:grid;grid-template-columns:auto auto auto;column-gap:0;row-gap:14px;align-items:center}
+.sgrid .ptile{--s:86px;margin-right:26px}
+.sgrid .pre{font-size:64px;font-weight:700;text-align:right;line-height:1.25;cursor:pointer}
+.sgrid .suf{font-size:64px;font-weight:700;line-height:1.25;padding:0 14px;margin-left:16px;border-radius:16px;transition:background .3s,color .3s,transform .3s;cursor:pointer}
+.sgrid .suf.lit{background:var(--gold);color:var(--face);transform:scale(1.08)}
+.sgrid.all .suf{background:var(--gold);color:var(--face);animation:wiggle 1.2s ease infinite}
+.sbubble{position:absolute;left:980px;top:390px;width:520px;padding:30px 34px;border-radius:36px;background:#fff;color:var(--face);display:flex;flex-direction:column;gap:6px;animation:popIn .6s cubic-bezier(.2,1.4,.4,1) both}
+.sbubble::before{content:"";position:absolute;left:-30px;top:70px;border:18px solid transparent;border-right:30px solid #fff;border-left:0}
+.sbubble .pa{font-size:50px;font-weight:800;line-height:1.35}
+.sbubble .pa .gold-t{color:#C98F00}
+.sbubble .en{font-size:27px;color:#4b456e;line-height:1.3}
+.sshow{position:absolute;left:980px;top:270px;display:flex}
+.lion{position:absolute;left:1340px;top:160px;width:180px;height:180px;opacity:0;transform:scale(.2);transition:all .6s cubic-bezier(.2,1.5,.4,1)}
+.lion.on{opacity:1;transform:scale(1)}
+
+/* ---------- big & little ---------- */
+.house{position:absolute;top:250px;width:560px;height:520px;border-radius:44px;background:var(--glass);border:3px dashed var(--glass-line);display:flex;flex-direction:column;align-items:center;padding-top:16px;transition:background .2s,border-color .2s,transform .2s}
+.house:hover{background:rgba(255,255,255,.16)}
+.house.l{left:80px}.house.r{right:80px}
+.house .hic{width:150px;height:120px}
+.house .hn{font-size:50px;font-weight:800;line-height:1.3}
+.house .hn .en{display:block;font-size:24px;font-weight:600;color:var(--ink-soft);text-align:center;line-height:1.2}
+.house .hs{display:flex;gap:30px;margin-top:20px;min-height:170px}
+.house .hslot{width:150px;height:150px;border-radius:50%;border:4px dashed rgba(255,255,255,.3);position:relative}
+.house .hslot .ptile{--s:146px;position:absolute;left:-2px;top:-2px}
+.house.flash{border-color:var(--gold);background:rgba(255,200,61,.18)}
+.bl-mid{position:absolute;left:660px;top:330px;width:280px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bl-mid .ptile{--s:220px}
+.bl-mid .q{font-size:30px;font-weight:700;line-height:1.3;text-align:center}
+.bl-mid .q .en{display:block;font-size:22px;color:var(--ink-soft);font-weight:500}
+
+/* ---------- story ---------- */
+.story-scene{position:absolute;left:70px;top:205px;width:780px;height:484px;border-radius:40px;overflow:hidden;border:4px solid rgba(255,255,255,.25);box-shadow:0 24px 60px rgba(0,0,0,.45);background:#13205a}
+.story-scene svg{width:100%;height:100%;display:block}
+.story-text{position:absolute;left:890px;top:190px;width:650px;height:530px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.story-text .sp{font-size:60px;font-weight:800;line-height:1.35;color:var(--gold)}
+.story-text .se{font-size:31px;line-height:1.45;color:var(--ink);font-weight:500}
+.story-text .se b{color:var(--gold);font-weight:700}
+.story-nav{position:absolute;left:70px;width:780px;top:706px;display:flex;justify-content:center;align-items:center;gap:22px}
+.story-nav .sbtn{width:64px;height:64px;border-radius:50%;background:var(--glass);border:3px solid var(--glass-line);display:grid;place-items:center}
+.story-nav .sbtn svg{width:30px;height:30px}
+.story-nav .sbtn[disabled]{opacity:.25}
+.pgdots{display:flex;gap:10px}
+.pgdots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.3);display:block;transition:all .25s}
+.pgdots i.on{background:var(--gold);transform:scale(1.4)}
+.story-listen{position:absolute;right:60px;top:120px}
+.rain-g{animation:rain .5s linear infinite}
+.wave-g{animation:wave 3s linear infinite}
+.wave-g2{animation:wave 4.5s linear infinite reverse}
+.snow-g circle{animation:snow linear infinite}
+.steam path{transform-box:fill-box;animation:steam 2.6s ease-in infinite}
+.flag{transform-box:fill-box;transform-origin:0 50%;animation:flag 1.6s ease-in-out infinite}
+.glowp{animation:halo 2.4s ease-in-out infinite}
+
+/* ---------- jaikara ---------- */
+.jk{position:absolute;left:0;right:0;top:230px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.jk-tabs{display:flex;gap:14px}
+.jk-call{font-size:96px;font-weight:800;line-height:1.35;color:var(--gold);text-align:center}
+.jk-resp{font-size:96px;font-weight:800;line-height:1.35;text-align:center;min-height:130px;color:#fff}
+.jk-resp.hid{opacity:0}
+.jk-resp.show{animation:popIn .6s cubic-bezier(.2,1.4,.4,1) both;text-shadow:0 0 40px rgba(255,200,61,.8)}
+.jk-en{font-size:30px;color:var(--ink-soft);text-align:center;line-height:1.35;max-width:1100px}
+.jk-btns{display:flex;gap:18px;margin-top:8px}
+.meter{position:absolute;right:90px;top:250px;width:70px;height:420px;border-radius:40px;background:var(--glass);border:3px solid var(--glass-line);overflow:hidden}
+.meter i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,var(--mint),var(--gold),#FF5A5F);transition:height .08s}
+.meter b{position:absolute;left:0;right:0;top:28%;height:4px;background:#fff;opacity:.7}
+.meter-lbl{position:absolute;right:50px;top:684px;width:150px;text-align:center;font-size:20px;color:var(--ink-soft);line-height:1.2}
+
+/* ---------- values ---------- */
+.vals{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center;gap:30px;perspective:1600px}
+.vcard{width:330px;height:420px;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.4,1)}
+.vcard.flip{transform:rotateY(180deg)}
+.vcard .fc{position:absolute;inset:0;border-radius:36px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center}
+.vcard .front{background:linear-gradient(160deg,var(--v1),var(--v2));box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.vcard .front .em{font-size:110px;line-height:1.1}
+.vcard .front .q{font-size:110px;font-weight:800;color:rgba(255,255,255,.9);line-height:1}
+.vcard .back{background:#fff;color:var(--face);transform:rotateY(180deg);border:6px solid var(--v2)}
+.vcard .back .em{font-size:70px;line-height:1.1}
+.vcard .back .w{font-size:58px;font-weight:800;line-height:1.3;color:var(--v3)}
+.vcard .back .tr{font-size:24px;color:#6b6690;line-height:1.1}
+.vcard .back .en{font-size:25px;line-height:1.35;color:#3b365e;font-weight:600}
+
+/* ---------- quiz ---------- */
+.qbox{position:absolute;left:50%;top:225px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;padding:12px 50px 16px;border-radius:50px;background:var(--glass);border:3px solid var(--glass-line);width:max-content;max-width:1400px}
+.qbox .qp{font-size:58px;font-weight:800;line-height:1.35;text-align:center}
+.qbox .qe{font-size:30px;color:var(--ink-soft);line-height:1.3;text-align:center}
+.opt{display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .3s,transform .3s}
+.opt.dim{opacity:.3}
+.opt.right .ptile{filter:drop-shadow(0 0 30px #fff)}
+
+/* ---------- line up ---------- */
+.slots{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:40px}
+.oslot{width:180px;height:180px;border-radius:50%;border:4px dashed rgba(255,255,255,.35);display:grid;place-items:center;font-size:72px;font-weight:800;color:rgba(255,255,255,.45);position:relative}
+.oslot .ptile{--s:176px;position:absolute;left:-2px;top:-2px}
+.oslot.next{border-color:var(--gold);color:var(--gold);animation:glow 1.6s infinite}
+.oslot-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;width:250px}
+.oslot-wrap .label{font-size:28px;min-height:84px}
+.size-hint{position:absolute;left:220px;right:220px;top:252px;display:flex;justify-content:space-between;font-size:28px;font-weight:700;color:var(--ink-soft)}
+.size-hint span{display:flex;align-items:center;gap:10px}
+.bank{position:absolute;left:0;right:0;top:560px;display:flex;justify-content:center;gap:40px}
+.bank .opt .ptile{--s:140px}
+.bank .opt .label{font-size:26px}
+.bank .opt.used{visibility:hidden}
+
+/* ---------- end ---------- */
+.end-title{position:absolute;left:0;right:0;top:110px;text-align:center;font-size:170px;font-weight:800;line-height:1.3;color:var(--gold)}
+.end-sub{position:absolute;left:0;right:0;top:340px;text-align:center;font-size:40px;color:var(--ink-soft);line-height:1.35}
+.end-sub b{color:#fff}
+.end-row{position:absolute;left:0;right:0;top:450px;display:flex;justify-content:center;gap:40px}
+.end-row .ptile{--s:160px}
+.end-row .ptile svg{animation:halo 2.4s ease-in-out infinite}
+.end-stars{position:absolute;left:0;right:0;top:668px;display:flex;justify-content:center;align-items:center;gap:30px;font-size:40px;font-weight:700}
+.end-stars .en{font-size:30px;color:var(--ink-soft)}
+
+/* ---------- flying clones ---------- */
+.flyer{position:fixed;z-index:40;pointer-events:none;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),width .7s,height .7s}
+.flystar{position:fixed;z-index:60;width:60px;height:60px;pointer-events:none;transition:left .9s cubic-bezier(.5,0,.3,1),top .9s cubic-bezier(.6,-0.4,.4,1),transform .9s}
+
+/* ---------- teacher panel (normal responsive page, not scaled) ---------- */
+#panel{position:fixed;inset:0;z-index:80;background:rgba(5,10,35,.6);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));user-select:text;-webkit-user-select:text}
+.pcard{width:100%;max-width:760px;background:var(--panel);color:var(--panel-ink);border-radius:24px;padding:24px 28px 30px;font-size:16px;line-height:1.5;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.pcard header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
+.pcard h2{font-size:26px;margin:0}
+.pcard h3{font-size:18px;margin:22px 0 6px;letter-spacing:.02em}
+.pcard p,.pcard li{margin:4px 0;color:var(--panel-soft)}
+.pcard ul{margin:4px 0;padding-left:22px}
+.pcard li b,.pcard p b{color:var(--panel-ink)}
+.pclose{width:44px;height:44px;border-radius:50%;background:var(--panel-line);color:var(--panel-ink);font-size:22px;font-weight:700}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.seg button{padding:8px 16px;border-radius:12px;border:2px solid var(--panel-line);background:#fff;color:var(--panel-ink);font-size:17px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--panel-ink);color:#fff;border-color:var(--panel-ink)}
+.setrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:8px 0}
+.setrow > span{min-width:180px;font-weight:600}
+.voice-status{padding:10px 14px;border-radius:12px;background:#fff;border:2px solid var(--panel-line);color:var(--panel-ink)!important}
+.reclist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.rec{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:#fff;border:2px solid var(--panel-line)}
+.rec .nm{flex:1 1 200px;min-width:0;font-size:20px;font-weight:700}
+.rec .nm small{font-size:14px;font-weight:500;color:var(--panel-soft);margin-left:6px}
+.rec button,.rec label{padding:6px 12px;border-radius:10px;border:2px solid var(--panel-line);background:var(--panel);color:var(--panel-ink);font-size:15px;font-weight:600;cursor:pointer}
+.rec button.recording{background:#E5383B;border-color:#E5383B;color:#fff}
+.rec .has{width:12px;height:12px;border-radius:50%;background:var(--panel-line);flex:none}
+.rec .has.yes{background:#1E9E62}
+.rec input[type=file]{display:none}
+.pmsg{margin-top:8px;padding:8px 12px;border-radius:10px;background:#FFF3D6;color:#6A4A00!important}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;color:var(--panel-soft)}
+.keys kbd{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:#fff;border:1px solid var(--panel-line);border-bottom-width:3px;border-radius:6px;padding:1px 8px;color:var(--panel-ink)}
+.pbtn{padding:10px 18px;border-radius:12px;background:var(--panel-ink);color:#fff;font-weight:700;font-size:16px}
+
+#rotate{position:fixed;inset:0;z-index:90;background:var(--sky-top);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.rot-card{max-width:340px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rot-card svg{width:120px;height:120px}
+.rot-phone{transform-box:fill-box;transform-origin:center;animation:rotPhone 2.4s ease-in-out infinite}
+@keyframes rotPhone{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.rot-pa{font-size:30px;font-weight:800;margin:8px 0 0;line-height:1.4}
+.rot-card p{margin:0;font-size:18px;color:var(--ink-soft);line-height:1.4}
+#rot-ok{margin-top:18px;padding:10px 20px;border-radius:24px;border:2px solid var(--glass-line);background:var(--glass);font-size:16px;font-weight:600}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<div id="sky"><canvas id="stars"></canvas></div>
+<div id="viewport"><div id="stage" aria-label="The Chaar Sahibzade lesson">
+  <div id="slides"></div>
+  <div class="topbar">
+    <div class="brand"><a class="ibtn home" id="btn-home" href="../index.html" aria-label="All lessons" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg></a><b>ਗੁਰੂ ਨਾਨਕ ਪੰਜਾਬੀ ਸਕੂਲ</b><span class="en">Year R</span></div>
+    <div class="tools">
+      <div class="starcount" id="starcount" title="Class stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z" fill="#FFC83D" stroke="#C98F00" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="starnum">0</span></div>
+      <button class="ibtn" id="btn-sound" aria-label="Sound on or off" title="Sound (M)"></button>
+      <button class="ibtn" id="btn-full" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="ibtn" id="btn-teacher" aria-label="Teacher settings" title="Teacher settings (T)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="navbtn" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="dots" id="dots"></div>
+    <button class="navbtn" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div></div>
+<canvas id="fx"></canvas>
+<div id="rotate" hidden>
+  <div class="rot-card">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g class="rot-phone"><rect x="38" y="14" width="44" height="80" rx="9" fill="none" stroke="#FFC83D" stroke-width="6"/><circle cx="60" cy="83" r="4" fill="#FFC83D"/></g><path d="M22 96 A44 44 0 0 1 16 60" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M10 66 L16 56 L24 65" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p class="rot-pa">ਫ਼ੋਨ ਨੂੰ ਟੇਢਾ ਕਰੋ</p>
+    <p>Turn your phone sideways to see the whole slide.</p>
+    <button id="rot-ok">Continue anyway</button>
+  </div>
+</div>
+
+<div id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="panel-title">
+  <div class="pcard">
+    <header><h2 id="panel-title">Teacher settings</h2><button class="pclose" id="panel-close" aria-label="Close settings">✕</button></header>
+    <p>Settings are saved in this browser, so they will still be here next lesson.</p>
+
+    <h3>Display</h3>
+    <div class="setrow"><span>Show the Sahibzade's ages</span><div class="seg" data-set="showAge"><button data-v="1">Show</button><button data-v="0">Hide</button></div></div>
+    <div class="setrow"><span>Show sounds-like spelling<br><small style="font-weight:500;color:var(--panel-soft)">e.g. “Baba Ajit Singh Ji”</small></span><div class="seg" data-set="showTr"><button data-v="1">Show</button><button data-v="0">Hide</button></div></div>
+
+    <h3>About this lesson</h3>
+    <ul>
+      <li>The story is told gently for 4 and 5 year olds. It says the Sahibzade <b>became shaheed</b> (gave their lives standing up for what is right) but does not describe how. You know your class best, so add or leave out detail as you see fit.</li>
+      <li>The Gurus, Matas and Sahibzade are shown as emblems (a dastaar or chunni with the first letter of their name), not as faces.</li>
+      <li><b>Mothers:</b> this lesson follows the most common account: Baba Ajit Singh Ji's mother was Mata Sundari Ji, and the other three brothers' mother was Mata Jito Ji.</li>
+      <li><b>Ages:</b> sources give slightly different ages. This lesson uses the most commonly taught ones (18, 14, 9 and 6). You can hide them above, or change them in the file under LESSON CONTENT.</li>
+      <li>The Shaheedi days fall in the last two weeks of December, so this lesson fits well just before the winter holiday.</li>
+    </ul>
+
+    <h3>Voice</h3>
+    <p class="voice-status" id="voice-status"></p>
+    <p>For the best Punjabi, record your own voice once for each name. Your recordings are kept in this browser and always play before the computer voice. You can also upload a sound file, for example one recorded on your phone.</p>
+    <div class="pmsg" id="pmsg" hidden></div>
+    <div class="reclist" id="reclist"></div>
+
+    <h3>Class stars</h3>
+    <div class="setrow"><button class="pbtn" id="reset-stars">Reset stars to 0</button></div>
+
+    <h3>Keyboard and clicker</h3>
+    <div class="keys">
+      <kbd>→ / Space / Page Down</kbd><span>Next (on the story slide, turns the page first)</span>
+      <kbd>← / Page Up</kbd><span>Back</span>
+      <kbd>F</kbd><span>Full screen</span>
+      <kbd>M</kbd><span>Sound on or off</span>
+      <kbd>T</kbd><span>Open or close these settings</span>
+      <kbd>Home / End</kbd><span>First or last slide</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   1. LESSON CONTENT  (edit names, facts and ages here)
+   kind: son | guru | mata   ·   L: the letter shown on their emblem
+   pa: Gurmukhi   hi: Devanagari (only used if the computer has no Punjabi voice)
+   ===================================================================== */
+const P = {
+  ajit:    {key:'ajit', kind:'son', n:1, L:'ਅ', pre:'ਬਾਬਾ', syl:['ਅ','ਜੀਤ'], pa:'ਬਾਬਾ ਅਜੀਤ ਸਿੰਘ ਜੀ', short:'ਅਜੀਤ ਸਿੰਘ ਜੀ', hi:'बाबा अजीत सिंह जी', tr:'Baba Ajit Singh Ji', en:'Baba Ajit Singh Ji',
+            age:18, big:true, mom:'sundari', mean:{pa:'ਅਜੀਤ', en:'“Ajit” means no one can beat him'},
+            born:{pa:'ਪਾਉਂਟਾ ਸਾਹਿਬ', en:'Born in Paonta Sahib'},
+            fact:{ic:'🏹', pa:'ਬਹਾਦਰ ਘੋੜਸਵਾਰ', en:'A brave horse rider, and great with a bow and arrow'},
+            c1:'#FFC78A', c2:'#FF8C1A', c3:'#C25E00'},
+  jujhar:  {key:'jujhar', kind:'son', n:2, L:'ਜ', pre:'ਬਾਬਾ', syl:['ਜੁ','ਝਾਰ'], pa:'ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ', short:'ਜੁਝਾਰ ਸਿੰਘ ਜੀ', hi:'बाबा जुझार सिंह जी', tr:'Baba Jujhar Singh Ji', en:'Baba Jujhar Singh Ji',
+            age:14, big:true, mom:'jito', mean:{pa:'ਜੁਝਾਰ', en:'“Jujhar” means a brave warrior'},
+            born:{pa:'ਅਨੰਦਪੁਰ ਸਾਹਿਬ', en:'Born in Anandpur Sahib'},
+            fact:{ic:'🛡️', pa:'ਵੱਡੇ ਭਰਾ ਵਰਗਾ ਬਹਾਦਰ', en:'He wanted to be brave, just like his big brother'},
+            c1:'#FF9EB0', c2:'#E8384F', c3:'#A61E33'},
+  zorawar: {key:'zorawar', kind:'son', n:3, L:'ਜ਼', pre:'ਬਾਬਾ', syl:['ਜ਼ੋ','ਰਾ','ਵਰ'], pa:'ਬਾਬਾ ਜ਼ੋਰਾਵਰ ਸਿੰਘ ਜੀ', short:'ਜ਼ੋਰਾਵਰ ਸਿੰਘ ਜੀ', hi:'बाबा ज़ोरावर सिंह जी', tr:'Baba Zorawar Singh Ji', en:'Baba Zorawar Singh Ji',
+            age:9, big:false, mom:'jito', mean:{pa:'ਜ਼ੋਰਾਵਰ', en:'“Zorawar” means strong'},
+            born:{pa:'ਅਨੰਦਪੁਰ ਸਾਹਿਬ', en:'Born in Anandpur Sahib'},
+            fact:{ic:'🤝', pa:'ਛੋਟੇ ਭਰਾ ਦਾ ਸਾਥੀ', en:'He always looked after his little brother Fateh'},
+            c1:'#9BEAB0', c2:'#2FB35A', c3:'#1E7A3C'},
+  fateh:   {key:'fateh', kind:'son', n:4, L:'ਫ਼', pre:'ਬਾਬਾ', syl:['ਫ਼','ਤਹਿ'], pa:'ਬਾਬਾ ਫ਼ਤਹਿ ਸਿੰਘ ਜੀ', short:'ਫ਼ਤਹਿ ਸਿੰਘ ਜੀ', hi:'बाबा फ़तेह सिंह जी', tr:'Baba Fateh Singh Ji', en:'Baba Fateh Singh Ji',
+            age:6, big:false, mom:'jito', tall:true, mean:{pa:'ਫ਼ਤਹਿ', en:'“Fateh” means victory, like in “Waheguru Ji Ki Fateh”'},
+            born:{pa:'ਅਨੰਦਪੁਰ ਸਾਹਿਬ', en:'Born in Anandpur Sahib'},
+            fact:{ic:'💙', pa:'ਸਭ ਤੋਂ ਛੋਟੇ', en:'The youngest. He wore a tall blue dastaar'},
+            c1:'#9CCBFF', c2:'#2F7FE6', c3:'#1A4FA8'},
+  tegh:    {key:'tegh', kind:'guru', L:'ਤ', pa:'ਗੁਰੂ ਤੇਗ ਬਹਾਦਰ ਜੀ', short:'ਗੁਰੂ ਤੇਗ ਬਹਾਦਰ ਜੀ', hi:'गुरु तेग़ बहादुर जी', tr:'Guru Tegh Bahadur Ji', en:'Guru Tegh Bahadur Ji',
+            rel:{pa:'ਦਾਦਾ ਜੀ', hi:'दादा जी', en:'Grandad', more:'Papa’s papa'},
+            c1:'#FFE28A', c2:'#F2A60C', c3:'#A86A00'},
+  gujri:   {key:'gujri', kind:'mata', L:'ਗ', pa:'ਮਾਤਾ ਗੁਜਰੀ ਜੀ', short:'ਮਾਤਾ ਗੁਜਰੀ ਜੀ', hi:'माता गुजरी जी', tr:'Mata Gujri Ji', en:'Mata Gujri Ji',
+            rel:{pa:'ਦਾਦੀ ਜੀ', hi:'दादी जी', en:'Grandma', more:'Papa’s mummy'},
+            c1:'#FFC2DD', c2:'#E8609A', c3:'#B02462'},
+  gobind:  {key:'gobind', kind:'guru', kalgi:true, L:'ਗ', pa:'ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ', short:'ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ', hi:'गुरु गोबिंद सिंह जी', tr:'Guru Gobind Singh Ji', en:'Guru Gobind Singh Ji',
+            rel:{pa:'ਪਿਤਾ ਜੀ', hi:'पिता जी', en:'Father', more:'Their papa'},
+            c1:'#C9B8FF', c2:'#7B52F0', c3:'#4E2FB0'},
+  sundari: {key:'sundari', kind:'mata', L:'ਸ', pa:'ਮਾਤਾ ਸੁੰਦਰੀ ਜੀ', short:'ਮਾਤਾ ਸੁੰਦਰੀ ਜੀ', hi:'माता सुंदरी जी', tr:'Mata Sundari Ji', en:'Mata Sundari Ji',
+            rel:{pa:'ਮਾਤਾ ਜੀ', hi:'माता जी', en:'Mother', more:'Mummy of Baba Ajit Singh Ji'},
+            c1:'#9EEBF4', c2:'#1FB0C8', c3:'#0B7287'},
+  jito:    {key:'jito', kind:'mata', L:'ਜ', pa:'ਮਾਤਾ ਜੀਤੋ ਜੀ', short:'ਮਾਤਾ ਜੀਤੋ ਜੀ', hi:'माता जीतो जी', tr:'Mata Jito Ji', en:'Mata Jito Ji',
+            rel:{pa:'ਮਾਤਾ ਜੀ', hi:'माता जी', en:'Mother', more:'Mummy of Baba Jujhar, Zorawar and Fateh Singh Ji'},
+            c1:'#FFD0A8', c2:'#F07A3C', c3:'#B24812'}
+};
+const SONS = [P.ajit, P.jujhar, P.zorawar, P.fateh];
+const FAMILY = [P.tegh, P.gujri, P.gobind, P.sundari, P.jito];
+const ORD = [{pa:'ਪਹਿਲੇ',en:'1st'},{pa:'ਦੂਜੇ',en:'2nd'},{pa:'ਤੀਜੇ',en:'3rd'},{pa:'ਚੌਥੇ',en:'4th'}];
+const NUMS = [{pa:'ਇੱਕ', hi:'इक्क'}, {pa:'ਦੋ', hi:'दो'}, {pa:'ਤਿੰਨ', hi:'तिन्न'}, {pa:'ਚਾਰ', hi:'चार'}];
+const PH = {
+  title:   {key:'title',   pa:'ਚਾਰ ਸਾਹਿਬਜ਼ਾਦੇ', hi:'चार साहिबज़ादे', en:'The Chaar Sahibzade'},
+  singh:   {key:'singh',   pa:'ਸਿੰਘ',            hi:'सिंह',           en:'Singh (lion)'},
+  vadde:   {key:'vadde',   pa:'ਵੱਡੇ ਸਾਹਿਬਜ਼ਾਦੇ',  hi:'वड्डे साहिबज़ादे', en:'The big Sahibzade'},
+  chhote:  {key:'chhote',  pa:'ਛੋਟੇ ਸਾਹਿਬਜ਼ਾਦੇ',  hi:'छोटे साहिबज़ादे',  en:'The little Sahibzade'},
+  fateh:   {key:'fatehg',  pa:'ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ, ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ', hi:'वाहिगुरू जी का ख़ालसा, वाहिगुरू जी की फ़तेह', en:'Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh'},
+  jk1:     {key:'jk1',     pa:'ਬੋਲੇ ਸੋ ਨਿਹਾਲ',   hi:'बोले सो निहाल',  en:'Bole So Nihal'},
+  jk2:     {key:'jk2',     pa:'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ',   hi:'सत श्री अकाल',  en:'Sat Sri Akal'},
+  shabash: {key:'shabash', pa:'ਸ਼ਾਬਾਸ਼!',         hi:'शाबाश!',         en:'Well done!'}
+};
+// The story, one entry per page. scene names match the drawings in section 5.
+const STORY = [
+  {scene:'anandpur', pa:'ਅਨੰਦਪੁਰ ਸਾਹਿਬ', en:'Long ago, the Chaar Sahibzade lived with their family in <b>Anandpur Sahib</b>, a town in the hills of Punjab. They learned Gurbani, rode horses and practised being brave.'},
+  {scene:'river', pa:'ਸਰਸਾ ਨਦੀ', en:'One very cold winter, a big army surrounded Anandpur Sahib, and the family had to leave in the night. It was raining and the <b>Sarsa river</b> was rushing and deep. In the dark, the family got separated.'},
+  {scene:'chamkaur', pa:'ਚਮਕੌਰ ਸਾਹਿਬ', en:'The big Sahibzade stayed with their papa at <b>Chamkaur</b>. There were only a few Sikhs and a huge army. Baba Ajit Singh Ji and Baba Jujhar Singh Ji went out bravely to protect everyone, and they became <b>shaheed</b>.', gloss:true},
+  {scene:'tower', pa:'ਠੰਢਾ ਬੁਰਜ', en:'The little Sahibzade went with Dadi ji, <b>Mata Gujri Ji</b>. They were taken to Sirhind and kept in the <b>Thanda Burj</b>, a tall tower open to the icy wind. Dadi ji hugged them close and told them stories of their Dada ji.'},
+  {scene:'milk', pa:'ਬਾਬਾ ਮੋਤੀ ਰਾਮ ਮਹਿਰਾ ਜੀ', en:'A kind man, <b>Baba Moti Ram Mehra Ji</b>, secretly brought them warm milk in the night. Being kind was dangerous, but he was kind anyway.'},
+  {scene:'court', pa:'ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ!', en:'The ruler, Wazir Khan, said: “Stop being Sikhs, and I will give you gold and palaces!” The little Sahibzade stood tall and said, <b>“No! Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh!”</b>'},
+  {scene:'remember', pa:'ਅਸੀਂ ਯਾਦ ਕਰਦੇ ਹਾਂ', en:'They would not stop being Sikhs, so they became shaheed too, and so did Dadi ji.<span class="age"> They were only {zorawarAge} and {fatehAge} years old.</span> Today <b>Gurdwara Fatehgarh Sahib</b> stands there, and every December Sikhs everywhere remember how brave they were.'}
+];
+const VALUES = [
+  {em:'🦁', pa:'ਬਹਾਦਰ', hi:'बहादर', tr:'bahadar', en:'I can be brave, even when something is hard.', v1:'#FFB347', v2:'#FF8C1A', v3:'#C25E00'},
+  {em:'✋', pa:'ਸੱਚ', hi:'सच्च', tr:'sach', en:'I can stand up for what is right.', v1:'#FF9EB0', v2:'#E8384F', v3:'#A61E33'},
+  {em:'🥛', pa:'ਦਇਆ', hi:'दइआ', tr:'daya', en:'I can be kind, like Baba Moti Ram Mehra Ji.', v1:'#9BEAB0', v2:'#2FB35A', v3:'#1E7A3C'},
+  {em:'💛', pa:'ਮਾਣ', hi:'माण', tr:'maan', en:'I can be proud of who I am, like the Sahibzade.', v1:'#9CCBFF', v2:'#2F7FE6', v3:'#1A4FA8'}
+];
+// Who-is-it quiz. a = the answer, from = who else can appear as a choice.
+const QUIZ = [
+  {pa:'ਸਭ ਤੋਂ ਵੱਡਾ ਭਰਾ ਕੌਣ ਹੈ?', en:'Who is the oldest brother?', a:'ajit', from:SONS},
+  {pa:'ਸਭ ਤੋਂ ਛੋਟਾ ਭਰਾ ਕੌਣ ਹੈ?', en:'Who is the youngest brother?', a:'fateh', from:SONS},
+  {pa:'ਫ਼ਤਹਿ ਦਾ ਮਤਲਬ: ਜਿੱਤ!', en:'Whose name means “victory”?', a:'fateh', from:SONS},
+  {pa:'ਜ਼ੋਰਾਵਰ ਦਾ ਮਤਲਬ: ਤਾਕਤਵਰ!', en:'Whose name means “strong”?', a:'zorawar', from:SONS},
+  {pa:'ਕਿਸ ਦਾ ਨਾਮ ਅ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ?', en:'Whose name starts with ਅ?', a:'ajit', from:SONS},
+  {pa:'ਜੁਝਾਰ ਦਾ ਮਤਲਬ: ਬਹਾਦਰ ਯੋਧਾ!', en:'Whose name means “brave warrior”?', a:'jujhar', from:SONS},
+  {pa:'ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਦੇ ਪਿਤਾ ਜੀ ਕੌਣ ਹਨ?', en:'Who is the Sahibzade’s papa?', a:'gobind', from:FAMILY},
+  {pa:'ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਦੇ ਦਾਦੀ ਜੀ ਕੌਣ ਹਨ?', en:'Who is the Sahibzade’s Dadi ji (grandma)?', a:'gujri', from:FAMILY},
+  {pa:'ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਦੇ ਦਾਦਾ ਜੀ ਕੌਣ ਹਨ?', en:'Who is the Sahibzade’s Dada ji (grandad)?', a:'tegh', from:FAMILY},
+  {pa:'ਠੰਢੇ ਬੁਰਜ ਵਿੱਚ ਕੌਣ ਨਾਲ ਸੀ?', en:'Who stayed with the little Sahibzade in the cold tower?', a:'gujri', from:FAMILY}
+];
+
+/* =====================================================================
+   2. SETTINGS + STORAGE
+   ===================================================================== */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const S = Object.assign({showAge:'1', showTr:'1', muted:false}, store.get('gnps-sahibzade-settings', {}));
+let stars = store.get('gnps-sahibzade-stars', 0) | 0;
+function saveSettings(){ store.set('gnps-sahibzade-settings', S); }
+const gn = n => String(n).replace(/\d/g, d => '੦੧੨੩੪੫੬੭੮੯'[d]);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+
+/* =====================================================================
+   3. SOUND EFFECTS (generated, no files needed)
+   ===================================================================== */
+const SFX = {
+  ctx:null,
+  get(){
+    if (!this.ctx){ const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; this.ctx = new C(); }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  },
+  tone(f, d = .15, type = 'sine', v = .2, t0 = 0, f2 = null){
+    if (S.muted) return; const c = this.get(); if (!c) return;
+    const t = c.currentTime + t0, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + .05);
+  },
+  noise(d = .12, v = .3, t0 = 0, freq = 1500, q = 1, freq2 = null){
+    if (S.muted) return; const c = this.get(); if (!c) return;
+    const t = c.currentTime + t0, len = Math.max(1, c.sampleRate * d | 0), buf = c.createBuffer(1, len, c.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+    const s = c.createBufferSource(); s.buffer = buf;
+    const fl = c.createBiquadFilter(); fl.type = 'bandpass'; fl.Q.value = q; fl.frequency.setValueAtTime(freq, t);
+    if (freq2) fl.frequency.exponentialRampToValueAtTime(freq2, t + d);
+    const g = c.createGain(); g.gain.value = v;
+    s.connect(fl).connect(g).connect(c.destination); s.start(t);
+  },
+  pop(){ this.tone(380, .12, 'sine', .28, 0, 950); },
+  ding(){ this.tone(880, .4, 'triangle', .2); this.tone(1320, .5, 'triangle', .18, .09); },
+  boing(){ this.tone(320, .35, 'sine', .25, 0, 110); },
+  clap(){ this.noise(.11, .9, 0, 1400, .8); this.noise(.08, .5, .012, 2400, 1.2); },
+  whoosh(){ this.noise(.8, .7, 0, 300, .7, 2600); },
+  page(){ this.noise(.35, .5, 0, 2200, .6, 900); },
+  drum(){ this.tone(160, .2, 'sine', .4, 0, 50); },
+  bell(){ [523, 1046, 1568].forEach((f, i) => this.tone(f, 1.6 - i * .3, 'sine', .14 / (i + 1))); },
+  twinkle(){ [1568, 2093, 2637].forEach((f, i) => this.tone(f, .22, 'sine', .08, i * .06)); },
+  fanfare(){ [523, 659, 784].forEach((f, i) => this.tone(f, .22, 'triangle', .17, i * .13)); this.tone(1047, .7, 'triangle', .2, .39); this.tone(784, .7, 'triangle', .1, .39); }
+};
+
+/* =====================================================================
+   4. VOICE: teacher recordings > Punjabi computer voice > Hindi voice reading Devanagari
+   ===================================================================== */
+const DB = {
+  open(){
+    if (this._p) return this._p;
+    this._p = new Promise((res, rej) => {
+      try{
+        const r = indexedDB.open('gnps-sahibzade', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('clips');
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      }catch(e){ rej(e); }
+    });
+    return this._p;
+  },
+  async tx(mode, fn){
+    const db = await this.open();
+    return new Promise((res, rej) => { const t = db.transaction('clips', mode); const st = t.objectStore('clips'); const out = fn(st); t.oncomplete = () => res(out && out.result); t.onerror = () => rej(t.error); });
+  },
+  async all(){
+    const db = await this.open();
+    return new Promise(res => { const out = {}; const req = db.transaction('clips').objectStore('clips').openCursor(); req.onsuccess = () => { const c = req.result; if (c){ out[c.key] = c.value; c.continue(); } else res(out); }; req.onerror = () => res(out); });
+  },
+  put(k, v){ return this.tx('readwrite', st => st.put(v, k)); },
+  del(k){ return this.tx('readwrite', st => st.delete(k)); }
+};
+const Rec = {
+  urls:{},
+  async load(){ try{ const all = await DB.all(); for (const k in all) this.urls[k] = URL.createObjectURL(all[k]); }catch(e){} },
+  has(k){ return !!this.urls[k]; },
+  async save(k, blob){ if (this.urls[k]) URL.revokeObjectURL(this.urls[k]); this.urls[k] = URL.createObjectURL(blob); try{ await DB.put(k, blob); }catch(e){ showMsg('This browser could not save the recording permanently. It will work until the page is closed.'); } },
+  async remove(k){ if (this.urls[k]) URL.revokeObjectURL(this.urls[k]); delete this.urls[k]; try{ await DB.del(k); }catch(e){} }
+};
+const Voice = {
+  pa:null, hi:null, audio:null,
+  init(){
+    if (!('speechSynthesis' in window)) return;
+    const choose = () => {
+      const vs = speechSynthesis.getVoices();
+      const score = v => (/natural|online|google/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
+      const by = pre => vs.filter(v => (v.lang || '').toLowerCase().replace('_','-').startsWith(pre)).sort((a, b) => score(b) - score(a))[0] || null;
+      this.pa = by('pa'); this.hi = by('hi');
+      voiceStatus();
+    };
+    choose();
+    speechSynthesis.addEventListener ? speechSynthesis.addEventListener('voiceschanged', choose) : (speechSynthesis.onvoiceschanged = choose);
+  },
+  stop(){ try{ speechSynthesis.cancel(); }catch(e){} if (this.audio){ this.audio.pause(); this.audio = null; } if (this._fin){ const f = this._fin; this._fin = null; f(false); } },
+  say(item, opts = {}){
+    return new Promise(res => {
+      if (S.muted || !item) return res(false);
+      this.stop();
+      const key = item.key;
+      let done = false; const fin = ok => { if (!done){ done = true; if (this._fin === fin) this._fin = null; res(ok); } };
+      this._fin = fin;
+      if (key && Rec.has(key)){
+        const a = new Audio(Rec.urls[key]); this.audio = a;
+        a.onended = () => fin(true); a.onerror = () => fin(false);
+        a.play().catch(() => fin(false));
+        return;
+      }
+      const v = this.pa || this.hi;
+      if (!v) return fin(false);
+      const text = this.pa ? (opts.pa || item.pa) : (opts.hi || item.hi);
+      if (!text) return fin(false);
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = v; u.lang = v.lang; u.rate = .78; u.pitch = 1.05;
+      u.onend = () => fin(true); u.onerror = () => fin(false);
+      setTimeout(() => fin(true), 1200 + text.length * 200);
+      setTimeout(() => { try{ speechSynthesis.speak(u); }catch(e){ fin(false); } }, 60);
+    });
+  }
+};
+
+/* =====================================================================
+   5. ARTWORK
+   People are round emblems: a dastaar (or a chunni for the Matas) above the first
+   letter of their name. The sons also carry their number, eldest ੧ to youngest ੪.
+   ===================================================================== */
+let uid = 0;
+const FONT = `font-family="'Baloo Paaji 2','Noto Sans Gurmukhi','Raavi',sans-serif"`;
+function personSVG(p, attrs = ''){
+  const id = 'g' + (uid++);
+  let hat = '';
+  if (p.kind === 'mata'){
+    hat = `<path d="M30 156 Q22 50 100 36 Q178 50 170 156 Q160 96 100 90 Q40 96 30 156Z" fill="${p.c3}"/>
+      <path d="M30 156 Q22 50 100 36 Q178 50 170 156" fill="none" stroke="#FFE7A8" stroke-width="5" stroke-dasharray="1 10" stroke-linecap="round"/>
+      <path d="M58 70 Q100 52 142 70" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/>`;
+  } else {
+    const t = p.tall ? 6 : 26;
+    hat = `<path d="M40 102 C34 ${t + 40} 66 ${t} 100 ${t} C134 ${t} 166 ${t + 40} 160 102 Q130 88 100 110 Q70 88 40 102Z" fill="${p.c3}"/>
+      <path d="M50 92 Q70 ${t + 46} 100 ${t + 10}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>
+      <path d="M150 92 Q130 ${t + 46} 100 ${t + 10}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>
+      <path d="M60 99 Q100 ${t + 60} 140 99" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="5" stroke-linecap="round"/>`;
+    if (p.kalgi) hat += `<path d="M100 84 C88 60 96 30 122 8 C112 34 112 58 106 84Z" fill="#fff"/><path d="M103 82 C96 62 102 40 118 22" fill="none" stroke="#FFC83D" stroke-width="3"/>`;
+    if (p.tall) hat += `<path d="M100 ${t + 2} l6 -14 l6 14" fill="#FFC83D" stroke="#C98F00" stroke-width="2" stroke-linejoin="round"/>`;
+    hat += `<circle cx="100" cy="88" r="8" fill="#FFC83D" stroke="#fff" stroke-width="3"/>`;
+  }
+  const badge = p.n ? `<circle cx="158" cy="160" r="25" fill="#FFC83D" stroke="#0A1540" stroke-width="4"/><text x="158" y="172" text-anchor="middle" font-size="34" font-weight="800" fill="#2B1B3D" ${FONT}>${gn(p.n)}</text>` : '';
+  const ly = p.kind === 'mata' ? 162 : 168;
+  return `<svg viewBox="0 0 200 200" ${attrs} aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></linearGradient></defs>
+    <circle cx="100" cy="100" r="90" fill="url(#${id})" stroke="#FFC83D" stroke-width="8"/>
+    <path d="M28 76 A76 76 0 0 1 76 26" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/>
+    ${hat}
+    <text x="100" y="${ly}" text-anchor="middle" font-size="60" font-weight="800" fill="#fff" stroke="${p.c3}" stroke-width="3" paint-order="stroke" ${FONT}>${p.L}</text>
+    ${badge}</svg>`;
+}
+function personBtn(p, size, extra = ''){
+  return `<button class="ptile" data-k="${p.key}" style="--s:${size}px;--bd:-${(Math.random() * 3).toFixed(2)}s" aria-label="${p.en}" ${extra}><span class="fl">${personSVG(p)}</span></button>`;
+}
+function personIcon(p, size){ return `<span class="ptile" style="--s:${size}px"><span class="fl">${personSVG(p)}</span></span>`; }
+const ICON = {
+  speaker:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/></svg>`,
+  mute:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="#fff"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>`,
+  sound:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/></svg>`,
+  again:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5V9h4.5"/></svg>`,
+  left:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>`,
+  right:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`,
+  mic:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="8.5" y="3" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`,
+  star:`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z" fill="#FFC83D" stroke="#C98F00" stroke-width="1.2" stroke-linejoin="round"/></svg>`
+};
+const cloudSVG = `<svg viewBox="0 0 220 180" aria-hidden="true"><path d="M50 140 Q14 140 16 108 Q18 80 48 80 Q50 40 92 38 Q128 36 140 66 Q150 50 172 56 Q204 66 198 100 Q216 112 206 132 Q198 146 176 144 Z" fill="#fff"/><path d="M50 140 Q30 138 24 122 Q60 132 100 128 Q160 124 204 126 Q198 146 176 144 Z" fill="#D9E2FF"/><g class="hint"><text x="110" y="118" text-anchor="middle" font-size="64" font-weight="800" fill="#C98F00" ${FONT}>?</text></g></svg>`;
+// Little building icons for the big & little slide
+const FORT_SVG = `<svg viewBox="0 0 150 120" class="hic" aria-hidden="true"><path d="M14 112 V52 h14 v-12 h12 v12 h14 v-12 h12 v12 h14 v-12 h12 v12 h14 v-12 h12 v12 h14 V112Z" fill="#C98A52" stroke="#7A4A22" stroke-width="4" stroke-linejoin="round"/><path d="M62 112 V84 a13 13 0 0 1 26 0 V112Z" fill="#5A3416"/><path d="M75 40 V6" stroke="#fff" stroke-width="4"/><path class="flag" d="M77 7 L104 15 L77 24Z" fill="#FF9A1F"/></svg>`;
+const TOWER_SVG = `<svg viewBox="0 0 150 120" class="hic" aria-hidden="true"><path d="M48 116 V30 h-8 V12 h12 v8 h10 v-8 h12 v8 h10 v-8 h12 v8 h10 v-8 h12 v18 h-8 V116Z" fill="#8B97B8" stroke="#4A557A" stroke-width="4" stroke-linejoin="round"/><path d="M66 60 a9 9 0 0 1 18 0 v22 h-18Z" fill="#26305A"/><g fill="#fff"><circle cx="22" cy="30" r="4"/><circle cx="128" cy="50" r="3.5"/><circle cx="18" cy="80" r="3"/><circle cx="132" cy="96" r="4"/></g></svg>`;
+
+/* --- story scenes (760 × 470). No faces: people appear as their emblems. --- */
+function emb(p, x, y, s, cls = ''){ return `<g class="${cls}">${personSVG(p, `x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}"`)}</g>`; }
+function nishan(x, y, h){ return `<path d="M${x} ${y} V${y - h}" stroke="#E6E6F0" stroke-width="5"/><path class="flag" d="M${x + 2} ${y - h + 2} L${x + 52} ${y - h + 20} L${x + 2} ${y - h + 38}Z" fill="#FF9A1F"/><circle cx="${x}" cy="${y - h - 6}" r="6" fill="#FFC83D"/>`; }
+function skyStars(n, seed){ let s = '', r = seed; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < n; i++) s += `<circle class="tw" style="--d:${(rnd() * 2).toFixed(2)}s" cx="${(rnd() * 760) | 0}" cy="${(rnd() * 200) | 0}" r="${(1 + rnd() * 2.4).toFixed(1)}" fill="#fff"/>`; return s; }
+const SCENES = {
+  anandpur(){
+    return `<svg viewBox="0 0 760 470"><defs><linearGradient id="sa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9E6B"/><stop offset=".6" stop-color="#FFD58A"/><stop offset="1" stop-color="#FFE9B8"/></linearGradient></defs>
+      <rect width="760" height="470" fill="url(#sa)"/><circle cx="600" cy="120" r="56" fill="#FFF3C4"/><circle cx="600" cy="120" r="80" fill="#FFF3C4" opacity=".3"/>
+      <path d="M0 300 Q120 200 260 260 Q380 180 520 250 Q640 190 760 240 V470 H0Z" fill="#7FBF6A"/>
+      <path d="M0 360 Q160 300 320 340 Q500 290 760 330 V470 H0Z" fill="#5AA84E"/>
+      <path d="M300 262 V196 h18 v-14 h16 v14 h18 v-14 h16 v14 h18 v-14 h16 v14 h18 V262Z" fill="#E9D2A6" stroke="#9C7A48" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M368 262 v-30 a14 14 0 0 1 28 0 v30Z" fill="#7A5530"/>
+      ${nishan(382, 182, 90)}
+      ${SONS.map((p, i) => emb(p, 150 + i * 150, 400, 96)).join('')}</svg>`;
+  },
+  river(){
+    let rain = ''; for (let i = 0; i < 46; i++){ const x = (i * 53) % 780, y = (i * 97) % 330; rain += `<path d="M${x} ${y} l-8 22" stroke="#B9CCFF" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>`; }
+    const waves = (y, c, cls) => { let d = `M-10 ${y}`; for (let x = -10; x < 900; x += 60) d += ` q30 -16 60 0`; return `<g class="${cls}"><path d="${d} V470 H-10Z" fill="${c}"/></g>`; };
+    return `<svg viewBox="0 0 760 470"><rect width="760" height="470" fill="#0F1C4A"/><circle cx="640" cy="80" r="40" fill="#E8ECFF" opacity=".85"/><path d="M560 74 q30 -34 70 -10 q40 -20 60 16 q30 0 26 28 h-170 q-20 -20 14 -34Z" fill="#3A4A80"/>
+      <g class="rain-g">${rain}</g>
+      <path d="M0 210 Q120 200 210 240 V470 H0Z" fill="#3E5B3A"/><path d="M760 210 Q640 200 550 240 V470 H760Z" fill="#3E5B3A"/>
+      <path d="M200 240 Q380 300 560 240 V470 H200Z" fill="#2C5AA8"/>
+      ${waves(300, '#3B72C8', 'wave-g')}${waves(350, '#4E86DA', 'wave-g2')}${waves(410, '#6BA0EA', 'wave-g')}
+      ${emb(P.gobind, 80, 170, 100)}${emb(P.ajit, 60, 270, 74)}${emb(P.jujhar, 140, 280, 74)}
+      ${emb(P.gujri, 680, 170, 100)}${emb(P.zorawar, 620, 275, 70)}${emb(P.fateh, 700, 280, 70)}</svg>`;
+  },
+  chamkaur(){
+    return `<svg viewBox="0 0 760 470"><rect width="760" height="470" fill="#141E52"/>${skyStars(40, 7)}
+      <path d="M0 360 Q380 320 760 360 V470 H0Z" fill="#2E3A6A"/>
+      <path d="M440 352 V232 h18 v-16 h16 v16 h18 v-16 h16 v16 h18 v-16 h16 v16 h18 v-16 h16 v16 h18 V352Z" fill="#B07A48" stroke="#6E4520" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M514 352 v-40 a18 18 0 0 1 36 0 v40Z" fill="#4A2A10"/>${nishan(532, 216, 80)}
+      ${emb(P.ajit, 170, 250, 150, 'glowp')}${emb(P.jujhar, 330, 270, 130, 'glowp')}</svg>`;
+  },
+  tower(){
+    let snow = ''; for (let i = 0; i < 40; i++){ snow += `<circle cx="${(i * 41) % 760}" cy="${-(i * 23) % 120}" r="${2 + i % 3}" fill="#fff" opacity=".85" style="animation-duration:${5 + (i % 5)}s;animation-delay:-${(i * .37).toFixed(2)}s"/>`; }
+    return `<svg viewBox="0 0 760 470"><rect width="760" height="470" fill="#1A2758"/>${skyStars(30, 3)}
+      <path d="M0 410 H760 V470 H0Z" fill="#DDE6FF"/>
+      <path d="M250 412 V120 h-20 V70 h34 v22 h30 v-22 h34 v22 h30 v-22 h34 v22 h30 v-22 h34 v50 h-20 V412Z" fill="#7D89AE" stroke="#46507A" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M300 300 V200 a80 80 0 0 1 160 0 V300Z" fill="#0E1640"/>
+      ${emb(P.gujri, 380, 222, 96)}${emb(P.zorawar, 336, 268, 70)}${emb(P.fateh, 424, 268, 70)}
+      <g fill="none" stroke="#C9D6FF" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M40 150 q40 -20 80 0 t80 0"/><path d="M560 210 q40 -20 80 0 t80 0"/><path d="M60 300 q40 -20 80 0"/></g>
+      <g class="snow-g">${snow}</g></svg>`;
+  },
+  milk(){
+    return `<svg viewBox="0 0 760 470"><defs><radialGradient id="wm" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#FFD9A0"/><stop offset="1" stop-color="#2A1E4A"/></radialGradient></defs><rect width="760" height="470" fill="url(#wm)"/>
+      <g class="steam" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M330 170 q-20 -30 0 -60 q20 -30 0 -60" style="animation-delay:0s"/><path d="M380 160 q-20 -30 0 -60 q20 -30 0 -60" style="animation-delay:.8s"/><path d="M430 170 q-20 -30 0 -60 q20 -30 0 -60" style="animation-delay:1.6s"/></g>
+      <path d="M270 200 H490 L470 380 Q466 404 440 404 H320 Q294 404 290 380Z" fill="#E9EEF8" stroke="#9AA6C6" stroke-width="6"/>
+      <path d="M276 226 H484 L470 380 Q466 398 440 398 H320 Q294 398 290 380Z" fill="#fff"/>
+      <ellipse cx="380" cy="200" rx="110" ry="16" fill="#F6F8FF" stroke="#9AA6C6" stroke-width="6"/>
+      <ellipse cx="380" cy="420" rx="170" ry="16" fill="#000" opacity=".2"/>
+      <g fill="#FF7AB6"><path class="tw" style="--d:.2s" d="M140 160 c-14 -20 -40 -4 -26 16 l26 26 l26 -26 c14 -20 -12 -36 -26 -16Z"/><path class="tw" style="--d:1s" d="M630 260 c-10 -15 -30 -3 -20 12 l20 20 l20 -20 c10 -15 -10 -27 -20 -12Z"/><path class="tw" style="--d:1.6s" d="M600 110 c-8 -12 -24 -2 -16 10 l16 16 l16 -16 c8 -12 -8 -22 -16 -10Z"/></g></svg>`;
+  },
+  court(){
+    let coins = ''; for (let i = 0; i < 9; i++) coins += `<ellipse cx="${80 + (i % 3) * 34 + (i > 5 ? 17 : 0)}" cy="${400 - Math.floor(i / 3) * 18}" rx="24" ry="9" fill="#FFC83D" stroke="#C98F00" stroke-width="3"/>`;
+    return `<svg viewBox="0 0 760 470"><rect width="760" height="470" fill="#3A1E5C"/>
+      <g opacity=".35"><path d="M20 470 V260 h40 v-40 h50 v40 h40 V470Z" fill="#C9A0FF"/><path d="M85 220 q0 -40 0 -40 q-30 10 -30 40Z" fill="#C9A0FF"/></g>
+      <g opacity=".55">${coins}</g>
+      <path d="M40 330 L210 430 M210 330 L40 430" stroke="#FF5A5F" stroke-width="14" stroke-linecap="round" opacity=".85"/>
+      <circle cx="500" cy="300" r="170" fill="#FFC83D" opacity=".12"/>
+      ${emb(P.zorawar, 430, 320, 170, 'glowp')}${emb(P.fateh, 590, 330, 150, 'glowp')}
+      <path d="M310 40 H730 a20 20 0 0 1 20 20 V140 a20 20 0 0 1 -20 20 H560 l-30 40 l-6 -40 H310 a20 20 0 0 1 -20 -20 V60 a20 20 0 0 1 20 -20Z" fill="#fff"/>
+      <text x="520" y="92" text-anchor="middle" font-size="36" font-weight="800" fill="#2B1B3D" ${FONT}>ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ,</text>
+      <text x="520" y="138" text-anchor="middle" font-size="36" font-weight="800" fill="#C25E00" ${FONT}>ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ!</text></svg>`;
+  },
+  remember(){
+    return `<svg viewBox="0 0 760 470"><defs><linearGradient id="rm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16225E"/><stop offset="1" stop-color="#4B3C8E"/></linearGradient></defs><rect width="760" height="470" fill="url(#rm)"/>${skyStars(26, 11)}
+      ${[[150, 80], [290, 50], [470, 50], [610, 80]].map(([x, y], i) => `<g transform="translate(${x} ${y}) scale(2.2) translate(-12 -12)"><path class="tw" style="--d:${i * .4}s" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z" fill="#FFC83D"/></g>`).join('')}
+      <g transform="translate(380 120) scale(1.6) translate(-12 -12)"><path class="tw" style="--d:1.8s" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z" fill="#FFE9F2"/></g>
+      <path d="M0 400 H760 V470 H0Z" fill="#E9E4F7"/>
+      <path d="M200 400 V270 H560 V400Z" fill="#FFFFFF" stroke="#C9C2E6" stroke-width="4"/>
+      <path d="M300 270 Q300 196 380 180 Q460 196 460 270Z" fill="#FFFFFF" stroke="#C9C2E6" stroke-width="4"/><path d="M380 180 V158" stroke="#FFC83D" stroke-width="6"/><circle cx="380" cy="152" r="8" fill="#FFC83D"/>
+      <path d="M210 270 Q210 236 240 228 Q270 236 270 270Z M490 270 Q490 236 520 228 Q550 236 550 270Z" fill="#fff" stroke="#C9C2E6" stroke-width="4"/>
+      ${[250, 330, 410, 490].map(x => `<path d="M${x} 400 v-60 a20 20 0 0 1 40 0 v60Z" fill="#7C8CC8"/>`).join('')}
+      ${nishan(640, 400, 200)}</svg>`;
+  }
+};
+
+/* =====================================================================
+   6. EFFECTS: starfield, confetti, flying stars
+   ===================================================================== */
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const starsCv = document.getElementById('stars'), fxCv = document.getElementById('fx');
+let skyDots = [], shoot = null, parts = [], fxRunning = false;
+function sizeCanvases(){
+  const r = devicePixelRatio || 1;
+  [starsCv, fxCv].forEach(c => { c.width = innerWidth * r; c.height = innerHeight * r; c.getContext('2d').setTransform(r, 0, 0, r, 0, 0); });
+  skyDots = Array.from({length: Math.round(innerWidth * innerHeight / 5200)}, () => ({x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 1.6 + .3, p: Math.random() * 6.28, s: Math.random() * 1.5 + .4}));
+}
+function drawSky(t){
+  const g = starsCv.getContext('2d');
+  g.clearRect(0, 0, innerWidth, innerHeight);
+  for (const s of skyDots){
+    g.globalAlpha = reduced ? .7 : .35 + .65 * Math.abs(Math.sin(s.p + t / 1000 * s.s));
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.283); g.fill();
+  }
+  if (!reduced){
+    if (!shoot && Math.random() < .003) shoot = {x: Math.random() * innerWidth * .7, y: Math.random() * innerHeight * .4, life: 0};
+    if (shoot){
+      shoot.life += 1; const L = shoot.life, x = shoot.x + L * 14, y = shoot.y + L * 6;
+      const grd = g.createLinearGradient(x - 120, y - 52, x, y); grd.addColorStop(0, 'rgba(255,255,255,0)'); grd.addColorStop(1, 'rgba(255,255,255,.9)');
+      g.globalAlpha = Math.max(0, 1 - L / 45); g.strokeStyle = grd; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x - 120, y - 52); g.lineTo(x, y); g.stroke();
+      if (L > 45) shoot = null;
+    }
+  }
+  g.globalAlpha = 1;
+  requestAnimationFrame(drawSky);
+}
+const CONF = ['#FFC83D', '#FF9A1F', '#4BE08A', '#6FB7FF', '#FF7AB6', '#FFFFFF', '#B79CFF'];
+function burst(x, y, n = 70, colors = CONF){
+  if (reduced) n = Math.min(n, 20);
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * 6.283, sp = 4 + Math.random() * 9;
+    parts.push({x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4, g: .32, life: 0, max: 60 + Math.random() * 50, c: pick(colors), w: 6 + Math.random() * 8, h: 4 + Math.random() * 6, rot: Math.random() * 6, vr: (Math.random() - .5) * .4, star: Math.random() < .25});
+  }
+  if (!fxRunning){ fxRunning = true; requestAnimationFrame(drawFx); }
+}
+function burstAt(elm, n){ const r = elm.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, n); }
+function starPath(g, r){ g.beginPath(); for (let i = 0; i < 10; i++){ const rr = i % 2 ? r * .45 : r, a = i * Math.PI / 5 - Math.PI / 2; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); }
+function drawFx(){
+  const g = fxCv.getContext('2d');
+  g.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life < p.max);
+  for (const p of parts){
+    p.life++; p.vy += p.g; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    g.save(); g.globalAlpha = Math.max(0, 1 - p.life / p.max); g.translate(p.x, p.y); g.rotate(p.rot); g.fillStyle = p.c;
+    if (p.star){ starPath(g, p.w * .8); g.fill(); } else g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    g.restore();
+  }
+  if (parts.length) requestAnimationFrame(drawFx); else { fxRunning = false; g.clearRect(0, 0, innerWidth, innerHeight); }
+}
+const starcount = document.getElementById('starcount'), starnum = document.getElementById('starnum');
+function showStars(){ starnum.textContent = stars; }
+function award(fromEl, n = 1){
+  const r = fromEl.getBoundingClientRect(), t = starcount.getBoundingClientRect();
+  for (let i = 0; i < n; i++){
+    setTimeout(() => {
+      const s = document.createElement('div'); s.className = 'flystar'; s.innerHTML = ICON.star;
+      s.style.left = (r.left + r.width / 2 - 30) + 'px'; s.style.top = (r.top + r.height / 2 - 30) + 'px'; s.style.transform = 'scale(1.6)';
+      document.body.appendChild(s);
+      requestAnimationFrame(() => requestAnimationFrame(() => { s.style.left = (t.left + 10) + 'px'; s.style.top = (t.top) + 'px'; s.style.transform = 'scale(.7) rotate(360deg)'; }));
+      setTimeout(() => { s.remove(); stars++; store.set('gnps-sahibzade-stars', stars); showStars(); starcount.classList.remove('pulse'); void starcount.offsetWidth; starcount.classList.add('pulse'); SFX.twinkle(); }, 950);
+    }, i * 250);
+  }
+}
+function replay(elm, cls){ elm.classList.remove(cls); void elm.offsetWidth; elm.classList.add(cls); }
+function flyClone(fromEl, toEl, ms = 700){
+  return new Promise(res => {
+    const a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+    const c = document.createElement('div'); c.className = 'flyer'; c.innerHTML = fromEl.querySelector('svg').outerHTML;
+    c.firstElementChild.style.cssText = 'width:100%;height:100%;overflow:visible';
+    Object.assign(c.style, {left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px'});
+    document.body.appendChild(c);
+    requestAnimationFrame(() => requestAnimationFrame(() => Object.assign(c.style, {left: b.left + 'px', top: b.top + 'px', width: b.width + 'px', height: b.height + 'px'})));
+    setTimeout(() => { c.remove(); res(); }, ms + 20);
+  });
+}
+
+/* =====================================================================
+   7. SLIDES
+   ===================================================================== */
+function makeCtx(){
+  const timers = new Set(), kills = [];
+  const c = {
+    alive: true, raf: 0, onNext: null, onPrev: null,
+    later(fn, ms){ const t = setTimeout(() => { timers.delete(t); if (c.alive) fn(); }, ms); timers.add(t); return t; },
+    wait(ms){ return new Promise(r => c.later(r, ms)); },
+    every(fn, ms){ const t = setInterval(() => { if (c.alive) fn(); }, ms); timers.add(t); return t; },
+    loop(fn){ const step = t => { if (!c.alive) return; fn(t); c.raf = requestAnimationFrame(step); }; c.raf = requestAnimationFrame(step); },
+    onKill(fn){ kills.push(fn); },
+    kill(){ c.alive = false; timers.forEach(t => { clearTimeout(t); clearInterval(t); }); cancelAnimationFrame(c.raf); kills.forEach(f => { try{ f(); }catch(e){} }); }
+  };
+  return c;
+}
+const $ = (s, r) => r.querySelector(s), $$ = (s, r) => Array.from(r.querySelectorAll(s));
+function personTap(btn, p){ replay(btn, 'boing'); SFX.pop(); Voice.say(p); burstAt(btn, 18); }
+function wireTaps(root){ $$('.ptile[data-k]', root).forEach(b => { if (!b._w){ b._w = 1; b.addEventListener('click', () => personTap(b, P[b.dataset.k])); } }); }
+function banner(root, big, en, opts = {}){
+  const b = document.createElement('div'); b.className = 'banner';
+  if (opts.bottom) b.style.cssText = 'top:auto;bottom:120px';
+  b.innerHTML = `<div class="big" style="${opts.size ? 'font-size:' + opts.size + 'px' : ''}">${big}</div><div class="en">${en}</div>${opts.extra || ''}`;
+  root.appendChild(b); b.addEventListener('click', e => { if (e.target === b || !e.target.closest('button')) b.remove(); });
+  return b;
+}
+
+/* ---- 1. Title ---- */
+function sTitle(root, c){
+  root.innerHTML = `
+    <div class="t-left">
+      <div class="t-chip pop-in" style="--d:.1s">ਆਓ ਸਿੱਖੀਏ! <span class="en">Let's learn!</span></div>
+      <h1 class="mega"><span class="w drop-in" style="--d:.2s">ਚਾਰ</span><span class="w drop-in" style="--d:.45s">ਸਾਹਿਬਜ਼ਾਦੇ</span></h1>
+      <p class="t-sub en pop-in" style="--d:1s">The Chaar Sahibzade: the four brave<br>sons of Guru Gobind Singh Ji</p>
+      <button class="pill gold cta pop-in" style="--d:1.2s" id="go">ਚੱਲੋ! <span class="en">Let's go</span></button>
+    </div>
+    <div class="orbit"><div class="orbit-ring"></div>${SONS.map(p => personBtn(p, 150)).join('')}<button class="four" id="four" aria-label="Four"><b>੪</b><span>ਚਾਰ</span></button></div>`;
+  const ps = $$('.orbit .ptile', root);
+  wireTaps(root);
+  $$('.mega .w', root).forEach(w => w.addEventListener('click', () => { replay(w, 'boing'); Voice.say(PH.title); }));
+  const cx = 340, cy = 330, rx = 290, ry = 215;
+  c.loop(t => {
+    const base = reduced ? 0 : t / 12000;
+    ps.forEach((p, i) => {
+      const a = base * 6.283 + i / ps.length * 6.283 - 1.2, depth = (Math.sin(a) + 1) / 2;
+      p.style.left = (cx + Math.cos(a) * rx) + 'px'; p.style.top = (cy + Math.sin(a) * ry) + 'px';
+      p.style.transform = `scale(${.74 + depth * .45})`; p.style.zIndex = depth > .5 ? 3 : 1;
+    });
+  });
+  $('#four', root).addEventListener('click', e => { replay(e.currentTarget, 'boing'); SFX.pop(); Voice.say({key:'n4', pa:'ਚਾਰ', hi:'चार'}); burstAt(e.currentTarget, 30); });
+  $('#go', root).addEventListener('click', () => { SFX.whoosh(); ps.forEach((p, i) => c.later(() => replay(p, 'boing'), i * 80)); c.later(() => go(cur + 1), 500); });
+}
+
+/* ---- 2. Count to four ---- */
+function sCount(root, c){
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਕਿੰਨੇ ਸਾਹਿਬਜ਼ਾਦੇ?</div><div class="en">How many Sahibzade were there? Tap the clouds to count!</div></div>
+    <button class="pill again" id="again">${ICON.again}<span class="en">Again</span></button>
+    ${SONS.map((p, i) => `<div class="cslot" style="left:${350 + i * 300}px;top:${300 + (i % 2 ? 30 : 0)}px"><button class="cloud" style="--bd:-${i * .4}s" aria-label="Cloud ${i + 1}">${cloudSVG}</button>${personBtn(p, 190)}<div class="cnum">${gn(i + 1)}</div><div class="cname">${p.short}</div></div>`).join('')}
+    <div class="counter" id="counter"><span class="n">${gn(0)}</span><span class="w">&nbsp;</span><span class="en">0</span></div>`;
+  const slots = $$('.cslot', root), counter = $('#counter', root);
+  let n = 0;
+  const mark = () => slots.forEach((s, i) => s.classList.toggle('next', i === n));
+  mark(); wireTaps(root);
+  slots.forEach((s, i) => {
+    $('.cloud', s).addEventListener('click', () => {
+      if (i !== n){ replay($('.cloud', slots[n]), 'wiggle'); SFX.boing(); return; }
+      s.classList.add('open'); SFX.pop(); n++; mark();
+      $('.n', counter).textContent = gn(n); $('.w', counter).textContent = NUMS[n - 1].pa; $('.en', counter).textContent = n;
+      replay(counter, 'bump');
+      Voice.say({key:'n' + n, pa: NUMS[n - 1].pa, hi: NUMS[n - 1].hi});
+      burstAt($('.ptile', s), 24);
+      if (n === 4) c.later(() => {
+        SFX.fanfare(); burst(innerWidth / 2, innerHeight / 2, 160);
+        const b = banner(root, '੪ ਚਾਰ ਸਾਹਿਬਜ਼ਾਦੇ!', 'Four Sahibzade! <b>ਚਾਰ</b> means four, and <b>ਸਾਹਿਬਜ਼ਾਦੇ</b> means the sons of the Guru.');
+        award(b, 1); c.later(() => Voice.say(PH.title), 400);
+        c.later(() => b.remove(), 5200);
+      }, 900);
+    });
+  });
+  $('#again', root).addEventListener('click', () => render(cur, 0));
+}
+
+/* ---- 3. Family tree ---- */
+function sTree(root, c){
+  const pos = {tegh:[620, 300], gujri:[980, 300], sundari:[440, 505], gobind:[800, 505], jito:[1160, 505], ajit:[520, 708], jujhar:[860, 708], zorawar:[1060, 708], fateh:[1260, 708]};
+  const R = 54; // medallion radius at size 108
+  const node = (k, lvl) => { const p = P[k], [x, y] = pos[k];
+    return `<div class="tnode hid" data-lvl="${lvl}" style="left:${x}px;top:${y - R}px">${personBtn(p, 108)}<div class="${p.kind === 'son' ? 'nm' : 'rel'}">${p.kind === 'son' ? p.short : p.rel.pa}</div>${p.kind === 'son' ? '' : `<div class="nm">${p.short}</div>`}</div>`; };
+  const L = (d, lvl) => `<path data-lvl="${lvl}" d="${d}"/>`;
+  const gy = pos.tegh[1], my = pos.gobind[1], sy = pos.ajit[1];
+  const lines = [
+    L(`M${pos.tegh[0] + R} ${gy} H${pos.gujri[0] - R}`, 2), L(`M800 ${gy} V${my - R}`, 2),
+    L(`M${pos.sundari[0] + R} ${my} H${pos.gobind[0] - R}`, 1), L(`M${pos.gobind[0] + R} ${my} H${pos.jito[0] - R}`, 1),
+    L(`M620 ${my} V${sy - 84} H520 V${sy - R - 4}`, 1),
+    L(`M980 ${my} V${sy - 84} M860 ${sy - 84} H1260 M860 ${sy - 84} V${sy - R - 4} M1060 ${sy - 84} V${sy - R - 4} M1260 ${sy - 84} V${sy - R - 4}`, 1)
+  ];
+  root.innerHTML = `
+    <div class="head sm" style="top:92px"><div class="pa">ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਦਾ ਪਰਿਵਾਰ</div><div class="en">Meet the Sahibzade's family</div></div>
+    <svg class="tree-lines" viewBox="0 0 1600 900">${lines.join('')}</svg>
+    ${['tegh', 'gujri'].map(k => node(k, 2)).join('')}${['sundari', 'gobind', 'jito'].map(k => node(k, 1)).join('')}${SONS.map(p => node(p.key, 0)).join('')}
+    <button class="pill gold tree-btn" id="more">ਹੋਰ ਵੇਖੋ <span class="en" id="moreen">Who is their papa?</span></button>`;
+  $$('.tree-lines path', root).forEach(p => { const l = Math.ceil(p.getTotalLength ? p.getTotalLength() : 800) + 4; p.style.setProperty('--len', l); });
+  let lvl = 0;
+  const show = l => {
+    $$(`.tnode[data-lvl="${l}"]`, root).forEach((n, i) => c.later(() => { n.classList.remove('hid'); SFX.pop(); }, i * 220));
+    $$(`.tree-lines path[data-lvl="${l}"]`, root).forEach(p => c.later(() => p.classList.add('on'), 200));
+  };
+  show(0);
+  const say = (p) => {
+    $$('.tree-say', root).forEach(e => e.remove());
+    const d = document.createElement('div'); d.className = 'tree-say';
+    d.innerHTML = p.kind === 'son' ? `${p.short}<span class="en">${p.en}: the ${ORD[p.n - 1].en} son</span>` : `${p.rel.pa}<span class="en">${p.en}: ${p.rel.more}</span>`;
+    root.appendChild(d);
+  };
+  $$('.ptile', root).forEach(b => b.addEventListener('click', () => { const p = P[b.dataset.k]; replay(b, 'boing'); SFX.pop(); burstAt(b, 18); say(p);
+    if (p.rel) Voice.say(p.rel.pa === 'ਮਾਤਾ ਜੀ' ? p : {key:'rel-' + p.key, pa:p.rel.pa, hi:p.rel.hi}).then(ok => { if (ok && c.alive && p.rel.pa !== 'ਮਾਤਾ ਜੀ') c.later(() => Voice.say(p), 200); });
+    else Voice.say(p); }));
+  $('#more', root).addEventListener('click', e => {
+    if (lvl >= 2) return;
+    lvl++; show(lvl); SFX.whoosh();
+    if (lvl === 1){ $('#moreen', root).textContent = 'Who are their grandparents?'; c.later(() => Voice.say({key:'rel-gobind', pa:'ਪਿਤਾ ਜੀ', hi:'पिता जी'}), 500); }
+    else { e.currentTarget.hidden = true; c.later(() => { SFX.fanfare(); burst(innerWidth / 2, innerHeight * .35, 90); award($('.tnode[data-lvl="2"]', root), 1); }, 700); }
+  });
+}
+
+/* ---- 4–6. One family member ---- */
+const FAM_FACTS = {
+  tegh: [
+    {ic:'੯', pa:'ਨੌਵੇਂ ਗੁਰੂ', en:'The 9th Sikh Guru'},
+    {ic:'🛡️', pa:'ਸਭ ਦੀ ਰੱਖਿਆ ਕੀਤੀ', en:'He stood up for everyone’s right to pray in their own way'},
+    {ic:'👴', pa:'ਪਿਤਾ ਜੀ ਦੇ ਪਿਤਾ ਜੀ', en:'Papa’s papa: the Sahibzade’s Dada ji'}],
+  gujri: [
+    {ic:'💗', pa:'ਬਹੁਤ ਪਿਆਰੇ ਅਤੇ ਬਹਾਦਰ', en:'Very loving, and very brave'},
+    {ic:'📖', pa:'ਕਹਾਣੀਆਂ ਸੁਣਾਉਂਦੇ ਸਨ', en:'She told the little Sahibzade stories of their Dada ji'},
+    {ic:'👵', pa:'ਪਿਤਾ ਜੀ ਦੇ ਮਾਤਾ ਜੀ', en:'Papa’s mummy: the Sahibzade’s Dadi ji'}],
+  gobind: [
+    {ic:'੧੦', pa:'ਦਸਵੇਂ ਗੁਰੂ', en:'The 10th Sikh Guru. He started the Khalsa at Vaisakhi'},
+    {ic:'🦅', pa:'ਚਿੱਟਾ ਬਾਜ਼', en:'He had a white hawk (ਬਾਜ਼)'},
+    {ic:'🐎', pa:'ਨੀਲਾ ਘੋੜਾ', en:'and a blue horse (ਨੀਲਾ ਘੋੜਾ)'}]
+};
+function sPerson(root, c, p, list){
+  root.style.setProperty('--pc', p.c1);
+  const long = p.pa.length > 14;
+  root.innerHTML = `
+    <div class="p-left"><div class="halo-bg"></div>${personBtn(p, 380, 'id="bigp"')}</div>
+    <div class="p-right">
+      <div class="p-rel pop-in"><b>${p.rel.pa}</b><span class="en">${p.rel.en} · ${p.rel.more}</span></div>
+      <button class="p-name${long ? ' long' : ''} drop-in" id="word" style="--d:.2s" aria-label="${p.en}">${p.pa}</button>
+      <div class="p-tr tr pop-in" style="--d:.4s">${p.tr}</div>
+      <div class="facts">${FAM_FACTS[p.key].map((f, i) => `<div class="fact pop-in" style="--d:${.6 + i * .2}s"><span class="ic">${f.ic}</span><span class="tx"><b>${f.pa}</b><span class="en">${f.en}</span></span></div>`).join('')}</div>
+    </div>
+    <div class="p-actions pop-in" style="--d:1.2s"><button class="pill gold" id="listen">${ICON.speaker}ਸੁਣੋ <span class="en">Listen</span></button></div>`;
+  const big = $('#bigp', root), word = $('#word', root);
+  const sayAll = () => { replay(big, 'boing'); replay(word, 'boing'); Voice.say({key:'rel-' + p.key, pa:p.rel.pa, hi:p.rel.hi}).then(() => { if (c.alive) Voice.say(p); }); };
+  big.addEventListener('click', () => { burstAt(big, 20); SFX.pop(); sayAll(); });
+  word.addEventListener('click', () => { SFX.pop(); replay(word, 'boing'); Voice.say(p); });
+  $('#listen', root).addEventListener('click', sayAll);
+}
+/* ---- 7. The mothers ---- */
+function sMoms(root, c){
+  const kids = m => SONS.filter(s => s.mom === m.key);
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਮਾਤਾ ਜੀ</div><div class="en">The Sahibzade's mothers</div></div>
+    <div class="moms">${[P.sundari, P.jito].map((m, i) => `<div class="mom pop-in" style="--d:${i * .25}s">
+      ${personBtn(m, 200)}<div class="mn">${m.short}<span class="en tr">${m.tr}</span></div>
+      <div class="kids">${kids(m).map(k => personBtn(k, 84)).join('')}</div>
+      <div class="kl en">Mummy of ${kids(m).map(k => k.en.replace('Baba ', '').replace(' Ji', '')).join(', ').replace(/, ([^,]*)$/, ' and $1')}</div></div>`).join('')}</div>`;
+  wireTaps(root);
+}
+
+/* ---- 8–11. One brother ---- */
+function sSon(root, c, p){
+  root.style.setProperty('--pc', p.c1);
+  root.innerHTML = `
+    <div class="p-left"><div class="halo-bg"></div>${personBtn(p, 380, 'id="bigp"')}</div>
+    <div class="p-right">
+      <div class="p-rel pop-in"><b>${ORD[p.n - 1].pa} ਸਾਹਿਬਜ਼ਾਦੇ</b><span class="en">The ${ORD[p.n - 1].en} son · ${p.big ? 'ਵੱਡੇ, a big Sahibzada' : 'ਛੋਟੇ, a little Sahibzada'}</span></div>
+      <div class="p-pre pop-in" style="--d:.15s">${p.pre}</div>
+      <button class="p-name" id="word" aria-label="${p.en}">${p.syl.map(s => `<span class="sy">${s}</span>`).join('')}<span class="sy singh">ਸਿੰਘ</span></button>
+      <div class="p-tr tr pop-in" style="--d:.5s">${p.tr}</div>
+      <div class="facts">
+        <div class="fact pop-in" style="--d:.7s"><span class="ic">✨</span><span class="tx"><b>${p.mean.pa}</b><span class="en">${p.mean.en}</span></span></div>
+        <div class="fact pop-in" style="--d:.85s"><span class="ic">${p.fact.ic}</span><span class="tx"><b>${p.fact.pa}</b><span class="en">${p.fact.en}</span></span></div>
+        <div class="fact pop-in age" style="--d:1s"><span class="ic" style="font-size:30px;font-weight:800;color:var(--gold)">${gn(p.age)}</span><span class="tx"><b>${gn(p.age)} ਸਾਲ</b><span class="en">${p.age} years old in our story. ${p.born.en}</span></span></div>
+      </div>
+    </div>
+    <div class="p-actions pop-in" style="--d:1.15s">
+      <button class="pill gold" id="listen">${ICON.speaker}ਸੁਣੋ <span class="en">Listen</span></button>
+      <button class="pill" id="clap"><span class="clap-hands">👏</span>ਤਾੜੀ ਮਾਰੋ <span class="en">Clap it</span></button>
+    </div>`;
+  const big = $('#bigp', root), word = $('#word', root);
+  $$('.sy', word).forEach((s, i) => { s.classList.add('drop-in'); s.style.setProperty('--d', (.2 + i * .18) + 's'); });
+  big.addEventListener('click', () => { personTap(big, p); replay(word, 'shine'); });
+  word.addEventListener('click', () => { replay(word, 'shine'); Voice.say(p); SFX.pop(); });
+  $('#listen', root).addEventListener('click', () => { replay(big, 'boing'); replay(word, 'shine'); Voice.say(p); });
+  let clapping = false;
+  $('#clap', root).addEventListener('click', async e => {
+    if (clapping) return; clapping = true;
+    const btn = e.currentTarget, sy = $$('.sy', word);
+    for (const s of sy) s.style.animation = 'none';
+    for (const s of sy){
+      s.classList.add('lit'); btn.classList.remove('clapping'); void btn.offsetWidth; btn.classList.add('clapping'); SFX.clap();
+      await c.wait(620); s.classList.remove('lit');
+    }
+    await c.wait(250); replay(word, 'shine'); replay(big, 'boing'); Voice.say(p); clapping = false;
+  });
+}
+
+/* ---- 12. Every name ends with ਸਿੰਘ ---- */
+const LION_SVG = `<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="#E08A1E">${Array.from({length: 14}, (_, i) => { const a = i / 14 * 6.283; return `<circle cx="${100 + Math.cos(a) * 66}" cy="${104 + Math.sin(a) * 66}" r="30"/>`; }).join('')}</g><circle cx="100" cy="104" r="62" fill="#FFC45C"/><circle cx="58" cy="58" r="16" fill="#FFC45C"/><circle cx="142" cy="58" r="16" fill="#FFC45C"/><circle cx="78" cy="96" r="8" fill="#2B1B3D"/><circle cx="122" cy="96" r="8" fill="#2B1B3D"/><path d="M90 118 h20 l-10 12Z" fill="#7A3B12"/><path d="M84 138 q16 12 32 0" fill="none" stroke="#7A3B12" stroke-width="5" stroke-linecap="round"/></svg>`;
+function sSingh(root, c){
+  const L = SONS.concat([Object.assign({}, P.gobind, {syl:['ਗੁਰੂ ਗੋਬਿੰਦ'], short:'ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ'})]);
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਕੀ ਇੱਕੋ ਜਿਹਾ ਹੈ?</div><div class="en">Look closely. What is the same in every name?</div></div>
+    <div class="sgrid" id="sg">${L.map((p, i) => `${personBtn(p, 86, `data-i="${i}" tabindex="-1"`)}<span class="pre pop-in" data-i="${i}" style="--d:${i * .08}s">${p.syl.join('')}</span><span class="suf pop-in" data-i="${i}" style="--d:${i * .08}s">ਸਿੰਘ</span>`).join('')}</div>
+    <div class="sshow"><button class="pill gold" id="show">ਵੇਖੋ! <span class="en">Show me</span></button></div>
+    <div class="lion" id="lion">${LION_SVG}</div>`;
+  const sg = $('#sg', root), sufs = $$('.suf', sg);
+  $$('[data-i]', sg).forEach(e => e.addEventListener('click', () => { const i = +e.dataset.i, b = $$('.ptile', sg)[i]; replay(b, 'boing'); SFX.pop(); Voice.say(L[i]); }));
+  let busy = false;
+  $('#show', root).addEventListener('click', async () => {
+    if (busy) return; busy = true;
+    sg.classList.remove('all'); sufs.forEach(s => { s.classList.remove('lit'); s.style.animation = 'none'; });
+    for (const s of sufs){ s.classList.add('lit'); SFX.pop(); await c.wait(380); }
+    await c.wait(250); sufs.forEach(s => { s.style.animation = ''; s.classList.remove('lit'); }); sg.classList.add('all');
+    SFX.fanfare(); burstAt(sufs[2], 90); $('#lion', root).classList.add('on');
+    if (!$('.sbubble', root)){
+      const b = document.createElement('div'); b.className = 'sbubble';
+      b.innerHTML = `<div class="pa">ਹਰ ਨਾਮ ਵਿੱਚ <span class="gold-t">ਸਿੰਘ</span>!</div><div class="en">Every name has <b>ਸਿੰਘ</b> (Singh), even their papa's. <b>ਸਿੰਘ means lion</b>: brave like a lion!</div>`;
+      root.appendChild(b); award(b, 1);
+    }
+    c.later(() => Voice.say(PH.singh), 300);
+    busy = false;
+  });
+}
+
+/* ---- 13. Big & little Sahibzade (sorting game) ---- */
+function sBigLittle(root, c){
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਵੱਡੇ ਜਾਂ ਛੋਟੇ?</div><div class="en">Is he one of the big Sahibzade, or one of the little Sahibzade?</div></div>
+    <button class="house l" id="hb" aria-label="Big Sahibzade">${FORT_SVG}<div class="hn">ਵੱਡੇ ਸਾਹਿਬਜ਼ਾਦੇ<span class="en">The big Sahibzade · with Papa at Chamkaur</span></div><div class="hs"><div class="hslot"></div><div class="hslot"></div></div></button>
+    <button class="house r" id="hl" aria-label="Little Sahibzade">${TOWER_SVG}<div class="hn">ਛੋਟੇ ਸਾਹਿਬਜ਼ਾਦੇ<span class="en">The little Sahibzade · with Dadi ji at Sirhind</span></div><div class="hs"><div class="hslot"></div><div class="hslot"></div></div></button>
+    <div class="bl-mid" id="mid"></div>`;
+  const order = shuffle(SONS), hb = $('#hb', root), hl = $('#hl', root);
+  let i = 0, now = null, locked = false;
+  function next(){
+    if (i >= order.length){
+      c.later(() => { SFX.fanfare(); burst(innerWidth / 2, innerHeight / 2, 160);
+        const b = banner(root, 'ਸ਼ਾਬਾਸ਼!', '2 big Sahibzade and 2 little Sahibzade!', {extra:`<button class="pill gold" id="replay">${ICON.again}ਦੁਬਾਰਾ <span class="en">Play again</span></button>`});
+        $('#replay', b).addEventListener('click', () => render(slideIndex('biglittle'), 0)); Voice.say(PH.shabash); }, 600);
+      return;
+    }
+    now = order[i];
+    $('#mid', root).innerHTML = `<div class="pop-in">${personBtn(now, 220)}</div><div class="q pop-in" style="--d:.2s">${now.short}<span class="en">Tap where he goes!</span></div>`;
+    wireTaps($('#mid', root)); c.later(() => Voice.say(now), 400); locked = false;
+  }
+  async function choose(house, isBig){
+    if (locked || !now) return;
+    const p = $('#mid .ptile', root);
+    if (now.big === isBig){
+      locked = true; SFX.whoosh();
+      const slot = $$('.hslot', house).find(s => !s.firstChild);
+      await flyClone(p, slot, 600); if (!c.alive) return;
+      slot.innerHTML = personBtn(now, 146); wireTaps(slot); $('#mid', root).innerHTML = '';
+      replay(house, 'flash'); SFX.ding(); burstAt(slot, 60); award(slot, 1);
+      Voice.say(isBig ? PH.vadde : PH.chhote);
+      i++; c.later(next, 1500);
+    } else { replay(p, 'wiggle'); SFX.boing(); }
+  }
+  hb.addEventListener('click', () => choose(hb, true));
+  hl.addEventListener('click', () => choose(hl, false));
+  next();
+}
+
+/* ---- 14. Story time ---- */
+function sStory(root, c){
+  let pg = 0;
+  root.innerHTML = `
+    <div class="head sm" style="top:92px"><div class="pa">ਕਹਾਣੀ ਸੁਣੋ</div><div class="en">Story time</div></div>
+    <div class="story-scene" id="scene"></div>
+    <div class="story-text" id="stext"></div>
+    <div class="story-nav"><button class="sbtn" id="pp" aria-label="Previous page">${ICON.left}</button><div class="pgdots" id="pgd">${STORY.map(() => '<i></i>').join('')}</div><button class="sbtn" id="pn" aria-label="Next page">${ICON.right}</button></div>`;
+  const fill = s => s.replace('{zorawarAge}', P.zorawar.age).replace('{fatehAge}', P.fateh.age);
+  function show(i, dir){
+    pg = i; const s = STORY[i];
+    $('#scene', root).innerHTML = `<div class="fade-in" style="width:100%;height:100%">${SCENES[s.scene]()}</div>`;
+    $('#stext', root).innerHTML = `<div class="sp drop-in">${s.pa}</div><div class="se fade-in" style="--d:.3s">${fill(s.en)}</div>${s.gloss ? '<div class="glossary pop-in" style="--d:.8s"><b>ਸ਼ਹੀਦ</b><span><b style="font-size:24px">Shaheed:</b> someone who gives their life standing up for what is right.</span></div>' : ''}`;
+    $$('#pgd i', root).forEach((d, k) => d.classList.toggle('on', k === i));
+    $('#pp', root).disabled = i === 0; $('#pn', root).disabled = i === STORY.length - 1;
+    if (dir) SFX.page();
+    if (s.scene === 'court') c.later(() => Voice.say(PH.fateh), 900);
+    if (s.scene === 'remember') c.later(() => SFX.bell(), 600);
+  }
+  $('#pp', root).addEventListener('click', () => { if (pg > 0) show(pg - 1, -1); });
+  $('#pn', root).addEventListener('click', () => { if (pg < STORY.length - 1) show(pg + 1, 1); });
+  c.onNext = () => { if (pg < STORY.length - 1){ show(pg + 1, 1); return true; } return false; };
+  c.onPrev = () => { if (pg > 0){ show(pg - 1, -1); return true; } return false; };
+  show(0, 0);
+}
+
+/* ---- 15. Say it loud: Fateh and Jaikara ---- */
+function sJaikara(root, c){
+  const SETS = [
+    {call:'ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ', resp:'ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ!', a:{key:'fatehA', pa:'ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ', hi:'वाहिगुरू जी का ख़ालसा'}, b:{key:'fatehB', pa:'ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ', hi:'वाहिगुरू जी की फ़तेह'},
+     en:'The little Sahibzade said this to the ruler. The teacher says the first part, then everyone answers!'},
+    {call:'ਬੋਲੇ ਸੋ ਨਿਹਾਲ', resp:'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ!', a:PH.jk1, b:PH.jk2,
+     en:'A jaikara is a happy, brave shout. The teacher calls “Bole So Nihal”, everyone shouts back!'}
+  ];
+  let k = 0, mic = null;
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਜ਼ੋਰ ਨਾਲ ਬੋਲੋ!</div><div class="en">Say it loud and proud!</div></div>
+    <div class="jk">
+      <div class="jk-tabs"><button class="pill on" data-t="0">ਫ਼ਤਹਿ <span class="en">Fateh</span></button><button class="pill" data-t="1">ਜੈਕਾਰਾ <span class="en">Jaikara</span></button></div>
+      <div class="jk-call" id="call"></div>
+      <div class="jk-resp hid" id="resp"></div>
+      <div class="jk-en" id="jen"></div>
+      <div class="jk-btns"><button class="pill gold" id="answer">ਸਾਰੇ ਬੋਲੋ! <span class="en">Everyone answer!</span></button><button class="pill" id="usemic">${ICON.mic}<span class="en">How loud?</span></button></div>
+    </div>
+    <div class="meter" id="meter" hidden><i id="lvl"></i><b></b></div><div class="meter-lbl" id="mlbl" hidden>ਹੋਰ ਜ਼ੋਰ ਨਾਲ!<br>Louder!</div>`;
+  const resp = $('#resp', root);
+  function setK(i){
+    k = i; const s = SETS[i];
+    $$('.jk-tabs .pill', root).forEach((b, j) => b.classList.toggle('on', j === i));
+    $('#call', root).textContent = s.call; resp.textContent = s.resp; resp.className = 'jk-resp hid'; $('#jen', root).textContent = s.en;
+    $('#answer', root).disabled = false;
+    replay($('#call', root), 'boing'); c.later(() => Voice.say(s.a), 300);
+  }
+  $$('.jk-tabs .pill', root).forEach(b => b.addEventListener('click', () => setK(+b.dataset.t)));
+  $('#call', root).addEventListener('click', () => Voice.say(SETS[k].a));
+  let celebrated = false;
+  function celebrate(){
+    resp.className = 'jk-resp show'; SFX.fanfare(); burst(innerWidth / 2, innerHeight * .5, 140);
+    if (!celebrated){ celebrated = true; award(resp, 1); }
+    c.later(() => Voice.say(SETS[k].b), 250);
+  }
+  $('#answer', root).addEventListener('click', celebrate);
+  $('#usemic', root).addEventListener('click', async e => {
+    if (mic) return;
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      if (!c.alive){ stream.getTracks().forEach(t => t.stop()); return; }
+      const ac = SFX.get(); const src = ac.createMediaStreamSource(stream); const an = ac.createAnalyser(); an.fftSize = 1024; src.connect(an);
+      const data = new Uint8Array(an.fftSize); mic = {stream};
+      c.onKill(() => stream.getTracks().forEach(t => t.stop()));
+      $('#meter', root).hidden = false; $('#mlbl', root).hidden = false; e.currentTarget.classList.add('on');
+      let lv = 0, hold = 0, cool = 0;
+      c.loop(() => {
+        an.getByteTimeDomainData(data); let sum = 0; for (let i = 0; i < data.length; i++){ const v = (data[i] - 128) / 128; sum += v * v; }
+        const rms = Math.sqrt(sum / data.length); lv = Math.max(rms * 4.5, lv * .92); const h = Math.min(1, lv);
+        $('#lvl', root).style.height = (h * 100) + '%';
+        if (cool > 0) cool--;
+        if (h > .72){ hold++; if (hold > 6 && cool === 0){ celebrate(); cool = 150; hold = 0; } } else hold = 0;
+      });
+    }catch(err){ e.currentTarget.disabled = true; $('#jen', root).textContent = 'The microphone is not available here, so press “Everyone answer!” when the class shouts.'; }
+  });
+  setK(0);
+}
+
+/* ---- 16. What can we learn? (flip cards) ---- */
+function sValues(root, c){
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਅਸੀਂ ਕੀ ਸਿੱਖਦੇ ਹਾਂ?</div><div class="en">What can we learn from the Sahibzade? Tap a card!</div></div>
+    <div class="vals">${VALUES.map((v, i) => `<button class="vcard pop-in" style="--d:${i * .12}s;--v1:${v.v1};--v2:${v.v2};--v3:${v.v3}" data-i="${i}" aria-label="Card ${i + 1}">
+      <div class="fc front"><div class="em">${v.em}</div><div class="q">?</div></div>
+      <div class="fc back"><div class="em">${v.em}</div><div class="w">${v.pa}</div><div class="tr">${v.tr}</div><div class="en">${v.en}</div></div></button>`).join('')}</div>`;
+  const seen = new Set();
+  $$('.vcard', root).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i, v = VALUES[i], flip = !b.classList.contains('flip');
+    b.style.animation = 'none'; b.classList.toggle('flip', flip); SFX.page();
+    if (flip){ c.later(() => { burstAt(b, 40); Voice.say({key:'val' + i, pa:v.pa, hi:v.hi}); }, 350);
+      seen.add(i); if (seen.size === VALUES.length && !c.done){ c.done = true; c.later(() => { SFX.fanfare(); award(b, 1); }, 900); } }
+  }));
+}
+
+/* ---- shared game shell ---- */
+function rounds(root, total){ const r = document.createElement('div'); r.className = 'rounds'; r.innerHTML = '<i></i>'.repeat(total); root.appendChild(r); return n => $$('i', r).forEach((e, i) => e.classList.toggle('done', i < n)); }
+function finish(root, c, again){
+  SFX.fanfare(); burst(innerWidth / 2, innerHeight / 2, 180);
+  const b = banner(root, 'ਸ਼ਾਬਾਸ਼!', 'Well done, everyone!', {extra:`<button class="pill gold" id="replay">${ICON.again}ਦੁਬਾਰਾ <span class="en">Play again</span></button>`});
+  c.later(() => Voice.say(PH.shabash), 300);
+  $('#replay', b).addEventListener('click', () => { b.remove(); again(); });
+}
+
+/* ---- 17. Game: who is it? ---- */
+function sQuiz(root, c){
+  const TOTAL = 6;
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਇਹ ਕੌਣ ਹੈ?</div><div class="en">Who is it? Tap the right one!</div></div>
+    <div class="qbox" id="qb"><div class="qp" id="qp"></div><div class="qe" id="qe"></div></div>
+    <div class="row" style="top:430px;gap:120px" id="opts"></div>`;
+  const setR = rounds(root, TOTAL);
+  let round = 0, locked = false, bag = [];
+  function next(){
+    setR(round);
+    if (round >= TOTAL){ finish(root, c, () => { round = 0; next(); }); return; }
+    if (!bag.length) bag = shuffle(QUIZ);
+    const q = bag.pop(), target = P[q.a];
+    const opts = shuffle([target].concat(shuffle(q.from.filter(p => p !== target)).slice(0, 2)));
+    $('#qp', root).textContent = q.pa; $('#qe', root).textContent = q.en; replay($('#qb', root), 'boing');
+    $('#opts', root).innerHTML = opts.map((p, i) => `<div class="opt pop-in" style="--d:${i * .12}s">${personBtn(Object.assign({}, p, {n:0}), 220)}<div class="label">${p.short}<span class="en">${p.kind === 'son' ? '' : p.rel.pa + ' · '}${p.en}</span></div></div>`).join('');
+    locked = false;
+    $$('.opt', root).forEach((o, i) => $('.ptile', o).addEventListener('click', e => {
+      if (locked) return; const b = e.currentTarget;
+      if (opts[i] === target){
+        locked = true; o.classList.add('right'); replay(b, 'boing'); SFX.ding(); burstAt(b, 70); award(b, 1); Voice.say(target);
+        $$('.opt', root).forEach(x => { if (x !== o) x.classList.add('dim'); });
+        round++; c.later(next, 2100);
+      } else { replay(b, 'wiggle'); SFX.boing(); o.classList.add('dim'); }
+    }));
+  }
+  next();
+}
+
+/* ---- 18. Game: line up, oldest to youngest ---- */
+function sOrder(root, c){
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਵੱਡੇ ਤੋਂ ਛੋਟੇ ਤੱਕ</div><div class="en">Line them up! Tap the brothers from the oldest to the youngest.</div></div>
+    <button class="pill again" id="again">${ICON.again}<span class="en">Again</span></button>
+    <div class="size-hint"><span>⬅ ਸਭ ਤੋਂ ਵੱਡੇ <span class="en">oldest</span></span><span>ਸਭ ਤੋਂ ਛੋਟੇ <span class="en">youngest</span> ➡</span></div>
+    <div class="slots" style="top:300px">${SONS.map((p, i) => `<div class="oslot-wrap"><div class="oslot">${gn(i + 1)}</div><div class="label"></div></div>`).join('')}</div>
+    <div class="bank" id="bank"></div>`;
+  const slots = $$('.oslot', root);
+  let n = 0, misses = 0, locked = false;
+  const mark = () => slots.forEach((s, i) => s.classList.toggle('next', i === n));
+  const bankOrder = (() => { let s; do { s = shuffle(SONS); } while (s.every((d, i) => d === SONS[i])); return s; })();
+  // hide the number badge in the bank so the order is not given away
+  $('#bank', root).innerHTML = bankOrder.map((p, i) => `<div class="opt pop-in" style="--d:${i * .08}s">${personBtn(Object.assign({}, p, {n:0}), 140)}<div class="label">${p.short}</div></div>`).join('');
+  mark();
+  $$('#bank .opt', root).forEach((o, i) => $('.ptile', o).addEventListener('click', async e => {
+    if (locked) return; const b = e.currentTarget, p = bankOrder[i];
+    if (p === SONS[n]){
+      locked = true; misses = 0; $$('#bank .ptile', root).forEach(x => x.style.filter = '');
+      const slot = slots[n]; o.classList.add('used'); SFX.whoosh();
+      await flyClone(b, slot, 550); if (!c.alive) return;
+      slot.innerHTML = personBtn(p, 176); slot.nextElementSibling.innerHTML = `${p.short}<span class="en age">${p.age} years old</span>`;
+      wireTaps(slot); replay($('.ptile', slot), 'boing'); SFX.pop(); burstAt(slot, 30); Voice.say(p);
+      n++; mark(); locked = false;
+      if (n === 4){
+        locked = true;
+        c.later(() => { SFX.fanfare(); burst(innerWidth / 2, innerHeight * .4, 180); award(slots[1], 2);
+          const b2 = banner(root, 'ਸ਼ਾਬਾਸ਼!', 'From the oldest, Baba Ajit Singh Ji, to the youngest, Baba Fateh Singh Ji!', {bottom:true, size:80});
+          Voice.say(PH.shabash); c.later(() => b2.remove(), 5000);
+        }, 700);
+      }
+    } else {
+      replay(b, 'wiggle'); SFX.boing(); misses++;
+      if (misses >= 2){ const h = $$('#bank .ptile', root)[bankOrder.indexOf(SONS[n])]; h.style.filter = 'drop-shadow(0 0 26px #FFC83D)'; replay(h, 'boing'); }
+    }
+  }));
+  $('#again', root).addEventListener('click', () => render(cur, 0));
+}
+
+/* ---- 19. The end ---- */
+function sEnd(root, c){
+  root.innerHTML = `
+    <div class="end-title drop-in">ਸ਼ਾਬਾਸ਼!</div>
+    <div class="end-sub pop-in" style="--d:.4s">Now you know the <b>Chaar Sahibzade</b>. Every December, we remember how brave they were.</div>
+    <div class="end-row">${SONS.map(p => personBtn(p, 160)).join('')}</div>
+    <div class="end-stars pop-in" style="--d:.8s">${stars ? `<span>${ICON.star.replace('<svg', '<svg width="56" height="56"')}</span><span>ਤੁਸੀਂ <b>${gn(stars)}</b> ਤਾਰੇ ਜਿੱਤੇ!</span><span class="en">You won ${stars} stars!</span>` : ''}
+      <button class="pill" id="restart">${ICON.again}ਦੁਬਾਰਾ <span class="en">Start again</span></button></div>`;
+  wireTaps(root);
+  $('#restart', root).addEventListener('click', () => go(0));
+  c.later(() => { SFX.fanfare(); Voice.say(PH.shabash); }, 500);
+  const fire = () => burst(innerWidth * (.15 + Math.random() * .7), innerHeight * (.15 + Math.random() * .35), 70);
+  fire(); const fw = c.every(fire, 1600);
+  c.later(() => clearInterval(fw), 10000);
+}
+
+/* =====================================================================
+   8. DECK ENGINE
+   ===================================================================== */
+let SLIDES = [], cur = 0, curEl = null, curCtx = null;
+function buildSlides(){
+  SLIDES = [
+    {id:'title', tint:'#C25E00', fn:sTitle},
+    {id:'count', tint:'#2F7FD6', fn:sCount},
+    {id:'tree', tint:'#7B52F0', fn:sTree},
+    ...[P.tegh, P.gujri, P.gobind].map(p => ({id:'p-' + p.key, tint:p.c2, dot:p.c1, fn:(r, c) => sPerson(r, c, p, [P.tegh, P.gujri, P.gobind])})),
+    {id:'moms', tint:'#1FB0C8', fn:sMoms},
+    ...SONS.map(p => ({id:'p-' + p.key, tint:p.c2, dot:p.c1, fn:(r, c) => sSon(r, c, p)})),
+    {id:'singh', tint:'#C98F00', fn:sSingh},
+    {id:'biglittle', tint:'#8A4FD6', fn:sBigLittle},
+    {id:'story', tint:'#3B4FD0', fn:sStory},
+    {id:'jaikara', tint:'#FF8C1A', fn:sJaikara},
+    {id:'values', tint:'#1C9C60', fn:sValues},
+    {id:'quiz', tint:'#D7332B', fn:sQuiz},
+    {id:'order', tint:'#2D68D8', fn:sOrder},
+    {id:'end', tint:'#FF9416', fn:sEnd}
+  ];
+  const dots = document.getElementById('dots');
+  dots.innerHTML = SLIDES.map((s, i) => `<button class="dot" data-i="${i}" aria-label="Slide ${i + 1}" style="${s.dot ? '--dc:' + s.dot : ''}"></button>`).join('');
+  $$('.dot', dots).forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
+}
+const slideIndex = id => Math.max(0, SLIDES.findIndex(s => s.id === id));
+const slidesEl = document.getElementById('slides'), sky = document.getElementById('sky');
+function render(i, dir){
+  Voice.stop();
+  if (curCtx) curCtx.kill();
+  const old = curEl;
+  if (old){ old.className = 'slide ' + (dir < 0 ? 'out-prev' : 'out-next'); setTimeout(() => old.remove(), 420); }
+  const el = document.createElement('section');
+  el.className = 'slide' + (dir ? (dir < 0 ? ' in-prev' : ' in-next') : '');
+  el.setAttribute('aria-label', 'Slide ' + (i + 1));
+  slidesEl.appendChild(el);
+  curEl = el; curCtx = makeCtx(); cur = i;
+  try{ SLIDES[i].fn(el, curCtx); }catch(err){ console.error(err); }
+  sky.style.setProperty('--tint', SLIDES[i].tint);
+  $$('.dot', document).forEach((d, k) => d.classList.toggle('on', k === i));
+  document.getElementById('prev').disabled = i === 0;
+  document.getElementById('next').disabled = i === SLIDES.length - 1;
+  try{ history.replaceState(null, '', '#s' + (i + 1)); }catch(e){}
+}
+function go(i){
+  i = Math.max(0, Math.min(SLIDES.length - 1, i));
+  if (i === cur && curEl) return;
+  const dir = i > cur ? 1 : -1;
+  if (Math.abs(i - cur) === 1 || i === 0) SFX.whoosh();
+  render(i, dir);
+}
+// Next/back from arrows, keys, clicker and swipes: a slide (the story) may use it to turn its own pages first.
+function step(d){
+  if (curCtx){ const h = d > 0 ? curCtx.onNext : curCtx.onPrev; if (h && h()) return; }
+  go(cur + d);
+}
+
+/* ---- fit stage to window ---- */
+const stage = document.getElementById('stage');
+function fit(){
+  const m = document.fullscreenElement ? 0 : (Math.min(innerWidth, innerHeight) < 500 ? 4 : 16);
+  const s = Math.min((innerWidth - 2 * m) / 1600, (innerHeight - 2 * m) / 900);
+  stage.style.setProperty('--scale', Math.max(.1, s));
+  sizeCanvases();
+  const rot = document.getElementById('rotate');
+  if (rot) rot.hidden = rotDismissed || !(innerHeight > innerWidth && innerWidth < 700);
+}
+let rotDismissed = false;
+
+/* ---- controls ---- */
+const btnSound = document.getElementById('btn-sound');
+function soundIcon(){ btnSound.innerHTML = S.muted ? ICON.mute : ICON.sound; btnSound.setAttribute('aria-pressed', String(!S.muted)); }
+function toggleMute(){ S.muted = !S.muted; if (S.muted) Voice.stop(); saveSettings(); soundIcon(); voiceStatus(); }
+function toggleFull(){
+  try{
+    if (document.fullscreenElement) document.exitFullscreen();
+    else (document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen() : Promise.reject())
+      .then(() => { try{ screen.orientation.lock('landscape').catch(() => {}); }catch(e){} })
+      .catch(() => {});
+  }catch(e){}
+}
+if (!document.fullscreenEnabled) document.getElementById('btn-full').hidden = true;
+btnSound.addEventListener('click', toggleMute);
+document.getElementById('btn-full').addEventListener('click', toggleFull);
+document.getElementById('prev').addEventListener('click', () => step(-1));
+document.getElementById('next').addEventListener('click', () => step(1));
+document.addEventListener('fullscreenchange', fit);
+addEventListener('resize', fit);
+document.addEventListener('keydown', e => {
+  if (!panel.hidden){ if (e.key === 'Escape' || e.key === 't' || e.key === 'T') closePanel(); return; }
+  const onBtn = e.target && e.target.tagName === 'BUTTON';
+  switch (e.key){
+    case 'ArrowRight': case 'PageDown': step(1); e.preventDefault(); break;
+    case ' ': if (!onBtn){ step(1); e.preventDefault(); } break;
+    case 'ArrowLeft': case 'PageUp': case 'Backspace': step(-1); e.preventDefault(); break;
+    case 'Home': go(0); break;
+    case 'End': go(SLIDES.length - 1); break;
+    case 'f': case 'F': toggleFull(); break;
+    case 'm': case 'M': toggleMute(); break;
+    case 't': case 'T': openPanel(); break;
+  }
+});
+// swipe on touch screens
+let sx = null, sy0 = null;
+stage.addEventListener('touchstart', e => { if (e.touches.length === 1){ sx = e.touches[0].clientX; sy0 = e.touches[0].clientY; } }, {passive:true});
+stage.addEventListener('touchend', e => {
+  if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy0; sx = null;
+  if (Math.abs(dx) > 120 && Math.abs(dx) > Math.abs(dy) * 2) step(dx < 0 ? 1 : -1);
+}, {passive:true});
+
+/* =====================================================================
+   9. TEACHER PANEL
+   ===================================================================== */
+const panel = document.getElementById('panel');
+function openPanel(){ panel.hidden = false; syncSeg(); renderRecList(); voiceStatus(); document.getElementById('panel-close').focus(); }
+function closePanel(){ panel.hidden = true; stopRec(); }
+document.getElementById('btn-teacher').addEventListener('click', openPanel);
+document.getElementById('panel-close').addEventListener('click', closePanel);
+panel.addEventListener('click', e => { if (e.target === panel) closePanel(); });
+function syncSeg(){ $$('.seg', panel).forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(String(S[g.dataset.set]) === b.dataset.v)))); }
+$$('.seg', panel).forEach(g => $$('button', g).forEach(b => b.addEventListener('click', () => { S[g.dataset.set] = b.dataset.v; saveSettings(); syncSeg(); applyView(); })));
+function applyView(){ document.body.classList.toggle('no-tr', S.showTr === '0'); document.body.classList.toggle('no-age', S.showAge === '0'); }
+document.getElementById('reset-stars').addEventListener('click', () => { stars = 0; store.set('gnps-sahibzade-stars', 0); showStars(); });
+function showMsg(t){ const m = document.getElementById('pmsg'); m.textContent = t; m.hidden = !t; }
+function voiceStatus(){
+  const el = document.getElementById('voice-status'); if (!el) return;
+  let t;
+  if (S.muted) t = 'Sound is switched off. Press the speaker button at the top (or M) to switch it on.';
+  else if (Voice.pa) t = 'Computer voice: Punjabi (' + Voice.pa.name + '). Your own recordings will be used instead where you have made them.';
+  else if (Voice.hi) t = 'No Punjabi computer voice on this device, so a Hindi voice reads the names. It sounds close, but your own recordings will sound best.';
+  else t = 'This device has no Punjabi or Hindi computer voice. Record your voice below, or simply say the names yourself while the children tap. Everything else still works.';
+  el.textContent = t;
+}
+function recItems(){
+  return SONS.concat(FAMILY).map(p => ({key:p.key, pa:p.pa, hi:p.hi, en:p.en}))
+    .concat([P.tegh, P.gujri, P.gobind].map(p => ({key:'rel-' + p.key, pa:p.rel.pa, hi:p.rel.hi, en:p.rel.en})))
+    .concat(NUMS.map((n, i) => ({key:'n' + (i + 1), pa:n.pa, hi:n.hi, en:'Number ' + (i + 1)})))
+    .concat([PH.title, PH.singh, PH.vadde, PH.chhote, PH.fateh,
+      {key:'fatehA', pa:'ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ', hi:'वाहिगुरू जी का ख़ालसा', en:'Waheguru Ji Ka Khalsa'},
+      {key:'fatehB', pa:'ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ', hi:'वाहिगुरू जी की फ़तेह', en:'Waheguru Ji Ki Fateh'},
+      PH.jk1, PH.jk2])
+    .concat(VALUES.map((v, i) => ({key:'val' + i, pa:v.pa, hi:v.hi, en:v.tr})))
+    .concat([PH.shabash]);
+}
+let mrec = null, mstream = null, recKey = null;
+function stopRec(){ if (mrec && mrec.state !== 'inactive') mrec.stop(); }
+async function startRec(key){
+  showMsg('');
+  if (mrec && mrec.state !== 'inactive'){ const was = recKey; stopRec(); if (was === key) return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder){ showMsg('Recording is not available in this browser. Try Chrome or Edge, or use Upload with a sound file.'); return; }
+  try{
+    mstream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks = []; mrec = new MediaRecorder(mstream); recKey = key;
+    mrec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mrec.onstop = async () => { mstream.getTracks().forEach(t => t.stop()); const blob = new Blob(chunks, {type: mrec.mimeType || 'audio/webm'}); recKey = null; if (blob.size) await Rec.save(key, blob); renderRecList(); if (blob.size) playKey(key); };
+    mrec.start(); renderRecList();
+  }catch(e){ showMsg('The microphone could not be used. Check that the browser is allowed to use it, or use Upload with a sound file.'); }
+}
+function playKey(k){ const was = S.muted; S.muted = false; Voice.say(recItems().find(x => x.key === k)).then(() => { S.muted = was; }); S.muted = was; }
+function renderRecList(){
+  const list = document.getElementById('reclist'); if (!list) return;
+  list.innerHTML = recItems().map(it => `<div class="rec"><span class="has${Rec.has(it.key) ? ' yes' : ''}" title="${Rec.has(it.key) ? 'Recorded' : 'Not recorded'}"></span><span class="nm">${it.pa}<small>${it.en}</small></span>
+    <button data-a="rec" data-k="${it.key}" class="${recKey === it.key ? 'recording' : ''}">${recKey === it.key ? '■ Stop' : '● Record'}</button>
+    <button data-a="play" data-k="${it.key}" ${Rec.has(it.key) ? '' : 'disabled style="opacity:.4"'}>▶ Play</button>
+    <label>Upload<input type="file" accept="audio/*" data-k="${it.key}"></label>
+    <button data-a="del" data-k="${it.key}" ${Rec.has(it.key) ? '' : 'disabled style="opacity:.4"'} aria-label="Delete recording">Delete</button></div>`).join('');
+  $$('button[data-a]', list).forEach(b => b.addEventListener('click', async () => {
+    const k = b.dataset.k;
+    if (b.dataset.a === 'rec') startRec(k);
+    if (b.dataset.a === 'play') playKey(k);
+    if (b.dataset.a === 'del'){ await Rec.remove(k); renderRecList(); }
+  }));
+  $$('input[type=file]', list).forEach(inp => inp.addEventListener('change', async () => { const f = inp.files && inp.files[0]; if (f){ await Rec.save(inp.dataset.k, f); renderRecList(); playKey(inp.dataset.k); } }));
+}
+
+/* =====================================================================
+   10. START
+   ===================================================================== */
+document.getElementById('rot-ok').addEventListener('click', () => { rotDismissed = true; fit(); });
+applyView(); soundIcon(); showStars(); fit(); buildSlides();
+Voice.init(); Rec.load();
+requestAnimationFrame(drawSky);
+const fromHash = () => { const m = /^#s(\d+)$/.exec(location.hash); return m ? Math.min(SLIDES.length - 1, Math.max(0, m[1] - 1)) : 0; };
+render(fromHash(), 0);
+addEventListener('hashchange', () => { const i = fromHash(); if (i !== cur) go(i); });
+})();
+</script>
+</body>
+</html>

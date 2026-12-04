@@ -11,6 +11,7 @@ Fun, clickable lessons that run in a web browser, used like a PowerPoint.
 index.html                  ← the lesson library (start here)
 lessons/
   days-of-the-week.html     ← one file per lesson
+  chaar-sahibzade.html
   thumbnails/               ← the pictures shown in the library
 ```
 
@@ -66,3 +67,38 @@ Recordings and settings are kept in the browser on that computer. If you use a d
 
 ### Changing the words
 All the words are near the top of the `<script>` section in `lessons/days-of-the-week.html`, under **LESSON CONTENT**. You can open the file in Notepad, change a word, and save.
+
+## ਚਾਰ ਸਾਹਿਬਜ਼ਾਦੇ (The Chaar Sahibzade) · Year R
+
+File: `lessons/chaar-sahibzade.html`
+
+A Sikh history lesson about the four sons of Guru Gobind Singh Ji: who they were, their family, and their story, told gently for 4 and 5 year olds. It works the same way as the days of the week lesson (arrows, clicker, swipe, full screen, class stars, teacher settings with **T**).
+
+Out of respect, the Gurus, Matas and Sahibzade are never drawn with faces. Each person is a round emblem: a dastaar (or a chunni for the Matas) above the first Gurmukhi letter of their name. The four brothers also carry their number, ੧ for the eldest to ੪ for the youngest.
+
+### What is in the lesson (19 slides)
+| # | Slide | What the children do |
+|---|-------|----------------------|
+| 1 | ਚਾਰ ਸਾਹਿਬਜ਼ਾਦੇ | The four brothers circle a big ੪ ਚਾਰ. Tap one to hear his name. |
+| 2 | ਕਿੰਨੇ ਸਾਹਿਬਜ਼ਾਦੇ? | Tap the clouds to count ੧ to ੪ and find each brother. *Chaar* = four, *Sahibzade* = sons of the Guru. |
+| 3 | ਪਰਿਵਾਰ | Build the family tree: the four sons, then **ਹੋਰ ਵੇਖੋ** brings in Papa and the two mothers, then Dada ji and Dadi ji. Tap anyone to hear who they are. |
+| 4 | ਦਾਦਾ ਜੀ | Guru Tegh Bahadur Ji, the 9th Guru: Papa's papa. |
+| 5 | ਦਾਦੀ ਜੀ | Mata Gujri Ji: Papa's mummy, who looked after the little Sahibzade. |
+| 6 | ਪਿਤਾ ਜੀ | Guru Gobind Singh Ji, the 10th Guru, with his white hawk and blue horse. |
+| 7 | ਮਾਤਾ ਜੀ | Mata Sundari Ji (mother of Baba Ajit Singh Ji) and Mata Jito Ji (mother of the other three). |
+| 8–11 | One slide per brother | His name in big letters, **Clap it** to clap the syllables, what his name means, one fact, and his age. |
+| 12 | ਕੀ ਇੱਕੋ ਜਿਹਾ ਹੈ? | **Show me** lights up ਸਿੰਘ in every name. ਸਿੰਘ means lion! |
+| 13 | ਵੱਡੇ ਜਾਂ ਛੋਟੇ? (game) | Is each brother one of the big Sahibzade (with Papa at Chamkaur) or the little Sahibzade (with Dadi ji at Sirhind)? |
+| 14 | ਕਹਾਣੀ ਸੁਣੋ | A 7-page picture story: Anandpur Sahib, the Sarsa river, Chamkaur, the Thanda Burj, Baba Moti Ram Mehra Ji's warm milk, “Waheguru Ji Ki Fateh!”, and how we remember them at Fatehgarh Sahib. The next arrow or clicker turns the pages first. |
+| 15 | ਜ਼ੋਰ ਨਾਲ ਬੋਲੋ! | Call and answer: the Fateh, and the jaikara *Bole So Nihal, Sat Sri Akal*. **How loud?** uses the microphone and sets off fireworks when the class shouts loudly enough. |
+| 16 | ਅਸੀਂ ਕੀ ਸਿੱਖਦੇ ਹਾਂ? | Flip four cards: ਬਹਾਦਰ (brave), ਸੱਚ (truth), ਦਇਆ (kindness), ਮਾਣ (pride). |
+| 17 | ਇਹ ਕੌਣ ਹੈ? (game) | Six questions such as “Who is the youngest?” or “Who is their Dadi ji?”. Tap the right person. |
+| 18 | ਵੱਡੇ ਤੋਂ ਛੋਟੇ ਤੱਕ (game) | Line the brothers up from the oldest to the youngest. A hint glows after two wrong taps. |
+| 19 | ਸ਼ਾਬਾਸ਼! | Celebration, with the number of stars the class won. |
+
+### Notes for the teacher
+- The story says the Sahibzade **became shaheed** (gave their lives standing up for what is right) but does not describe how. Add or leave out detail as suits your class.
+- **Mothers:** the lesson follows the most common account (Baba Ajit Singh Ji: Mata Sundari Ji; the other three: Mata Jito Ji).
+- **Ages:** sources differ by a year or so. The lesson uses the most commonly taught ages, 18, 14, 9 and 6. Hide them in the teacher settings, or change them at the top of the `<script>` section under **LESSON CONTENT** (the `age:` values).
+- All names, facts, story pages and quiz questions are in that same **LESSON CONTENT** section, so you can change any wording in Notepad.
+- You can record your own voice for every name, Dada ji / Dadi ji / Pita ji, the Fateh and the jaikara.
