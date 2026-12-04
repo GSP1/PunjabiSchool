@@ -76,7 +76,7 @@ It works just like Days of the Week: the same arrows, clicker, keys, full screen
 
 ### What the children learn
 - **Rooms (ਕਮਰੇ):** ਬੈਠਕ (living room), ਰਸੋਈ (kitchen), ਸੌਣ ਵਾਲਾ ਕਮਰਾ (bedroom), ਗੁਸਲਖ਼ਾਨਾ (bathroom), ਬਗੀਚਾ (garden)
-- **Things in the house:** ਸੋਫ਼ਾ, ਘੜੀ, ਦਰਵਾਜ਼ਾ, ਤਵਾ, ਮੇਜ਼, ਕੁਰਸੀ, ਪਲੰਘ, ਸਿਰਹਾਣਾ, ਖਿੜਕੀ, ਬਾਲਟੀ, ਸਾਬਣ, ਤੌਲੀਆ, ਝੂਲਾ, ਫੁੱਲ
+- **Things in the house:** ਸੋਫ਼ਾ, ਘੜੀ, ਦਰਵਾਜ਼ਾ, ਤਵਾ, ਮੇਜ਼, ਕੁਰਸੀ, ਮੰਜਾ, ਸਿਰਹਾਣਾ, ਖਿੜਕੀ, ਬਾਲਟੀ, ਸਾਬਣ, ਤੌਲੀਆ, ਪੀਂਘ, ਫੁੱਲ
 - **Places nearby:** ਸਕੂਲ, ਦੁਕਾਨ, ਪਾਰਕ, ਗੁਰਦੁਆਰਾ, ਹਸਪਤਾਲ, ਡਾਕਖ਼ਾਨਾ
 - **Letters:** every word shows its first letter in gold, with the letter's name in a gold bubble (ਕ ਕੱਕਾ, ਬ ਬੱਬਾ …). Tap the bubble to hear the letter name, then the word.
 - **Speaking:** short sentences to say together: ਇਹ ਰਸੋਈ ਹੈ। (This is the kitchen.) and ਮੇਰੇ ਘਰ ਦੇ ਕੋਲ ਸਕੂਲ ਹੈ। (There is a school near my house.) Tap the white sentence to hear it.
