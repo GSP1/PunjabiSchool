@@ -734,9 +734,22 @@ function personG(kind, o = {}){
   s += `<rect x="84" y="128" width="32" height="36" rx="12" fill="${skinD}"/>`;
   if (!chunni) s += `<circle cx="51" cy="104" r="11" fill="${skinD}"/><circle cx="149" cy="104" r="11" fill="${skinD}"/>`;
   s += `<circle cx="100" cy="98" r="50" fill="${skin}"/>`;
-  if (male){ // dastar
-    s += `<path d="M44 102 C38 52 62 22 100 20 C138 22 162 52 156 102 C152 88 147 77 141 70 L100 83 L59 70 C53 77 48 88 44 102Z" fill="${cloth}"/>
-      <path d="M56 60 L100 74 L144 60 M62 45 L100 59 L138 45 M72 32 L100 44 L128 32" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if (male){ // dastar: tall, with layers crossing in a V on the forehead and a peak on top
+    const cid = 'dc' + (uid++);
+    const shape = 'M42 110 C30 80 30 42 46 22 C58 8 78 0 94 -4 Q100 -8 106 -4 C122 0 142 8 154 22 C170 42 170 80 158 110 C153 97 147 85 141 74 L100 82 L59 74 C53 85 47 97 42 110Z';
+    let folds = '';
+    for (let k = 0; k < 5; k++){
+      const yv = 82 - k * 17;
+      folds += `<path d="M24 ${yv - 34} L100 ${yv} L176 ${yv - 34} L176 ${yv - 26} L100 ${yv + 8} L24 ${yv - 26}Z" fill="rgba(0,0,0,.13)"/>`;
+      folds += `<path d="M24 ${yv - 30} L104 ${yv + 1}" stroke="rgba(0,0,0,.28)" stroke-width="2.5" stroke-linecap="round"/>`;
+      folds += `<path d="M28 ${yv - 37} L100 ${yv - 4}" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-linecap="round"/>`;
+    }
+    s += `<defs><clipPath id="${cid}"><path d="${shape}"/></clipPath></defs>
+      <path d="${shape}" fill="${cloth}"/>
+      <g clip-path="url(#${cid})">${folds}
+        <path d="M128 -10 C170 20 176 80 160 120 L190 120 L190 -10Z" fill="rgba(0,0,0,.14)"/>
+        <path d="M58 30 C66 16 80 8 94 4" stroke="rgba(255,255,255,.35)" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+      <path d="${shape}" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>`;
   }
   if (kind === 'bhra'){ // patka with a joora on top
     s += `<circle cx="100" cy="34" r="21" fill="${cloth}"/><path d="M48 106 C42 56 64 36 100 36 C136 36 158 56 152 106 C146 86 128 72 100 72 C72 72 54 86 48 106Z" fill="${cloth}"/>
