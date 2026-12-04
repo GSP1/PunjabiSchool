@@ -1,0 +1,1822 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ਨਵਾਂ ਸਾਲ ਮੁਬਾਰਕ · Celebrating the New Year</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: one fixed 1600×900 stage, scaled to fit any screen like a PowerPoint slide, floating over a live
+   night sky. Fireworks draw on their own canvas between the sky and the slide, so words stay readable.
+   Same look and controls as the Days of the Week lesson. */
+:root{
+  --sky-top:#0A1540; --sky-bot:#1A2E78;
+  --ink:#FFFFFF; --ink-soft:#CFD8FF; --ink-dim:#8F9CD8;
+  --gold:#FFC83D; --gold-deep:#C98F00; --pink:#FF7AB6; --mint:#4BE08A; --coral:#FF6B5B;
+  --glass:rgba(255,255,255,.10); --glass-line:rgba(255,255,255,.24);
+  --face:#2B1B3D;
+  --panel:#F7F5FF; --panel-ink:#1E1A3A; --panel-soft:#5C5785; --panel-line:#DCD8F2;
+  --f-display:'Baloo Paaji 2','Noto Sans Gurmukhi','Raavi','Mukta Mahee','Nirmala UI',system-ui,sans-serif;
+  color-scheme:dark;
+}
+@property --tint{syntax:'<color>';inherits:true;initial-value:#6B3FD0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--sky-top);color:var(--ink);font-family:var(--f-display);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:4px;border-radius:16px}
+body.no-en .en{display:none!important}
+body.no-tr .tr{display:none!important}
+
+/* ---------- sky ---------- */
+#sky{position:fixed;inset:0;background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-bot) 100%);--tint:#6B3FD0;transition:--tint 1.2s ease}
+#sky::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 28% 52%,color-mix(in srgb,var(--tint) 55%,transparent) 0%,transparent 70%);opacity:.55}
+#stars,#fw,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:50}
+
+/* ---------- stage ---------- */
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--scale,.2));transform-origin:center}
+.topbar{position:absolute;top:22px;left:32px;right:32px;height:64px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.brand{font-size:24px;font-weight:600;color:var(--ink-soft);letter-spacing:.01em;display:flex;gap:12px;align-items:center}
+.brand b{color:var(--ink);font-weight:700}
+.ibtn.home{color:var(--ink);text-decoration:none;margin-right:4px}
+.tools{display:flex;gap:12px;align-items:center}
+.ibtn{width:58px;height:58px;border-radius:50%;background:var(--glass);border:2px solid var(--glass-line);display:grid;place-items:center;transition:transform .15s,background .15s}
+.ibtn:hover{background:rgba(255,255,255,.2);transform:scale(1.06)}
+.ibtn svg{width:28px;height:28px}
+.starcount{height:58px;padding:0 22px 0 14px;border-radius:30px;background:var(--glass);border:2px solid var(--glass-line);display:flex;align-items:center;gap:8px;font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
+.starcount svg{width:40px;height:40px}
+.starcount.pulse{animation:boing .6s}
+.nav{position:absolute;bottom:20px;left:32px;right:32px;height:88px;display:flex;align-items:center;justify-content:space-between;z-index:5;pointer-events:none}
+.nav > *{pointer-events:auto}
+.navbtn{width:84px;height:84px;border-radius:50%;background:var(--gold);color:var(--face);display:grid;place-items:center;box-shadow:0 7px 0 var(--gold-deep);transition:transform .12s,box-shadow .12s}
+.navbtn:active{transform:translateY(6px);box-shadow:0 1px 0 var(--gold-deep)}
+.navbtn[disabled]{opacity:.25;cursor:default}
+.navbtn svg{width:40px;height:40px}
+.dots{display:flex;gap:12px;align-items:center}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--dc,rgba(255,255,255,.28));opacity:.55;transition:transform .25s,opacity .25s}
+.dot.on{opacity:1;transform:scale(1.6);box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+#slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0}
+.slide.in-next{animation:inNext .65s cubic-bezier(.2,.9,.3,1.15) both}
+.slide.in-prev{animation:inPrev .65s cubic-bezier(.2,.9,.3,1.15) both}
+.slide.out-next{animation:outNext .4s ease-in both;pointer-events:none}
+.slide.out-prev{animation:outPrev .4s ease-in both;pointer-events:none}
+@keyframes inNext{from{transform:translateX(160px) scale(.96);opacity:0}}
+@keyframes inPrev{from{transform:translateX(-160px) scale(.96);opacity:0}}
+@keyframes outNext{to{transform:translateX(-160px) scale(.96);opacity:0}}
+@keyframes outPrev{to{transform:translateX(160px) scale(.96);opacity:0}}
+
+/* ---------- shared pieces ---------- */
+.head{position:absolute;top:96px;left:0;right:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0;pointer-events:none}
+.head .pa{font-size:72px;font-weight:800;line-height:1.35;text-wrap:balance}
+.head .en{font-size:32px;color:var(--ink-soft);font-weight:500;line-height:1.2}
+.row{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:flex-start}
+.pic{display:block;position:relative;width:var(--s,160px);height:var(--s,160px);flex:none;border-radius:22%}
+.pic svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+button.pic:hover svg{filter:drop-shadow(0 0 22px rgba(255,255,255,.45)) drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.boing{animation:boing .7s ease}
+.wiggle{animation:wiggle .55s ease}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite;animation-delay:var(--blink,0s)}
+.zz{animation:zz 2.4s ease-in-out infinite}
+.label{font-size:36px;font-weight:700;line-height:1.4;text-align:center;white-space:nowrap}
+.label .en{display:block;font-size:22px;color:var(--ink-soft);font-weight:500;line-height:1.1}
+.pill{height:76px;padding:0 30px;border-radius:40px;background:var(--glass);border:3px solid var(--glass-line);display:inline-flex;align-items:center;gap:12px;font-size:34px;font-weight:700;white-space:nowrap;transition:transform .15s,background .15s}
+.pill:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.pill .en{font-size:24px;color:var(--ink-soft);font-weight:500}
+.pill.gold{background:var(--gold);color:var(--face);border-color:var(--gold);box-shadow:0 7px 0 var(--gold-deep)}
+.pill.gold .en{color:#5a4100}
+.pill.gold:active{transform:translateY(5px);box-shadow:0 2px 0 var(--gold-deep)}
+.pill.on{background:#fff;color:var(--face);border-color:#fff}
+.pill.on .en{color:#4b456e}
+.pill[disabled]{opacity:.45;cursor:default;transform:none}
+.pill svg{width:34px;height:34px;flex:none}
+.pill.sm{height:60px;font-size:28px;padding:0 22px}
+.pill.sm .en{font-size:20px}
+.pop-in{animation:popIn .6s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d,0s)}
+.drop-in{animation:dropIn .9s cubic-bezier(.2,1,.3,1) both;animation-delay:var(--d,0s)}
+.rounds{display:flex;gap:10px;position:absolute;top:118px;right:60px}
+.rounds i{width:26px;height:26px;border-radius:50%;border:3px solid var(--glass-line);display:block}
+.rounds i.done{background:var(--gold);border-color:var(--gold)}
+.banner{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;max-width:1300px;background:rgba(10,21,64,.97);border:4px solid var(--gold);border-radius:40px;padding:36px 64px;text-align:center;z-index:4;display:flex;flex-direction:column;align-items:center;gap:14px;animation:popIn .6s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.banner .big{font-size:110px;font-weight:800;line-height:1.3;color:var(--gold)}
+.banner .yr{font-size:150px;font-weight:800;line-height:1.1;color:#fff;letter-spacing:.04em}
+.banner .en{font-size:34px;color:var(--ink-soft)}
+.bub{position:absolute;z-index:3;padding:12px 28px 14px;border-radius:30px;background:#fff;color:var(--face);font-size:42px;font-weight:800;line-height:1.35;width:max-content;max-width:440px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.35);animation:popIn .5s cubic-bezier(.2,1.4,.4,1) both}
+.bub .en{display:block;font-size:22px;color:#4b456e;font-weight:600;line-height:1.2}
+.bub::after{content:"";position:absolute;bottom:-26px;left:var(--tail,50%);margin-left:-16px;border:16px solid transparent;border-top:26px solid #fff;border-bottom:0}
+.hidebtn{position:absolute;right:60px;top:170px;height:54px;font-size:24px;padding:0 20px}
+.hidebtn .en{font-size:20px}
+.again{position:absolute;right:60px;top:120px}
+.wchip{height:62px;padding:0 24px;border-radius:32px;background:var(--glass);border:2px solid var(--glass-line);font-size:34px;font-weight:800;display:inline-flex;align-items:center;gap:10px;transition:transform .15s,background .15s}
+.wchip:hover{background:rgba(255,255,255,.18)}
+.wchip .en{font-size:24px;font-weight:600;color:var(--ink-soft)}
+.chip-row{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:18px}
+
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes boing{0%{transform:scale(1)}20%{transform:scale(1.2,.84)}40%{transform:scale(.9,1.14)}60%{transform:scale(1.07,.95)}80%{transform:scale(.98,1.02)}100%{transform:scale(1)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes popIn{0%{transform:scale(0);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes dropIn{0%{transform:translateY(-220px) scale(.6);opacity:0}60%{transform:translateY(18px) scale(1.04);opacity:1}80%{transform:translateY(-6px)}100%{transform:none;opacity:1}}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-30px) rotate(-8deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-30px) rotate(8deg)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,200,61,.0)}50%{box-shadow:0 0 0 14px rgba(255,200,61,.35)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes zz{0%,100%{opacity:.3;transform:translateY(4px)}50%{opacity:1;transform:translateY(-4px)}}
+@keyframes wave{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(5deg) scaleX(.93)}}
+
+/* ---------- year flip card ---------- */
+.flip{display:block;width:var(--s);height:var(--s);perspective:1800px}
+.flip-in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.3,1.35,.5,1)}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.face svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 16px 30px rgba(0,0,0,.4))}
+.ycap{display:flex;align-items:center;gap:18px;font-size:60px;font-weight:800;line-height:1.3;letter-spacing:.03em}
+.ycap .o{color:var(--ink-dim)}
+.ycap .n{color:var(--gold)}
+.ycap svg{width:64px;height:40px}
+
+/* ---------- title ---------- */
+.t-left{position:absolute;left:110px;top:150px;width:800px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.t-chip{font-size:28px;font-weight:600;padding:6px 22px;border-radius:30px;background:var(--glass);border:2px solid var(--glass-line);color:var(--ink-soft)}
+.mega{font-size:146px;line-height:1.28;font-weight:800;margin:6px 0 0;display:flex;column-gap:34px;flex-wrap:wrap}
+.mega.long{font-size:116px}
+.mega .w{display:inline-block;cursor:pointer}
+.mega .w:nth-child(1){color:var(--gold)}
+.mega .w:nth-child(3){color:var(--pink)}
+.mega .w:nth-child(4){color:var(--mint)}
+.t-sub{font-size:48px;font-weight:600;color:var(--ink-soft);margin:0 0 26px}
+.cta{height:104px;padding:0 50px;font-size:52px;border-radius:60px}
+.cta .en{font-size:34px}
+.t-right{position:absolute;left:960px;top:150px;width:560px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.t-right .hint{font-size:24px;color:var(--ink-dim)}
+
+/* ---------- old year / new year ---------- */
+.ycol{position:absolute;top:272px;width:440px;display:flex;flex-direction:column;align-items:center;gap:0;transition:opacity .8s,filter .8s,transform .8s}
+.ycol.bye{opacity:.6;filter:saturate(.5);transform:scale(.92)}
+.ycard{display:block;width:300px;height:300px}
+.ycard svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 16px 30px rgba(0,0,0,.4))}
+.qcard{width:300px;height:300px;border-radius:70px;border:6px dashed var(--gold);display:grid;place-items:center;font-size:170px;font-weight:800;color:var(--gold);background:rgba(255,255,255,.06);animation:glow 1.6s infinite}
+.ylab{font-size:50px;font-weight:800;line-height:1.35;margin-top:14px}
+.ylab .en{font-size:26px;color:var(--ink-soft);font-weight:600;margin-left:8px}
+.ydate{font-size:32px;color:var(--ink-soft);font-weight:600}
+.ydate .en{font-size:24px;margin-left:6px;color:var(--ink-dim)}
+.ymid{position:absolute;left:620px;width:360px;top:330px;display:flex;flex-direction:column;align-items:center;gap:30px}
+.ymid > svg{width:220px;height:100px}
+
+/* ---------- greet ---------- */
+.kid{position:absolute;top:440px;width:290px;height:322px}
+.kid .fl{display:block;width:100%;height:100%;animation:bob 3.2s ease-in-out infinite}
+.kid svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 12px 20px rgba(0,0,0,.35))}
+.kid.a{left:40px} .kid.b{right:40px}
+.kid.b .fl{animation-delay:-1.4s}
+.bub.ka{left:30px;top:250px} .bub.kb{right:30px;top:250px}
+.phrase{position:absolute;left:470px;right:470px;top:244px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.bigw{font-size:100px;font-weight:800;line-height:1.3;display:flex;flex-wrap:wrap;justify-content:center;column-gap:30px}
+.bigw .wd{display:inline-flex;align-items:baseline}
+.sy{display:inline-block;transition:transform .2s,color .2s,text-shadow .2s}
+.sy.lit{transform:translateY(-14px) scale(1.14);color:var(--gold);text-shadow:0 0 30px rgba(255,200,61,.8)}
+.bigw.shine{animation:boing .7s}
+.phrase .tr{font-size:40px;color:var(--ink-soft);font-weight:600;line-height:1.3}
+.phrase .en{font-size:32px;color:var(--gold);font-weight:600}
+.g-actions{position:absolute;left:0;right:0;top:648px;display:flex;justify-content:center;gap:16px}
+.g-actions .pill{font-size:30px;padding:0 24px}
+.g-actions .pill .en{font-size:22px}
+.clap-hands{font-size:32px;display:inline-block}
+.clapping .clap-hands{animation:boing .35s}
+.shout{font-size:220px;font-weight:800;color:var(--gold);line-height:1.1}
+
+/* ---------- thanks ---------- */
+.th-c{position:absolute;left:640px;top:270px;width:320px;height:320px;border-radius:50%;display:grid;place-items:center}
+.th-ring{position:absolute;inset:-16px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p,0) * 360deg),rgba(255,255,255,.12) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 14px),#000 calc(100% - 13px));mask:radial-gradient(farthest-side,transparent calc(100% - 14px),#000 calc(100% - 13px))}
+.th-glow{position:absolute;inset:-60px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,61,.55) 0%,transparent 68%);opacity:calc(.25 + var(--p,0) * .75);transition:opacity .6s}
+.th-c .pic{--s:270px}
+.th-item{position:absolute;width:240px;margin-left:-120px;display:flex;flex-direction:column;align-items:center;transition:opacity .5s}
+.th-item .pic{--s:128px}
+.th-item .pic .fl{display:block;width:100%;height:100%;animation:bob 3.2s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.th-item .label{font-size:38px}
+.th-item.done{opacity:.5}
+.th-item .tick{position:absolute;top:-6px;right:44px;width:46px;height:46px;border-radius:50%;background:var(--mint);color:#0B3D22;display:grid;place-items:center;font-size:30px;font-weight:800;animation:popIn .5s both}
+.th-phrase{position:absolute;left:400px;right:400px;top:628px;text-align:center;transition:opacity .6s;opacity:.35}
+.th-phrase.on{opacity:1}
+.th-phrase .pa{font-size:64px;font-weight:800;line-height:1.35;color:var(--gold)}
+.th-phrase .en{font-size:30px;color:var(--ink-soft)}
+
+/* ---------- how we celebrate ---------- */
+.hcard{position:absolute;top:240px;width:420px;height:536px;margin-left:-210px;border-radius:40px;background:var(--glass);border:3px solid var(--glass-line);display:flex;flex-direction:column;align-items:center;padding:22px 18px 22px;text-align:center;transition:border-color .3s,background .3s}
+.hcard.top{border-color:var(--gold);background:rgba(255,200,61,.12)}
+.hcard .pic{--s:226px}
+.hcard .hw{font-size:52px;font-weight:800;line-height:1.35;margin-top:6px}
+.hcard .hs{font-size:30px;font-weight:600;color:var(--ink-soft);line-height:1.35}
+.hcard .hs .en{display:block;font-size:24px;color:var(--ink-dim)}
+.vote{margin-top:auto;display:flex;align-items:center;gap:18px}
+.vbtn{height:66px;padding:0 24px;border-radius:34px;background:var(--gold);color:var(--face);display:flex;align-items:center;gap:8px;font-size:28px;font-weight:800;box-shadow:0 6px 0 var(--gold-deep)}
+.vbtn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--gold-deep)}
+.vbtn svg{width:36px;height:36px}
+.vn{font-size:60px;font-weight:800;min-width:80px;line-height:1;text-align:left}
+.vn.bump{animation:boing .5s}
+
+/* ---------- gurdwara ---------- */
+.gscene{position:absolute;left:30px;top:214px;width:800px;height:590px}
+.gscene svg{width:100%;height:100%;display:block;overflow:visible}
+.gscene .bulb{opacity:0;transition:opacity .4s}
+.gscene.lit .bulb{opacity:1;animation:twinkle 1.3s ease-in-out infinite;animation-delay:var(--d,0s)}
+.gscene .arch{fill:#3A3F7A;transition:fill .8s}
+.gscene.lit .arch{fill:#FFC86B}
+.gscene .gglow{opacity:0;transition:opacity 1s}
+.gscene.lit .gglow{opacity:1}
+.gscene #gbuild,.gscene #nishan{cursor:pointer}
+.flag{transform-box:fill-box;transform-origin:0 50%;animation:wave 2.6s ease-in-out infinite}
+.flag.fast{animation-duration:.6s}
+.gcard{position:absolute;width:330px;height:256px;border-radius:32px;background:var(--glass);border:3px solid var(--glass-line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:border-color .3s,background .3s,transform .15s}
+.gcard:hover{transform:translateY(-3px)}
+.gcard .pic{--s:128px}
+.gcard b{font-size:40px;line-height:1.35;margin-top:4px}
+.gcard .en{font-size:21px;color:var(--ink-soft);line-height:1.2;padding:0 14px}
+.gcard.seen{border-color:var(--gold);background:rgba(255,200,61,.14)}
+
+/* ---------- fireworks ---------- */
+.skyline{position:absolute;left:0;top:560px;width:1600px;height:340px;pointer-events:none}
+.palette{position:absolute;left:50%;transform:translateX(-50%);top:606px;display:flex;gap:10px;padding:10px 20px;border-radius:60px;background:rgba(10,21,64,.78);border:2px solid var(--glass-line)}
+.sw{display:flex;flex-direction:column;align-items:center;width:98px;padding-top:4px}
+.sw i{display:block;width:62px;height:62px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c);border:4px solid rgba(255,255,255,.55);transition:transform .2s,border-color .2s}
+.sw span{font-size:25px;font-weight:700;line-height:1.5;white-space:nowrap}
+.sw.on i{border-color:#fff;transform:scale(1.2)}
+.sw.on span{color:var(--gold)}
+.fw-word{position:absolute;z-index:3;font-size:84px;font-weight:800;transform:translate(-50%,-50%);pointer-events:none;text-shadow:0 0 28px currentColor,0 4px 0 rgba(0,0,0,.35);white-space:nowrap;animation:fwWord 2s ease-out forwards}
+@keyframes fwWord{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:1;transform:translate(-50%,-62%) scale(1)}100%{opacity:0;transform:translate(-50%,-85%) scale(1)}}
+.fw-safe{position:absolute;left:60px;top:232px;max-width:380px;padding:12px 22px;border-radius:24px;background:rgba(10,21,64,.7);border:2px solid var(--glass-line);font-size:30px;font-weight:700;line-height:1.35;pointer-events:none}
+.fw-safe .en{display:block;font-size:21px;color:var(--ink-soft);font-weight:500}
+.fw-show{position:absolute;right:60px;top:236px}
+
+/* ---------- family house ---------- */
+.house{position:absolute;left:330px;top:226px;width:940px;height:550px}
+.house svg.hs{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.house .bulb{animation:twinkle 1.5s ease-in-out infinite;animation-delay:var(--d,0s)}
+.gable{position:absolute;left:424px;top:46px;width:92px;height:92px;border-radius:50%;font-size:46px;font-weight:800;color:#B02525;display:grid;place-items:center;line-height:1}
+.wnd{position:absolute;width:230px;height:165px;border-radius:16px;overflow:hidden;border:8px solid #fff;background:linear-gradient(180deg,#FFE9A8,#FFC86B);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.wnd .who{position:absolute;left:50%;bottom:0;width:var(--w,136px);transform:translate(-50%,70%);transition:transform .6s cubic-bezier(.2,1.4,.4,1) .2s}
+.wnd .who svg{width:100%;height:auto;display:block}
+.wnd.open .who{transform:translate(-50%,0)}
+.cur{position:absolute;top:0;bottom:0;width:52%;transition:transform .7s cubic-bezier(.4,0,.2,1);background:repeating-linear-gradient(90deg,var(--cc) 0 16px,color-mix(in srgb,var(--cc) 78%,#000) 16px 32px)}
+.cur.l{left:0} .cur.r{right:0}
+.wnd.open .cur.l{transform:translateX(-90%)}
+.wnd.open .cur.r{transform:translateX(90%)}
+.wq{position:absolute;inset:0;display:grid;place-items:center;font-size:84px;font-weight:800;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.25);transition:opacity .3s}
+.wnd.open .wq{opacity:0}
+.wname{position:absolute;left:0;right:0;bottom:0;background:rgba(43,27,61,.85);color:#fff;font-size:30px;font-weight:800;line-height:1.4;text-align:center;transform:translateY(105%);transition:transform .4s .5s;white-space:nowrap}
+.wname .en{font-size:19px;color:#FFE9A8;margin-left:6px;font-weight:600}
+.wnd.open .wname{transform:none}
+.house.party .wnd .who svg{animation:dance 1s ease-in-out infinite;animation-delay:var(--bd,0s)}
+
+/* ---------- countdown ---------- */
+.clock{position:absolute;left:120px;top:244px;width:330px;height:330px}
+.clock svg{width:100%;height:100%;display:block;filter:drop-shadow(0 16px 30px rgba(0,0,0,.4))}
+.clock .hand{transform-box:view-box;transform-origin:100px 100px;transition:transform .35s cubic-bezier(.4,2,.5,1)}
+.digital{position:absolute;left:120px;width:330px;top:588px;text-align:center;font-size:62px;font-weight:800;letter-spacing:.04em;color:var(--ink-soft);line-height:1.3}
+.digital.mid{color:var(--gold)}
+.bignum{position:absolute;left:600px;top:236px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE58A,#FFC83D 55%,#E0A800);color:var(--face);display:grid;place-items:center;box-shadow:0 0 0 18px rgba(255,200,61,.2),0 20px 50px rgba(0,0,0,.4)}
+.bignum b{font-size:230px;line-height:1;font-weight:800;display:block;transform:translateY(12px)}
+.bignum b.small{font-size:120px;transform:translateY(6px);letter-spacing:.03em}
+.bignum b.q{font-size:150px}
+.bignum.tick{animation:boing .5s}
+.bignum.final{animation:boing .7s,glow 1.2s infinite}
+.numword{position:absolute;left:480px;width:640px;top:652px;text-align:center}
+.numword .pa{font-size:64px;font-weight:800;line-height:1.3}
+.numword .en{font-size:28px;color:var(--ink-soft)}
+.cd-right{position:absolute;left:1130px;width:400px;top:236px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cd-right .flip{--s:240px}
+.cd-right .ycap{font-size:44px}
+.cd-right .ycap svg{width:48px;height:30px}
+.cd-right .pill.gold{margin-top:8px}
+
+/* ---------- games ---------- */
+.prompt{position:absolute;left:50%;top:244px;transform:translateX(-50%);display:flex;align-items:center;gap:30px;padding:10px 50px 10px 16px;border-radius:80px;background:var(--glass);border:3px solid var(--glass-line);white-space:nowrap}
+.speak{width:110px;height:110px;border-radius:50%;background:var(--gold);color:var(--face);display:grid;place-items:center;box-shadow:0 7px 0 var(--gold-deep);flex:none}
+.speak svg{width:58px;height:58px}
+.speak:active{transform:translateY(5px);box-shadow:0 2px 0 var(--gold-deep)}
+.prompt .pw{font-size:90px;font-weight:800;line-height:1.35;min-width:260px;text-align:center;transition:opacity .3s}
+.prompt.hide-word .pw{opacity:0}
+.opt{display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .3s,transform .3s}
+.opt.dim{opacity:.3}
+.opt.right .pic svg{filter:drop-shadow(0 0 30px #fff)}
+.model{position:absolute;left:50%;transform:translateX(-50%);top:236px;line-height:1.35;display:flex;align-items:center;gap:18px;padding:2px 34px;border-radius:40px;background:var(--glass);border:2px solid var(--glass-line);font-size:38px;font-weight:700;white-space:nowrap}
+.model b{font-size:58px;color:var(--gold);letter-spacing:.08em;transition:opacity .3s}
+.model.hide b{opacity:0}
+.dslots{position:absolute;left:0;right:0;top:350px;display:flex;justify-content:center;gap:24px}
+.dslot{width:160px;height:180px;border-radius:30px;border:5px dashed rgba(255,255,255,.35);display:grid;place-items:center;font-size:140px;font-weight:800;color:var(--gold);line-height:1}
+.dslot.next{border-color:var(--gold);animation:glow 1.6s infinite}
+.dslot.full{border-style:solid;border-color:var(--gold);background:rgba(255,200,61,.14)}
+.dslot span{display:block;transform:translateY(10px)}
+.balloons{position:absolute;left:0;right:0;top:562px;display:flex;justify-content:center;gap:30px}
+.bal{width:130px;height:200px;position:relative;animation:floaty 2.6s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.bal svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
+.bal b{position:absolute;left:0;right:0;top:22px;text-align:center;font-size:84px;font-weight:800;color:#fff;line-height:1.2;text-shadow:0 3px 0 rgba(0,0,0,.25);pointer-events:none}
+.bal.gone{visibility:hidden}
+.bal.hint svg{filter:drop-shadow(0 0 26px #FFC83D)}
+.sq{position:absolute;left:150px;right:150px;top:236px;display:flex;align-items:center;gap:44px}
+.sq .pic{--s:250px}
+.sq .q .pa{font-size:54px;font-weight:800;line-height:1.35}
+.sq .q .en{font-size:30px;color:var(--ink-soft);line-height:1.3}
+.sopts{position:absolute;left:0;right:0;top:548px;display:flex;justify-content:center;gap:56px}
+.sopt{position:relative;display:flex;align-items:center;gap:18px;max-width:700px;padding:18px 34px 18px 18px;border-radius:44px;background:#fff;color:var(--face);box-shadow:0 8px 0 #B9B3E0;transition:opacity .3s,transform .3s,background .3s}
+.sopt::after{content:"";position:absolute;bottom:-24px;left:70px;border:14px solid transparent;border-top:24px solid #fff;border-bottom:0}
+.sopt.right{background:var(--gold);box-shadow:0 8px 0 var(--gold-deep)}
+.sopt.right::after{border-top-color:var(--gold)}
+.sopt.dim{opacity:.3}
+.sopt .spk{width:70px;height:70px;border-radius:50%;background:var(--face);color:#fff;display:grid;place-items:center;flex:none}
+.sopt .spk svg{width:38px;height:38px}
+.sopt .stx{font-size:48px;font-weight:800;line-height:1.35;text-align:left}
+.sopt .stx .en{display:block;font-size:24px;color:#5C5785;font-weight:600;line-height:1.2}
+
+/* ---------- end ---------- */
+.end-title{position:absolute;left:0;right:0;top:100px;text-align:center;font-size:180px;font-weight:800;line-height:1.3;color:var(--gold)}
+.end-sub{position:absolute;left:0;right:0;top:340px;text-align:center;font-size:56px;font-weight:800;line-height:1.3}
+.end-sub .en{display:block;font-size:34px;color:var(--ink-soft);font-weight:500}
+.end-row{position:absolute;left:0;right:0;top:470px;display:flex;justify-content:center;align-items:flex-end;gap:20px}
+.fam{display:block;width:136px;height:151px}
+.fam svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.fam .fl{display:block;width:100%;height:100%;animation:dance 1.2s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.fam.yc{width:170px;height:170px}
+.end-stars{position:absolute;left:0;right:0;top:670px;display:flex;justify-content:center;align-items:center;gap:30px;font-size:42px;font-weight:700}
+.end-stars .en{font-size:30px;color:var(--ink-soft)}
+
+/* ---------- flying clones ---------- */
+.flyer{position:fixed;z-index:40;pointer-events:none;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),width .7s,height .7s}
+.flystar{position:fixed;z-index:60;width:60px;height:60px;pointer-events:none;transition:left .9s cubic-bezier(.5,0,.3,1),top .9s cubic-bezier(.6,-0.4,.4,1),transform .9s}
+
+/* ---------- teacher panel (normal responsive page, not scaled) ---------- */
+#panel{position:fixed;inset:0;z-index:80;background:rgba(5,10,35,.6);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));user-select:text;-webkit-user-select:text}
+.pcard{width:100%;max-width:760px;background:var(--panel);color:var(--panel-ink);border-radius:24px;padding:24px 28px 30px;font-size:16px;line-height:1.5;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.pcard header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
+.pcard h2{font-size:26px;margin:0}
+.pcard h3{font-size:18px;margin:22px 0 6px;letter-spacing:.02em}
+.pcard p{margin:4px 0;color:var(--panel-soft)}
+.pclose{width:44px;height:44px;border-radius:50%;background:var(--panel-line);color:var(--panel-ink);font-size:22px;font-weight:700}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.seg button{padding:8px 16px;border-radius:12px;border:2px solid var(--panel-line);background:#fff;color:var(--panel-ink);font-size:17px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--panel-ink);color:#fff;border-color:var(--panel-ink)}
+.setrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:8px 0}
+.setrow > span{min-width:180px;font-weight:600}
+.setrow small{font-weight:500;color:var(--panel-soft)}
+.yr-edit{display:inline-flex;align-items:center;gap:6px}
+.yr-edit button{width:44px;height:44px;border-radius:12px;border:2px solid var(--panel-line);background:#fff;color:var(--panel-ink);font-size:24px;font-weight:700}
+.yr-edit input{width:110px;height:44px;border-radius:12px;border:2px solid var(--panel-ink);font:inherit;font-size:22px;font-weight:700;text-align:center;color:var(--panel-ink);background:#fff}
+.yr-show{font-size:20px;font-weight:700;color:var(--panel-ink)}
+.voice-status{padding:10px 14px;border-radius:12px;background:#fff;border:2px solid var(--panel-line);color:var(--panel-ink)!important}
+.reclist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.rgh{font-size:14px;font-weight:700;margin:14px 0 2px;color:var(--panel-soft);text-transform:uppercase;letter-spacing:.08em}
+.rec{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:#fff;border:2px solid var(--panel-line)}
+.rec .nm{flex:1 1 200px;min-width:0;font-size:20px;font-weight:700}
+.rec .nm small{font-size:14px;font-weight:500;color:var(--panel-soft);margin-left:6px}
+.rec button,.rec label{padding:6px 12px;border-radius:10px;border:2px solid var(--panel-line);background:var(--panel);color:var(--panel-ink);font-size:15px;font-weight:600;cursor:pointer}
+.rec button.recording{background:#E5383B;border-color:#E5383B;color:#fff}
+.rec .has{width:12px;height:12px;border-radius:50%;background:var(--panel-line);flex:none}
+.rec .has.yes{background:#1E9E62}
+.rec input[type=file]{display:none}
+.pmsg{margin-top:8px;padding:8px 12px;border-radius:10px;background:#FFF3D6;color:#6A4A00!important}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;color:var(--panel-soft)}
+.keys kbd{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:#fff;border:1px solid var(--panel-line);border-bottom-width:3px;border-radius:6px;padding:1px 8px;color:var(--panel-ink)}
+.pbtn{padding:10px 18px;border-radius:12px;background:var(--panel-ink);color:#fff;font-weight:700;font-size:16px}
+
+#rotate{position:fixed;inset:0;z-index:90;background:var(--sky-top);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.rot-card{max-width:340px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rot-card svg{width:120px;height:120px}
+.rot-phone{transform-box:fill-box;transform-origin:center;animation:rotPhone 2.4s ease-in-out infinite}
+@keyframes rotPhone{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.rot-pa{font-size:30px;font-weight:800;margin:8px 0 0;line-height:1.4}
+.rot-card p{margin:0;font-size:18px;color:var(--ink-soft);line-height:1.4}
+#rot-ok{margin-top:18px;padding:10px 20px;border-radius:24px;border:2px solid var(--glass-line);background:var(--glass);font-size:16px;font-weight:600}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<div id="sky"><canvas id="stars"></canvas></div>
+<canvas id="fw"></canvas>
+<div id="viewport"><div id="stage" aria-label="Punjabi New Year lesson">
+  <div id="slides"></div>
+  <div class="topbar">
+    <div class="brand"><a class="ibtn home" id="btn-home" href="../index.html" aria-label="All lessons" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg></a><b>ਗੁਰੂ ਨਾਨਕ ਪੰਜਾਬੀ ਸਕੂਲ</b><span class="en">Year R</span></div>
+    <div class="tools">
+      <div class="starcount" id="starcount" title="Class stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z" fill="#FFC83D" stroke="#C98F00" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="starnum">0</span></div>
+      <button class="ibtn" id="btn-sound" aria-label="Sound on or off" title="Sound (M)"></button>
+      <button class="ibtn" id="btn-full" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="ibtn" id="btn-teacher" aria-label="Teacher settings" title="Teacher settings (T)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="navbtn" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="dots" id="dots"></div>
+    <button class="navbtn" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div></div>
+<canvas id="fx"></canvas>
+<div id="rotate" hidden>
+  <div class="rot-card">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g class="rot-phone"><rect x="38" y="14" width="44" height="80" rx="9" fill="none" stroke="#FFC83D" stroke-width="6"/><circle cx="60" cy="83" r="4" fill="#FFC83D"/></g><path d="M22 96 A44 44 0 0 1 16 60" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M10 66 L16 56 L24 65" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p class="rot-pa">ਫ਼ੋਨ ਨੂੰ ਟੇਢਾ ਕਰੋ</p>
+    <p>Turn your phone sideways to see the whole slide.</p>
+    <button id="rot-ok">Continue anyway</button>
+  </div>
+</div>
+
+<div id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="panel-title">
+  <div class="pcard">
+    <header><h2 id="panel-title">Teacher settings</h2><button class="pclose" id="panel-close" aria-label="Close settings">✕</button></header>
+    <p>Settings are saved in this browser, so they will still be here next lesson.</p>
+
+    <h3>Year</h3>
+    <div class="setrow"><span>The new year is</span>
+      <div class="yr-edit"><button id="yr-minus" aria-label="One year earlier">−</button><input id="yr-input" type="number" min="2021" max="2099" inputmode="numeric" aria-label="New year"><button id="yr-plus" aria-label="One year later">+</button></div>
+      <span class="yr-show" id="yr-show"></span></div>
+    <p>The old year is worked out for you (one year before). The computer voice can say years from 2020 to 2040. For other years, record your own voice below.</p>
+    <div class="setrow"><span>Show years as</span><div class="seg" data-set="digits"><button data-v="pa">੨੦੨੭ (Gurmukhi)</button><button data-v="en">2027</button></div></div>
+
+    <h3>Words</h3>
+    <div class="setrow"><span>Happy New Year</span><div class="seg" data-set="greet"><button data-v="mubarak">ਨਵਾਂ ਸਾਲ ਮੁਬਾਰਕ!</button><button data-v="vadhaiyan">ਨਵੇਂ ਸਾਲ ਦੀਆਂ ਵਧਾਈਆਂ!</button></div></div>
+    <div class="setrow"><span>Thanking Vaheguru</span><div class="seg" data-set="thanks"><button data-v="tera">ਵਾਹਿਗੁਰੂ ਜੀ, ਤੇਰਾ ਸ਼ੁਕਰ ਹੈ!</button><button data-v="shukar">ਸ਼ੁਕਰ ਹੈ ਵਾਹਿਗੁਰੂ ਜੀ!</button><button data-v="dhan">ਵਾਹਿਗੁਰੂ ਜੀ ਦਾ ਧੰਨਵਾਦ!</button></div></div>
+    <div class="setrow"><span>Countdown starts from</span><div class="seg" data-set="cdFrom"><button data-v="10">੧੦ (ten)</button><button data-v="5">੫ (five)</button></div></div>
+    <div class="setrow"><span>Show English</span><div class="seg" data-set="showEn"><button data-v="1">Show</button><button data-v="0">Hide</button></div></div>
+    <div class="setrow"><span>Show sounds-like spelling<br><small>e.g. “Navaan saal mubarak”</small></span><div class="seg" data-set="showTr"><button data-v="1">Show</button><button data-v="0">Hide</button></div></div>
+
+    <h3>Voice</h3>
+    <p class="voice-status" id="voice-status"></p>
+    <p>For the best Punjabi, record your own voice once for each word. Your recordings are kept in this browser and always play before the computer voice. You can also upload a sound file, for example one recorded on your phone.</p>
+    <div class="pmsg" id="pmsg" hidden></div>
+    <div class="reclist" id="reclist"></div>
+
+    <h3>Class stars</h3>
+    <div class="setrow"><button class="pbtn" id="reset-stars">Reset stars to 0</button></div>
+
+    <h3>Keyboard and clicker</h3>
+    <div class="keys">
+      <kbd>→ / Space / Page Down</kbd><span>Next slide (works with presentation clickers)</span>
+      <kbd>← / Page Up</kbd><span>Previous slide</span>
+      <kbd>F</kbd><span>Full screen</span>
+      <kbd>M</kbd><span>Sound on or off</span>
+      <kbd>T</kbd><span>Open or close these settings</span>
+      <kbd>Home / End</kbd><span>First or last slide</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   1. LESSON CONTENT  (edit words here)
+   pa = Punjabi, hi = the same sounds in Devanagari (used only when the computer
+   has a Hindi voice but no Punjabi one), tr = sounds-like spelling, en = English
+   ===================================================================== */
+const GREETS = {
+  mubarak:   {key:'greet',  pa:'ਨਵਾਂ ਸਾਲ ਮੁਬਾਰਕ!',        hi:'नवां साल मुबारक!',      tr:'Navaan saal mubarak!',    en:'Happy New Year!',
+              words:[['ਨ','ਵਾਂ'],['ਸਾਲ'],['ਮੁ','ਬਾ','ਰਕ']]},
+  vadhaiyan: {key:'greet2', pa:'ਨਵੇਂ ਸਾਲ ਦੀਆਂ ਵਧਾਈਆਂ!',   hi:'नवें साल दीआं वधाईआं!', tr:'Naven saal diyaan vadhaaiyaan!', en:'Happy New Year!',
+              words:[['ਨ','ਵੇਂ'],['ਸਾਲ'],['ਦੀ','ਆਂ'],['ਵ','ਧਾ','ਈ','ਆਂ']]}
+};
+const THANKS = {
+  tera:   {key:'thanks',  pa:'ਵਾਹਿਗੁਰੂ ਜੀ, ਤੇਰਾ ਸ਼ੁਕਰ ਹੈ!', hi:'वाहिगुरू जी, तेरा शुकर है!', tr:'Vaheguru ji, tera shukar hai!', en:'Thank you, Vaheguru ji!'},
+  shukar: {key:'thanks2', pa:'ਸ਼ੁਕਰ ਹੈ ਵਾਹਿਗੁਰੂ ਜੀ!',      hi:'शुकर है वाहिगुरू जी!',      tr:'Shukar hai Vaheguru ji!',       en:'Thank you, Vaheguru ji!'},
+  dhan:   {key:'thanks3', pa:'ਵਾਹਿਗੁਰੂ ਜੀ ਦਾ ਧੰਨਵਾਦ!',      hi:'वाहिगुरू जी दा धन्नवाद!',   tr:'Vaheguru ji da dhanvaad!',      en:'Thank you, Vaheguru ji!'}
+};
+const WORDS = {
+  reply:    {pa:'ਤੁਹਾਨੂੰ ਵੀ!',      hi:'तुहानूं वी!',      tr:'Tuhaanu vee!',     en:'You too!'},
+  alvida:   {pa:'ਅਲਵਿਦਾ!',         hi:'अलविदा!',         tr:'Alvidaa!',         en:'Goodbye!'},
+  welcome:  {pa:'ਜੀ ਆਇਆਂ ਨੂੰ!',     hi:'जी आइआं नूं!',     tr:'Jee aaiaan nu!',   en:'Welcome!'},
+  shabash:  {pa:'ਸ਼ਾਬਾਸ਼!',          hi:'शाबाश!',           tr:'Shaabaash!',       en:'Well done!'},
+  saal:     {pa:'ਸਾਲ',             hi:'साल',             tr:'Saal',             en:'year'},
+  navaan:   {pa:'ਨਵਾਂ',             hi:'नवां',             tr:'Navaan',           en:'new'},
+  puraana:  {pa:'ਪੁਰਾਣਾ',           hi:'पुराणा',           tr:'Puraanaa',         en:'old'},
+  newyear:  {pa:'ਨਵਾਂ ਸਾਲ',         hi:'नवां साल',         tr:'Navaan saal',      en:'New year'},
+  oldyear:  {pa:'ਪੁਰਾਣਾ ਸਾਲ',       hi:'पुराणा साल',       tr:'Puraanaa saal',    en:'Old year'},
+  how1:     {pa:'ਗੁਰਦੁਆਰੇ ਜਾਂਦੇ ਹਾਂ',   hi:'गुरदुआरे जांदे हां',  tr:'Gurduaare jaande haan', en:'We go to the Gurdwara'},
+  how2:     {pa:'ਆਤਿਸ਼ਬਾਜ਼ੀ ਦੇਖਦੇ ਹਾਂ', hi:'आतिशबाज़ी देखदे हां', tr:'Aatishbaazi dekhde haan', en:'We watch the fireworks'},
+  how3:     {pa:'ਪਰਿਵਾਰ ਨਾਲ ਘਰ ਰਹਿੰਦੇ ਹਾਂ', hi:'परिवार नाल घर रहिंदे हां', tr:'Parivaar naal ghar rehnde haan', en:'We stay at home with family'},
+  gurdwara: {pa:'ਗੁਰਦੁਆਰਾ',         hi:'गुरदुआरा',         tr:'Gurduaaraa',       en:'Gurdwara'},
+  nishan:   {pa:'ਨਿਸ਼ਾਨ ਸਾਹਿਬ',      hi:'निशान साहिब',      tr:'Nishaan Saahib',   en:'Nishan Sahib'},
+  sangat:   {pa:'ਸੰਗਤ',             hi:'संगत',             tr:'Sangat',           en:'Sangat'},
+  kirtan:   {pa:'ਕੀਰਤਨ',            hi:'कीरतन',            tr:'Keertan',          en:'Kirtan'},
+  ardas:    {pa:'ਅਰਦਾਸ',            hi:'अरदास',            tr:'Ardaas',           en:'Ardas'},
+  parshad:  {pa:'ਕੜਾਹ ਪ੍ਰਸ਼ਾਦ',       hi:'कड़ाह प्रशाद',       tr:'Karaah Parshaad',  en:'Karah Parshad'},
+  aatish:   {pa:'ਆਤਿਸ਼ਬਾਜ਼ੀ',         hi:'आतिशबाज़ी',         tr:'Aatishbaazi',      en:'Fireworks'},
+  parivaar: {pa:'ਪਰਿਵਾਰ',           hi:'परिवार',           tr:'Parivaar',         en:'Family'},
+  ghar:     {pa:'ਘਰ',              hi:'घर',              tr:'Ghar',             en:'Home'},
+  ghari:    {pa:'ਘੜੀ',             hi:'घड़ी',             tr:'Gharee',           en:'Clock'},
+  baaraan:  {pa:'ਬਾਰਾਂ ਵੱਜ ਗਏ!',     hi:'बारां वज्ज गए!',    tr:'Baaraan vajj gaye!', en:"It's twelve o'clock!"},
+  dost:     {pa:'ਦੋਸਤ',             hi:'दोसत',             tr:'Dost',             en:'Friends'},
+  khaana:   {pa:'ਖਾਣਾ',             hi:'खाणा',             tr:'Khaanaa',          en:'Food'},
+  paani:    {pa:'ਪਾਣੀ',             hi:'पाणी',             tr:'Paanee',           en:'Water'},
+  school:   {pa:'ਸਕੂਲ',             hi:'सकूल',             tr:'Sakool',           en:'School'},
+  daada:    {pa:'ਦਾਦਾ ਜੀ',          hi:'दादा जी',          tr:'Daadaa ji',        en:'Grandad'},
+  daadi:    {pa:'ਦਾਦੀ ਜੀ',          hi:'दादी जी',          tr:'Daadee ji',        en:'Grandma'},
+  papa:     {pa:'ਪਾਪਾ',             hi:'पापा',             tr:'Paapaa',           en:'Dad'},
+  mummy:    {pa:'ਮੰਮੀ',             hi:'मम्मी',            tr:'Mummy',            en:'Mum'},
+  bhain:    {pa:'ਭੈਣ',              hi:'भैण',              tr:'Bhain',            en:'Sister'},
+  bhra:     {pa:'ਭਰਾ',              hi:'भरा',              tr:'Bharaa',           en:'Brother'}
+};
+// Firework colours
+const COLS = [
+  {k:'laal',    pa:'ਲਾਲ',    hi:'लाल',    tr:'Laal',    en:'Red',    hex:'#FF4D4D'},
+  {k:'santari', pa:'ਸੰਤਰੀ',   hi:'संतरी',   tr:'Santaree', en:'Orange', hex:'#FF9A3C'},
+  {k:'peela',   pa:'ਪੀਲਾ',    hi:'पीला',    tr:'Peelaa',  en:'Yellow', hex:'#FFE14D'},
+  {k:'haraa',   pa:'ਹਰਾ',     hi:'हरा',     tr:'Haraa',   en:'Green',  hex:'#4BE08A'},
+  {k:'neela',   pa:'ਨੀਲਾ',    hi:'नीला',    tr:'Neelaa',  en:'Blue',   hex:'#4DA6FF'},
+  {k:'jaamni',  pa:'ਜਾਮਣੀ',   hi:'जामणी',   tr:'Jaamnee', en:'Purple', hex:'#B57BFF'},
+  {k:'gulaabi', pa:'ਗੁਲਾਬੀ',   hi:'गुलाबी',   tr:'Gulaabee', en:'Pink',  hex:'#FF7AC8'}
+];
+COLS.forEach(c => { WORDS[c.k] = {pa:c.pa, hi:c.hi, tr:c.tr, en:c.en}; });
+// Numbers ੦ to ੧੦ (for the countdown and the year game)
+const NUMW = [
+  ['ਸਿਫ਼ਰ','सिफ़र','Sifar','zero'], ['ਇੱਕ','इक्क','Ikk','one'], ['ਦੋ','दो','Do','two'], ['ਤਿੰਨ','तिन्न','Tinn','three'],
+  ['ਚਾਰ','चार','Chaar','four'], ['ਪੰਜ','पंज','Panj','five'], ['ਛੇ','छे','Chhe','six'], ['ਸੱਤ','सत्त','Satt','seven'],
+  ['ਅੱਠ','अट्ठ','Atth','eight'], ['ਨੌਂ','नौं','Naun','nine'], ['ਦਸ','दस','Das','ten']
+].map((a, i) => ({key:'n' + i, pa:a[0], hi:a[1], tr:a[2], en:a[3]}));
+// Years are said "ਦੋ ਹਜ਼ਾਰ ਸਤਾਈ" (two thousand twenty-seven). Words for 20 to 40:
+const YEARW = {
+  20:['ਵੀਹ','वीह','veeh'], 21:['ਇੱਕੀ','इक्की','ikkee'], 22:['ਬਾਈ','बाई','baaee'], 23:['ਤੇਈ','तेई','teyee'],
+  24:['ਚੌਵੀ','चौवी','chauvee'], 25:['ਪੱਚੀ','पच्ची','pachchee'], 26:['ਛੱਬੀ','छब्बी','chhabbee'], 27:['ਸਤਾਈ','सताई','sataaee'],
+  28:['ਅਠਾਈ','अठाई','athaaee'], 29:['ਉਨੱਤੀ','उनत्ती','unattee'], 30:['ਤੀਹ','तीह','teeh'], 31:['ਇਕੱਤੀ','इकत्ती','ikattee'],
+  32:['ਬੱਤੀ','बत्ती','battee'], 33:['ਤੇਤੀ','तेती','tetee'], 34:['ਚੌਂਤੀ','चौंती','chauntee'], 35:['ਪੈਂਤੀ','पैंती','paintee'],
+  36:['ਛੱਤੀ','छत्ती','chhattee'], 37:['ਸੈਂਤੀ','सैंती','saintee'], 38:['ਅਠੱਤੀ','अठत्ती','athattee'], 39:['ਉਨਤਾਲੀ','उनताली','untaalee'],
+  40:['ਚਾਲੀ','चाली','chaalee']
+};
+const DATES = {old:{pa:'੩੧ ਦਸੰਬਰ', en:'31 December'}, new:{pa:'੧ ਜਨਵਰੀ', en:'1 January'}};
+// The family in the house (and on the last slide)
+const FAMILY = [
+  {k:'daada', kind:'daada', o:{cloth:'#2B3990', shirt:'#868E96', skin:'#B87A50', skinD:'#97603C'}, cc:'#2F9E44'},
+  {k:'daadi', kind:'daadi', o:{cloth:'#FFFFFF', trim:'#BE4BDB', shirt:'#BE4BDB', skin:'#C68A5E'}, cc:'#E8590C'},
+  {k:'papa',  kind:'papa',  o:{cloth:'#FF9933', shirt:'#228BE6', skin:'#B9784F', skinD:'#9A6340'}, cc:'#7048E8'},
+  {k:'mummy', kind:'mummy', o:{cloth:'#E64980', trim:'#FFD43B', shirt:'#FAB005', skin:'#C98A5E'}, cc:'#1C7ED6'},
+  {k:'bhain', kind:'bhain', o:{cloth:'#FF7AB6', shirt:'#20C997', skin:'#C68A5E'}, cc:'#D6336C', kid:true},
+  {k:'bhra',  kind:'bhra',  o:{cloth:'#4C6EF5', shirt:'#FD7E14', skin:'#B9784F', skinD:'#9A6340'}, cc:'#F08C00', kid:true}
+];
+
+/* =====================================================================
+   2. SETTINGS + STORAGE
+   ===================================================================== */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const S = Object.assign({newYear:2027, digits:'pa', greet:'mubarak', thanks:'tera', cdFrom:'10', showEn:'1', showTr:'1', muted:false}, store.get('gnps-ny-settings', {}));
+let stars = store.get('gnps-ny-stars', 0) | 0;
+function saveSettings(){ store.set('gnps-ny-settings', S); }
+
+const gn = n => String(n).replace(/\d/g, d => '੦੧੨੩੪੫੬੭੮੯'[d]);
+const yr = n => S.digits === 'pa' ? gn(n) : String(n);
+const yrEn = n => S.digits === 'pa' ? ` <span class="en">${n}</span>` : '';
+const years = () => { const n = Math.max(2021, Math.min(2099, S.newYear | 0 || 2027)); return {old: n - 1, new: n}; };
+const W = k => Object.assign({key:k}, WORDS[k]);
+const GREET = () => GREETS[S.greet] || GREETS.mubarak;
+const THANK = () => THANKS[S.thanks] || THANKS.tera;
+function YEAR(n){
+  const t = YEARW[n - 2000];
+  if (t) return {key:'y' + n, pa:'ਦੋ ਹਜ਼ਾਰ ' + t[0], hi:'दो हज़ार ' + t[1], tr:'Do hazaar ' + t[2], en:String(n)};
+  return {key:'y' + n, pa:gn(n), hi:String(n), tr:'', en:String(n)};
+}
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+
+/* =====================================================================
+   3. SOUND EFFECTS (generated, no files needed)
+   ===================================================================== */
+const SFX = {
+  ctx:null,
+  get(){
+    if (!this.ctx){ const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; this.ctx = new C(); }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  },
+  tone(f, d = .15, type = 'sine', v = .2, t0 = 0, f2 = null){
+    if (S.muted) return; const c = this.get(); if (!c) return;
+    const t = c.currentTime + t0, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + .05);
+  },
+  noise(d = .12, v = .3, t0 = 0, freq = 1500, q = 1, freq2 = null){
+    if (S.muted) return; const c = this.get(); if (!c) return;
+    const t = c.currentTime + t0, len = Math.max(1, c.sampleRate * d | 0), buf = c.createBuffer(1, len, c.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+    const s = c.createBufferSource(); s.buffer = buf;
+    const fl = c.createBiquadFilter(); fl.type = 'bandpass'; fl.Q.value = q; fl.frequency.setValueAtTime(freq, t);
+    if (freq2) fl.frequency.exponentialRampToValueAtTime(freq2, t + d);
+    const g = c.createGain(); g.gain.value = v;
+    s.connect(fl).connect(g).connect(c.destination); s.start(t);
+  },
+  pop(){ this.tone(380, .12, 'sine', .28, 0, 950); },
+  balloon(){ this.noise(.09, 1, 0, 1600, .6); this.tone(500, .08, 'sine', .15, 0, 160); },
+  ding(){ this.tone(880, .4, 'triangle', .2); this.tone(1320, .5, 'triangle', .18, .09); },
+  boing(){ this.tone(320, .35, 'sine', .25, 0, 110); },
+  clap(){ this.noise(.11, .9, 0, 1400, .8); this.noise(.08, .5, .012, 2400, 1.2); },
+  whoosh(){ this.noise(.8, .7, 0, 300, .7, 2600); },
+  swish(){ this.noise(.45, .45, 0, 900, .8, 3200); },
+  tick(hi){ this.tone(hi ? 1250 : 900, .07, 'square', .06); this.tone(hi ? 160 : 120, .18, 'sine', .35, 0, 50); },
+  drum(){ this.tone(160, .2, 'sine', .4, 0, 50); },
+  twinkle(){ [1568, 2093, 2637].forEach((f, i) => this.tone(f, .22, 'sine', .08, i * .06)); },
+  chime(t0 = 0){ this.tone(523, 1.6, 'triangle', .22, t0); this.tone(1046, 1.1, 'sine', .07, t0); this.tone(784, 1.3, 'sine', .05, t0); },
+  launch(){ this.tone(300, .6, 'sine', .035, 0, 1100); this.noise(.5, .12, 0, 1800, 1.4, 3800); },
+  bang(){ this.noise(.7, .5, 0, 900, .5, 90); this.tone(75, .35, 'sine', .22, 0, 40); },
+  crackle(){ for (let i = 0; i < 9; i++) this.noise(.025, .16, .25 + Math.random() * .7, 2500 + Math.random() * 3500, 3); },
+  fanfare(){ [523, 659, 784].forEach((f, i) => this.tone(f, .22, 'triangle', .17, i * .13)); this.tone(1047, .7, 'triangle', .2, .39); this.tone(784, .7, 'triangle', .1, .39); }
+};
+
+/* =====================================================================
+   4. VOICE: teacher recordings > Punjabi computer voice > Hindi voice reading Devanagari
+   ===================================================================== */
+const DB = {
+  open(){
+    if (this._p) return this._p;
+    this._p = new Promise((res, rej) => {
+      try{
+        const r = indexedDB.open('gnps-newyear', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('clips');
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      }catch(e){ rej(e); }
+    });
+    return this._p;
+  },
+  async tx(mode, fn){
+    const db = await this.open();
+    return new Promise((res, rej) => { const t = db.transaction('clips', mode); const st = t.objectStore('clips'); const out = fn(st); t.oncomplete = () => res(out && out.result); t.onerror = () => rej(t.error); });
+  },
+  async all(){
+    const db = await this.open();
+    return new Promise(res => { const out = {}; const req = db.transaction('clips').objectStore('clips').openCursor(); req.onsuccess = () => { const c = req.result; if (c){ out[c.key] = c.value; c.continue(); } else res(out); }; req.onerror = () => res(out); });
+  },
+  put(k, v){ return this.tx('readwrite', st => st.put(v, k)); },
+  del(k){ return this.tx('readwrite', st => st.delete(k)); }
+};
+const Rec = {
+  urls:{},
+  async load(){ try{ const all = await DB.all(); for (const k in all) this.urls[k] = URL.createObjectURL(all[k]); }catch(e){} },
+  has(k){ return !!this.urls[k]; },
+  async save(k, blob){ if (this.urls[k]) URL.revokeObjectURL(this.urls[k]); this.urls[k] = URL.createObjectURL(blob); try{ await DB.put(k, blob); }catch(e){ showMsg('This browser could not save the recording permanently. It will work until the page is closed.'); } },
+  async remove(k){ if (this.urls[k]) URL.revokeObjectURL(this.urls[k]); delete this.urls[k]; try{ await DB.del(k); }catch(e){} }
+};
+const Voice = {
+  pa:null, hi:null, audio:null,
+  init(){
+    if (!('speechSynthesis' in window)) return;
+    const choose = () => {
+      const vs = speechSynthesis.getVoices();
+      const score = v => (/natural|online|google/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
+      const by = pre => vs.filter(v => (v.lang || '').toLowerCase().replace('_','-').startsWith(pre)).sort((a, b) => score(b) - score(a))[0] || null;
+      this.pa = by('pa'); this.hi = by('hi');
+      voiceStatus();
+    };
+    choose();
+    speechSynthesis.addEventListener ? speechSynthesis.addEventListener('voiceschanged', choose) : (speechSynthesis.onvoiceschanged = choose);
+  },
+  stop(){ try{ speechSynthesis.cancel(); }catch(e){} if (this.audio){ this.audio.pause(); this.audio = null; } if (this._fin){ const f = this._fin; this._fin = null; f(false); } },
+  say(item, opts = {}){
+    return new Promise(res => {
+      if (S.muted || !item) return res(false);
+      this.stop();
+      const key = item.key;
+      let done = false; const fin = ok => { if (!done){ done = true; if (this._fin === fin) this._fin = null; res(ok); } };
+      this._fin = fin;
+      if (key && Rec.has(key)){
+        const a = new Audio(Rec.urls[key]); this.audio = a;
+        a.onended = () => fin(true); a.onerror = () => fin(false);
+        a.play().catch(() => fin(false));
+        return;
+      }
+      const v = this.pa || this.hi;
+      if (!v) return fin(false);
+      const text = this.pa ? (opts.pa || item.pa) : (opts.hi || item.hi);
+      if (!text) return fin(false);
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = v; u.lang = v.lang; u.rate = .78; u.pitch = 1.1;
+      u.onend = () => fin(true); u.onerror = () => fin(false);
+      setTimeout(() => fin(true), 1200 + text.length * 260);
+      setTimeout(() => { try{ speechSynthesis.speak(u); }catch(e){ fin(false); } }, 60);
+    });
+  }
+};
+
+/* =====================================================================
+   5. ARTWORK (all drawn here, no picture files needed)
+   ===================================================================== */
+let uid = 0;
+const FONT = `font-family="'Baloo Paaji 2','Noto Sans Gurmukhi','Raavi',sans-serif"`;
+const EYES = (b, y = 98, l = 82, r = 118) => `<g class="eyes" style="--blink:${b}s"><ellipse cx="${l}" cy="${y}" rx="6.5" ry="8" fill="#2B1B3D"/><ellipse cx="${r}" cy="${y}" rx="6.5" ry="8" fill="#2B1B3D"/><circle cx="${l + 2.5}" cy="${y - 3}" r="2.2" fill="#fff"/><circle cx="${r + 2.5}" cy="${y - 3}" r="2.2" fill="#fff"/></g>`;
+const rb = () => (Math.random() * 4).toFixed(2);
+
+// An onion dome: base centred on (cx, by), w wide, h tall
+const dome = (cx, by, w, h) => `M${cx - w / 2} ${by} C${cx - w / 2 - w * .18} ${by - h * .45} ${cx - w * .12} ${by - h * .72} ${cx} ${by - h} C${cx + w * .12} ${by - h * .72} ${cx + w / 2 + w * .18} ${by - h * .45} ${cx + w / 2} ${by} Z`;
+// A simple Khanda: chakkar, double-edged khanda and two kirpans
+const khanda = (cx, cy, s, col) => `<g transform="translate(${cx} ${cy}) scale(${s})" fill="${col}">
+  <circle r="30" fill="none" stroke="${col}" stroke-width="8"/>
+  <path d="M0 -64 L9 -48 L7 32 L0 38 L-7 32 L-9 -48Z"/><rect x="-14" y="32" width="28" height="7" rx="3"/><rect x="-4" y="38" width="8" height="18"/><circle cy="60" r="6"/>
+  <path d="M16 60 C-36 54 -66 16 -52 -38 C-56 10 -32 44 16 52Z"/><path d="M-16 60 C36 54 66 16 52 -38 C56 10 32 44 -16 52Z"/>
+  <path d="M12 56 L30 68 M-12 56 L-30 68" stroke="${col}" stroke-width="7" stroke-linecap="round"/></g>`;
+
+// A person, head and shoulders, in a 200×222 box
+function personG(kind, o = {}){
+  const skin = o.skin || '#C68A5E', skinD = o.skinD || '#A86E45', shirt = o.shirt || '#4C6EF5', cloth = o.cloth || '#E8590C', trim = o.trim || '#FFD43B';
+  const male = kind === 'papa' || kind === 'daada', chunni = kind === 'mummy' || kind === 'daadi', old = kind === 'daada' || kind === 'daadi';
+  const hair = old ? '#E6E6E6' : '#2A1E1A', b = rb();
+  let s = '';
+  if (chunni) s += `<ellipse cx="100" cy="104" rx="58" ry="62" fill="${hair}"/>`;
+  s += `<path d="M18 222 Q20 160 100 156 Q180 160 182 222 Z" fill="${shirt}"/>`;
+  if (kind === 'bhain') [44, 156].forEach(x => { s += `<g fill="#2A1E1A"><ellipse cx="${x}" cy="124" rx="12" ry="15"/><ellipse cx="${x - (x < 100 ? 2 : -2)}" cy="149" rx="11" ry="14"/><ellipse cx="${x - (x < 100 ? 3 : -3)}" cy="172" rx="10" ry="12"/></g><path d="M${x - 15} 180 L${x} 189 L${x - 15} 198Z M${x + 15} 180 L${x} 189 L${x + 15} 198Z" fill="${cloth}"/>`; });
+  s += `<rect x="84" y="128" width="32" height="36" rx="12" fill="${skinD}"/>`;
+  if (!chunni) s += `<circle cx="51" cy="104" r="11" fill="${skinD}"/><circle cx="149" cy="104" r="11" fill="${skinD}"/>`;
+  s += `<circle cx="100" cy="98" r="50" fill="${skin}"/>`;
+  if (male){ // dastar: tall, layers rising to a peak (^) at the front and a peak on top
+    const cid = 'dc' + (uid++);
+    const shape = 'M42 110 C30 80 30 42 46 22 C58 8 78 0 94 -4 Q100 -8 106 -4 C122 0 142 8 154 22 C170 42 170 80 158 110 C153 97 148 90 143 84 L100 66 L57 84 C52 90 47 97 42 110Z';
+    let folds = '';
+    for (let k = 0; k < 7; k++){
+      const yv = 68 - k * 17;
+      folds += `<path d="M24 ${yv + 44} L100 ${yv} L176 ${yv + 44} L176 ${yv + 52} L100 ${yv + 8} L24 ${yv + 52}Z" fill="rgba(0,0,0,.13)"/>`;
+      folds += `<path d="M24 ${yv + 45} L100 ${yv + 1}" stroke="rgba(0,0,0,.28)" stroke-width="2.5" stroke-linecap="round"/>`;
+      folds += `<path d="M28 ${yv + 37} L100 ${yv - 4}" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-linecap="round"/>`;
+    }
+    s += `<defs><clipPath id="${cid}"><path d="${shape}"/></clipPath></defs>
+      <path d="${shape}" fill="${cloth}"/>
+      <g clip-path="url(#${cid})">${folds}
+        <path d="M128 -10 C170 20 176 80 160 120 L190 120 L190 -10Z" fill="rgba(0,0,0,.14)"/>
+        <path d="M58 30 C66 16 80 8 94 4" stroke="rgba(255,255,255,.35)" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+      <path d="${shape}" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>`;
+  }
+  if (kind === 'bhra'){ // patka with a joora on top
+    s += `<circle cx="100" cy="34" r="21" fill="${cloth}"/><path d="M48 106 C42 56 64 36 100 36 C136 36 158 56 152 106 C146 86 128 72 100 72 C72 72 54 86 48 106Z" fill="${cloth}"/>
+      <path d="M58 70 Q100 50 142 70" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="4" stroke-linecap="round"/>`;
+  }
+  if (kind === 'bhain'){
+    s += `<path d="M48 110 C42 56 66 40 100 40 C134 40 158 56 152 110 C146 82 128 66 100 70 C72 66 54 82 48 110Z" fill="#2A1E1A"/><circle cx="132" cy="56" r="9" fill="${cloth}"/><circle cx="132" cy="56" r="3.5" fill="#FFE14D"/>`;
+  }
+  if (chunni){
+    s += `<path d="M52 100 C50 64 72 48 100 48 C128 48 150 64 148 100 C140 78 122 68 100 70 C78 68 60 78 52 100Z" fill="${hair}"/>
+      <path d="M36 150 C28 76 56 30 100 28 C144 30 172 76 164 150 L182 222 L150 222 C154 170 154 124 146 96 C136 66 120 54 100 54 C80 54 64 66 54 96 C46 124 46 170 50 222 L18 222Z" fill="${cloth}"/>
+      <path d="M50 222 C46 170 46 124 54 96 C64 66 80 54 100 54 C120 54 136 66 146 96 C154 124 154 170 150 222" fill="none" stroke="${trim}" stroke-width="5"/>`;
+  }
+  s += `<ellipse cx="68" cy="116" rx="9" ry="5.5" fill="#FF6F91" opacity=".45"/><ellipse cx="132" cy="116" rx="9" ry="5.5" fill="#FF6F91" opacity=".45"/>`;
+  const bc = old ? '#EFEFEF' : '#2A1E1A';
+  if (male) s += `<path d="M50 100 Q48 158 100 172 Q152 158 150 100 Q148 128 134 130 Q118 118 100 122 Q82 118 66 130 Q52 128 50 100Z" fill="${bc}"/>`;
+  if (kind !== 'bhain' && kind !== 'bhra') s += `<path d="M72 84 Q82 78 92 84 M108 84 Q118 78 128 84" fill="none" stroke="${hair === '#E6E6E6' ? '#BDBDBD' : '#2A1E1A'}" stroke-width="3.5" stroke-linecap="round"/>`;
+  s += EYES(b);
+  if (old) s += `<g fill="none" stroke="#3A2A4A" stroke-width="3.5"><circle cx="82" cy="98" r="14"/><circle cx="118" cy="98" r="14"/><path d="M96 97 Q100 93 104 97"/></g>`;
+  if (male) s += `<path d="M90 126 Q100 137 110 126Z" fill="#7A2433"/><path d="M76 123 Q88 112 100 118 Q112 112 124 123 Q112 120 100 124 Q88 120 76 123Z" fill="${bc}"/>`;
+  else s += `<path d="M86 116 Q100 134 114 116 Z" fill="#7A2433"/>`;
+  return s;
+}
+const personSVG = (kind, o) => `<svg viewBox="0 0 200 222" aria-hidden="true">${personG(kind, o)}</svg>`;
+const mini = (kind, o, x, y, w) => `<svg x="${x}" y="${y}" width="${w}" height="${w * 1.11}" viewBox="0 0 200 222" overflow="visible">${personG(kind, o)}</svg>`;
+
+// A year as a calendar page with a face: the old year is sleepy, the new year wears a party hat
+function yearSVG(y, mood){
+  const id = 'yg' + (uid++), old = mood === 'old';
+  const c1 = old ? '#C5CEFF' : '#FFE680', c2 = old ? '#6A7BE6' : '#FFA94D', c3 = old ? '#4452B8' : '#F03E7A';
+  const t = yr(y), fs = t.length > 4 ? 34 : 42;
+  const face = old
+    ? `<path d="M64 124 Q77 134 90 124 M110 124 Q123 134 136 124" fill="none" stroke="#2B1B3D" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="100" cy="153" rx="8" ry="6.5" fill="#2B1B3D"/>
+       <g class="zz"><text x="166" y="112" font-size="28" font-weight="800" fill="#fff" ${FONT}>z</text><text x="182" y="90" font-size="20" font-weight="800" fill="#fff" ${FONT}>z</text></g>`
+    : `${EYES(rb(), 122, 78, 122)}<path d="M80 142 Q100 170 120 142 Z" fill="#7A2433"/>`;
+  const hat = old ? '' : `<g transform="rotate(16 160 30)"><path d="M140 40 L160 -24 L180 40Z" fill="#4BE08A"/><path d="M146 22 L174 22 M151 6 L169 6" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="-26" r="9" fill="#FF7AB6"/></g>`;
+  return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+    <rect x="20" y="30" width="160" height="156" rx="34" fill="url(#${id})"/>
+    <path d="M20 64 A34 34 0 0 1 54 30 H146 A34 34 0 0 1 180 64 V84 H20 Z" fill="${c3}"/>
+    <text x="100" y="76" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#fff" letter-spacing="1" ${FONT}>${t}</text>
+    <rect x="56" y="12" width="16" height="36" rx="8" fill="#fff" stroke="${c3}" stroke-width="5"/><rect x="128" y="12" width="16" height="36" rx="8" fill="#fff" stroke="${c3}" stroke-width="5"/>
+    <rect x="32" y="96" width="9" height="56" rx="4.5" fill="#fff" opacity=".35"/>
+    <ellipse cx="60" cy="146" rx="10" ry="6" fill="#FF6F91" opacity="${old ? .3 : .55}"/><ellipse cx="140" cy="146" rx="10" ry="6" fill="#FF6F91" opacity="${old ? .3 : .55}"/>
+    ${face}${hat}</svg>`;
+}
+const flipHTML = (Y, size, id) => `<button class="flip" id="${id}" style="--s:${size}px" aria-label="Turn the year"><span class="flip-in"><span class="face">${yearSVG(Y.old, 'old')}</span><span class="face back">${yearSVG(Y.new, 'new')}</span></span></button>`;
+const ARROW = `<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M4 20 H52 M38 6 L56 20 L38 34" fill="none" stroke="#FFC83D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// Little picture tiles, 200×200 each
+const TILE_BG = {gurdwara:['#FFE7A8','#F5B83D'], aatish:['#2B3A8C','#0F1A4A'], parivaar:['#FFC9D6','#FF7AA2'], ghari:['#BDE6FF','#4DA6FF'], sangat:['#FFE0B8','#FF9A3C'], ardas:['#FFF1C2','#FFC83D'], kirtan:['#E2D6FF','#845EF7'], parshad:['#FFD9A8','#E8590C'], ghar:['#C9F2D5','#40C057'], dost:['#FFD6E8','#EC6AAE'], khaana:['#FFE8B0','#FCC419'], paani:['#C9ECFF','#339AF0'], school:['#FFD0C9','#F03E3E']};
+function rays(cx, cy, r, col, n = 12){
+  let s = '';
+  for (let i = 0; i < n; i++){ const a = i / n * 6.283, x1 = cx + Math.cos(a) * r * .32, y1 = cy + Math.sin(a) * r * .32, x2 = cx + Math.cos(a) * r, y2 = cy + Math.sin(a) * r;
+    s += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${col}" stroke-width="5" stroke-linecap="round"/><circle cx="${(cx + Math.cos(a) * (r + 8)).toFixed(1)}" cy="${(cy + Math.sin(a) * (r + 8)).toFixed(1)}" r="3.5" fill="${col}"/>`; }
+  return s + `<circle cx="${cx}" cy="${cy}" r="6" fill="#fff"/>`;
+}
+const ART = {
+  gurdwara: () => `<rect x="28" y="166" width="144" height="12" rx="5" fill="#fff" opacity=".75"/>
+    <rect x="44" y="106" width="112" height="62" fill="#FFFDF6"/><rect x="38" y="100" width="124" height="9" rx="3" fill="#E0A800"/>
+    ${[56, 82, 108, 134].map(x => `<path d="M${x} 166 V136 a5 5 0 0 1 10 0 V166Z" fill="#7A5A1E"/>`).join('')}
+    <path d="${dome(100, 102, 64, 64)}" fill="#FFD43B" stroke="#E0A800" stroke-width="3"/><rect x="98" y="24" width="4" height="16" fill="#E0A800"/><circle cx="100" cy="24" r="5" fill="#FFD43B"/>
+    <path d="${dome(52, 100, 20, 22)}" fill="#FFD43B"/><path d="${dome(148, 100, 20, 22)}" fill="#FFD43B"/>
+    <rect x="20" y="34" width="5" height="138" fill="#FF9933"/><path d="M25 36 L62 49 L25 62Z" fill="#FF9933" stroke="#E07B00" stroke-width="2" stroke-linejoin="round"/>`,
+  aatish: () => rays(68, 70, 42, '#FF7AB6') + rays(140, 90, 48, '#FFC83D', 14) + rays(84, 146, 30, '#4BE08A', 10) + `<circle cx="160" cy="160" r="3" fill="#fff"/><circle cx="34" cy="120" r="3" fill="#fff"/><circle cx="170" cy="36" r="3" fill="#fff"/>`,
+  parivaar: () => mini('papa', {cloth:'#FF9933', shirt:'#228BE6'}, 6, 22, 96) + mini('mummy', {cloth:'#E64980', shirt:'#FAB005'}, 98, 22, 96) + mini('bhain', {cloth:'#FF7AB6', shirt:'#20C997'}, 56, 88, 88),
+  dost: () => mini('bhra', {cloth:'#4C6EF5', shirt:'#FD7E14', skin:'#B9784F', skinD:'#9A6340'}, 4, 66, 104) + mini('bhain', {cloth:'#FF7AB6', shirt:'#20C997'}, 92, 66, 104),
+  sangat: () => mini('papa', {cloth:'#2B3990', shirt:'#15AABF'}, 14, 44, 68) + mini('mummy', {cloth:'#BE4BDB', shirt:'#FAB005'}, 66, 40, 68) + mini('daada', {cloth:'#FFFFFF', shirt:'#868E96'}, 118, 44, 68)
+    + mini('bhra', {cloth:'#FF9933', shirt:'#4C6EF5'}, 36, 104, 62) + mini('daadi', {cloth:'#FFFFFF', trim:'#4DA6FF', shirt:'#4DA6FF'}, 100, 102, 64),
+  ardas: () => `<circle cx="100" cy="100" r="76" fill="#fff" opacity=".4"/>
+    <path d="M100 24 C92 24 86 30 84 42 L78 92 C70 104 62 118 62 134 C62 154 76 168 96 170 L100 170Z" fill="#E3A877"/>
+    <path d="M100 24 C108 24 114 30 116 42 L122 92 C130 104 138 118 138 134 C138 154 124 168 104 170 L100 170Z" fill="#C68A5E"/>
+    <path d="M100 26 V170" stroke="#9A6340" stroke-width="2.5"/>
+    <path d="M92 34 L88 92 M85 58 L81 98" stroke="#B9784F" stroke-width="3" stroke-linecap="round"/><path d="M108 34 L112 92 M115 58 L119 98" stroke="#9A6340" stroke-width="3" stroke-linecap="round"/>
+    <path d="M80 112 C80 98 94 96 96 108 L98 146 C92 152 82 148 80 138Z" fill="#EDB98A" stroke="#B9784F" stroke-width="2.5"/>
+    <path d="M120 112 C120 98 106 96 104 108 L102 146 C108 152 118 148 120 138Z" fill="#D49668" stroke="#9A6340" stroke-width="2.5"/>
+    <path d="M56 160 Q100 180 144 160 L152 198 L48 198Z" fill="#FF9933"/><path d="M56 160 Q100 180 144 160" fill="none" stroke="#E07B00" stroke-width="5"/>
+    <path d="M40 54 l5 -12 5 12 12 5 -12 5 -5 12 -5 -12 -12 -5z M150 40 l4 -9 4 9 9 4 -9 4 -4 9 -4 -9 -9 -4z M160 110 l3 -7 3 7 7 3 -7 3 -3 7 -3 -7 -7 -3z" fill="#fff"/>`,
+  kirtan: () => `<rect x="34" y="70" width="132" height="24" rx="4" fill="#E0D2B8"/><path d="M40 76 H160 M40 82 H160 M40 88 H160" stroke="#9C8A6E" stroke-width="2"/>
+    <rect x="28" y="92" width="144" height="70" rx="10" fill="#8B4A2B"/><rect x="40" y="104" width="120" height="30" rx="3" fill="#fff"/>
+    ${[1,2,3,4,5,6,7,8,9].map(i => `<path d="M${40 + i * 12} 104 V134" stroke="#bbb" stroke-width="1.5"/>`).join('')}
+    ${[0,1,3,4,5,7,8].map(i => `<rect x="${48 + i * 12}" y="104" width="8" height="18" rx="1.5" fill="#222"/>`).join('')}
+    ${[50,70,90,110,130,150].map(x => `<circle cx="${x}" cy="150" r="5" fill="#F3D9A4"/>`).join('')}
+    <g fill="#fff"><circle cx="150" cy="50" r="8"/><rect x="155" y="18" width="4" height="32"/><path d="M159 18 Q176 24 170 40 Q168 30 159 30Z"/><circle cx="52" cy="42" r="7"/><rect x="56" y="14" width="3.5" height="28"/></g>`,
+  parshad: () => `<path d="M42 112 C48 70 72 54 100 54 C128 54 152 70 158 112Z" fill="#C9852B"/><path d="M66 88 C72 74 86 66 100 66" stroke="#E8B260" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M30 108 H170 C166 150 140 172 100 172 C60 172 34 150 30 108Z" fill="#D5DBE3"/><rect x="26" y="102" width="148" height="12" rx="6" fill="#EEF1F5"/>
+    <path d="M48 124 C54 146 70 158 90 162" stroke="#fff" stroke-width="6" fill="none" opacity=".75" stroke-linecap="round"/>`,
+  ghari: () => `<circle cx="56" cy="50" r="20" fill="#FFC83D"/><circle cx="144" cy="50" r="20" fill="#FFC83D"/><path d="M62 168 L50 186 M138 168 L150 186" stroke="#C92A2A" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="100" cy="110" r="70" fill="#FF6B5B"/><circle cx="100" cy="110" r="56" fill="#fff"/>
+    <text x="100" y="78" text-anchor="middle" font-size="22" font-weight="800" fill="#2B1B3D" ${FONT}>੧੨</text><text x="146" y="118" text-anchor="middle" font-size="20" font-weight="800" fill="#2B1B3D" ${FONT}>੩</text>
+    <text x="100" y="162" text-anchor="middle" font-size="20" font-weight="800" fill="#2B1B3D" ${FONT}>੬</text><text x="55" y="118" text-anchor="middle" font-size="20" font-weight="800" fill="#2B1B3D" ${FONT}>੯</text>
+    <path d="M100 110 V82" stroke="#2B1B3D" stroke-width="9" stroke-linecap="round"/><path d="M100 110 V68" stroke="#2B1B3D" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="110" r="7" fill="#F03E3E"/>`,
+  ghar: () => `<rect x="134" y="42" width="18" height="42" fill="#A33B2B"/><path d="M24 98 L100 36 L176 98Z" fill="#E03131"/><rect x="42" y="94" width="116" height="80" fill="#FFF4D6"/>
+    <path d="M88 174 V138 a12 12 0 0 1 24 0 V174Z" fill="#8B4A2B"/><rect x="54" y="112" width="26" height="26" rx="4" fill="#FFD43B"/><rect x="120" y="112" width="26" height="26" rx="4" fill="#FFD43B"/>
+    <path d="M100 76 c-6 -8 -18 -2 -12 6 l12 10 12 -10 c6 -8 -6 -14 -12 -6z" fill="#FF7AB6"/>`,
+  khaana: () => `<ellipse cx="100" cy="112" rx="80" ry="62" fill="#fff"/><ellipse cx="100" cy="112" rx="64" ry="48" fill="#F1F3F7"/>
+    <ellipse cx="84" cy="110" rx="40" ry="30" fill="#D9A35E"/><ellipse cx="78" cy="100" rx="40" ry="30" fill="#E8C287"/>
+    ${[[64,92],[86,104],[72,110],[96,90],[60,104]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#B07A3A" opacity=".7"/>`).join('')}
+    <ellipse cx="138" cy="128" rx="30" ry="22" fill="#C0C7D1"/><ellipse cx="138" cy="122" rx="25" ry="13" fill="#F2B53A"/>`,
+  paani: () => `<path d="M60 40 H140 L128 176 H72Z" fill="#fff" opacity=".6" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M65 92 Q83 84 100 92 Q117 100 135 92 L128 176 H72Z" fill="#4DA6FF"/><path d="M78 58 L84 160" stroke="#fff" stroke-width="7" opacity=".75" stroke-linecap="round"/>`,
+  school: () => `<path d="M28 94 L100 44 L172 94Z" fill="#C92A2A"/><rect x="40" y="92" width="120" height="84" fill="#FFE3B3"/>
+    <circle cx="100" cy="76" r="17" fill="#fff"/><text x="100" y="85" text-anchor="middle" font-size="24" font-weight="800" fill="#C92A2A" ${FONT}>ੳ</text>
+    <rect x="86" y="134" width="28" height="42" rx="4" fill="#8B4A2B"/>${[[52,104],[124,104],[52,140],[124,140]].map(p => `<rect x="${p[0]}" y="${p[1]}" width="24" height="22" rx="3" fill="#6FB7FF"/>`).join('')}`
+};
+function tileSVG(k){
+  const id = 'tb' + (uid++), c = TILE_BG[k] || ['#fff', '#ddd'];
+  return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient><clipPath id="${id}c"><rect x="6" y="6" width="188" height="188" rx="44"/></clipPath></defs>
+    <rect x="6" y="6" width="188" height="188" rx="44" fill="url(#${id})"/><g clip-path="url(#${id}c)">${ART[k]()}</g><rect x="6" y="6" width="188" height="188" rx="44" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="5"/></svg>`;
+}
+const tileBtn = (k, size, extra = '') => `<button class="pic" data-k="${k}" style="--s:${size}px" aria-label="${WORDS[k] ? WORDS[k].en : k}" ${extra}>${tileSVG(k)}</button>`;
+
+// The big Gurdwara at night, with a Nishan Sahib. Deepmala lights switch on when it is tapped.
+function gurdwaraScene(){
+  const g1 = 'gg' + (uid++), g2 = 'gd' + (uid++);
+  const bez = (p0, p1, p2, p3, t) => { const u = 1 - t; return u*u*u*p0 + 3*u*u*t*p1 + 3*u*t*t*p2 + t*t*t*p3; };
+  const pts = [];
+  for (let x = 196; x <= 704; x += 21) pts.push([x, 300]);
+  for (let x = 300; x <= 600; x += 20) pts.push([x, 204]);
+  const cx = 450, by = 196, w = 186, h = 150;
+  for (let i = 1; i < 9; i++){ const t = i / 9;
+    const lx = bez(cx - w / 2, cx - w / 2 - w * .18, cx - w * .12, cx, t), ly = bez(by, by - h * .45, by - h * .72, by - h, t);
+    pts.push([lx, ly], [2 * cx - lx, ly]); }
+  const bulbs = pts.map(p => `<circle class="bulb" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.6" fill="#FFE27A" style="--d:-${(Math.random() * 1.3).toFixed(2)}s"/>`).join('');
+  const chh = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-22" y="-34" width="7" height="34" fill="#F7F3EA"/><rect x="15" y="-34" width="7" height="34" fill="#F7F3EA"/><rect x="-28" y="-44" width="56" height="11" rx="3" fill="#E0A800"/><path d="${dome(0, -42, 44, 40)}" fill="url(#${g2})"/><circle cx="0" cy="-86" r="4.5" fill="#FFD43B"/></g>`;
+  const arch = (x, wd, top) => `<path class="arch" d="M${x} 490 V${top + wd / 2} a${wd / 2} ${wd / 2} 0 0 1 ${wd} 0 V490Z" stroke="#E0A800" stroke-width="4"/>`;
+  const uarch = x => `<path class="arch" d="M${x} 296 V262 a15 15 0 0 1 30 0 V296Z" stroke="#E0A800" stroke-width="3"/>`;
+  return `<svg viewBox="0 0 760 560" aria-hidden="true"><defs>
+      <radialGradient id="${g1}"><stop offset="0" stop-color="#FFD36B" stop-opacity=".5"/><stop offset="1" stop-color="#FFD36B" stop-opacity="0"/></radialGradient>
+      <linearGradient id="${g2}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFEBA8"/><stop offset=".55" stop-color="#FFC83D"/><stop offset="1" stop-color="#D99A00"/></linearGradient></defs>
+    <ellipse class="gglow" cx="450" cy="300" rx="400" ry="300" fill="url(#${g1})"/>
+    <ellipse cx="410" cy="548" rx="420" ry="34" fill="#16225A"/>
+    <rect x="120" y="524" width="640" height="24" rx="8" fill="#D9D2C2"/>
+    <g id="gbuild">
+      <rect x="190" y="320" width="520" height="172" fill="#F7F3EA"/>
+      <rect x="180" y="304" width="540" height="20" rx="4" fill="#E0A800"/>
+      ${arch(228, 50, 390)}${arch(304, 50, 390)}${arch(546, 50, 390)}${arch(622, 50, 390)}
+      <path class="arch" d="M405 490 V428 a45 45 0 0 1 90 0 V490Z" stroke="#E0A800" stroke-width="5"/>
+      <rect x="186" y="488" width="528" height="14" fill="#E0A800"/>
+      <rect x="300" y="222" width="300" height="84" fill="#F7F3EA"/>
+      ${uarch(320)}${uarch(368)}${uarch(502)}${uarch(550)}
+      <text x="450" y="292" text-anchor="middle" font-size="50" font-weight="800" fill="#E0A800" ${FONT}>ੴ</text>
+      <rect x="292" y="206" width="316" height="18" rx="4" fill="#E0A800"/>
+      <rect x="356" y="190" width="188" height="18" rx="6" fill="#E0A800"/>
+      <path d="${dome(cx, by, w, h)}" fill="url(#${g2})"/>
+      <path d="M${cx - 40} ${by - 20} C${cx - 52} ${by - 70} ${cx - 30} ${by - 110} ${cx - 8} ${by - 130}" stroke="#fff" stroke-width="7" fill="none" opacity=".45" stroke-linecap="round"/>
+      <rect x="447" y="14" width="6" height="34" fill="#E0A800"/><circle cx="450" cy="46" r="9" fill="#FFD43B"/><circle cx="450" cy="14" r="6" fill="#FFD43B"/>
+      ${chh(222, 304, 1)}${chh(678, 304, 1)}${chh(314, 206, .8)}${chh(586, 206, .8)}
+      <rect x="392" y="502" width="116" height="11" fill="#fff"/><rect x="378" y="512" width="144" height="12" fill="#ECE6D8"/>
+      ${bulbs}
+    </g>
+    <g id="nishan">
+      <rect x="56" y="502" width="76" height="24" rx="5" fill="#F7F3EA"/><rect x="68" y="484" width="52" height="20" rx="4" fill="#ECE6D8"/>
+      <rect x="88" y="96" width="12" height="390" fill="#FF9933"/>
+      ${khanda(94, 64, .48, '#E0A800')}
+      <g class="flag" id="flag"><path d="M100 104 Q170 98 238 134 Q170 164 100 170Z" fill="#FF9933"/><path d="M100 150 Q170 152 222 140 Q170 164 100 170Z" fill="#E07B00" opacity=".5"/>${khanda(150, 136, .34, '#1B2A6B')}</g>
+    </g></svg>`;
+}
+
+// A city skyline for the fireworks slide (the same every time)
+function skylineSVG(){
+  let s = '', x = -10, seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  while (x < 1610){
+    const w = 70 + rnd() * 110 | 0, h = 80 + rnd() * 200 | 0, top = 340 - h;
+    s += `<rect x="${x}" y="${top}" width="${w}" height="${h}" fill="${rnd() < .5 ? '#0B1233' : '#0F1A47'}"/>`;
+    for (let yy = top + 16; yy < 320; yy += 26) for (let xx = x + 12; xx < x + w - 14; xx += 22) if (rnd() < .3) s += `<rect x="${xx}" y="${yy}" width="9" height="12" fill="#FFD66B" opacity="${(.45 + rnd() * .5).toFixed(2)}"/>`;
+    x += w + 4;
+  }
+  return `<svg class="skyline" viewBox="0 0 1600 340" preserveAspectRatio="none" aria-hidden="true">${s}<rect x="0" y="318" width="1600" height="22" fill="#070C26"/></svg>`;
+}
+const balloonSVG = col => `<svg viewBox="0 0 130 200" aria-hidden="true"><path d="M65 140 Q55 165 68 182 Q78 194 64 210" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/><ellipse cx="65" cy="72" rx="58" ry="68" fill="${col}"/><path d="M57 146 L65 136 L73 146Z" fill="${col}"/><ellipse cx="44" cy="44" rx="12" ry="20" fill="#fff" opacity=".35" transform="rotate(-24 44 44)"/></svg>`;
+
+const ICON = {
+  speaker:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/></svg>`,
+  mute:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="#fff"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>`,
+  sound:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/></svg>`,
+  play:`<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>`,
+  again:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5V9h4.5"/></svg>`,
+  hand:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5"/><path d="M14 10.5V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11V9a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7h-1a6.5 6.5 0 0 1-5.4-2.9L3.9 14a1.5 1.5 0 0 1 2.5-1.7L8 14.5"/></svg>`,
+  kids:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 15.5a4.5 4.5 0 0 1 8 3"/></svg>`,
+  star:`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z" fill="#FFC83D" stroke="#C98F00" stroke-width="1.2" stroke-linejoin="round"/></svg>`
+};
+
+/* =====================================================================
+   6. EFFECTS: starfield, fireworks, confetti, flying stars
+   ===================================================================== */
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const starsCv = document.getElementById('stars'), fwCv = document.getElementById('fw'), fxCv = document.getElementById('fx');
+let skyStars = [], shoot = null, parts = [], fxRunning = false;
+function sizeCanvases(){
+  const r = devicePixelRatio || 1;
+  [starsCv, fwCv, fxCv].forEach(c => { c.width = innerWidth * r; c.height = innerHeight * r; c.getContext('2d').setTransform(r, 0, 0, r, 0, 0); });
+  skyStars = Array.from({length: Math.round(innerWidth * innerHeight / 5200)}, () => ({x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 1.6 + .3, p: Math.random() * 6.28, s: Math.random() * 1.5 + .4}));
+}
+function drawSky(t){
+  const g = starsCv.getContext('2d');
+  g.clearRect(0, 0, innerWidth, innerHeight);
+  for (const s of skyStars){
+    const a = reduced ? .7 : .35 + .65 * Math.abs(Math.sin(s.p + t / 1000 * s.s));
+    g.globalAlpha = a; g.fillStyle = '#fff'; g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.283); g.fill();
+  }
+  if (!reduced){
+    if (!shoot && Math.random() < .003) shoot = {x: Math.random() * innerWidth * .7, y: Math.random() * innerHeight * .4, life: 0};
+    if (shoot){
+      shoot.life += 1; const L = shoot.life, x = shoot.x + L * 14, y = shoot.y + L * 6;
+      const grd = g.createLinearGradient(x - 120, y - 52, x, y); grd.addColorStop(0, 'rgba(255,255,255,0)'); grd.addColorStop(1, 'rgba(255,255,255,.9)');
+      g.globalAlpha = Math.max(0, 1 - L / 45); g.strokeStyle = grd; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x - 120, y - 52); g.lineTo(x, y); g.stroke();
+      if (L > 45) shoot = null;
+    }
+  }
+  g.globalAlpha = 1;
+  requestAnimationFrame(drawSky);
+}
+
+/* fireworks: a rocket climbs from the bottom of the screen to (x, y), then bursts */
+let rockets = [], sparks = [], flashes = [], fwRunning = false;
+function firework(x, y, col, opts = {}){
+  const sx = x + (Math.random() - .5) * 120;
+  rockets.push({sx, sy: innerHeight + 10, x: sx, y: innerHeight + 10, tx: x, ty: y, t: 0, dur: (reduced ? 20 : 40) + Math.random() * 14 | 0, col: col || pick(COLS).hex, type: opts.type, cb: opts.onBurst, trail: []});
+  if (!opts.quiet) SFX.launch();
+  if (!fwRunning){ fwRunning = true; requestAnimationFrame(drawFw); }
+}
+function explode(r){
+  const k = Math.max(.55, Math.min(innerWidth, innerHeight) / 900), type = r.type || pick(['peony', 'peony', 'ring', 'willow']);
+  const n = reduced ? 30 : (type === 'ring' ? 64 : 96), base = (type === 'willow' ? 5 : 6.4) * k * (.9 + Math.random() * .3);
+  for (let i = 0; i < n; i++){
+    const a = type === 'ring' ? i / n * 6.283 : Math.random() * 6.283, sp = type === 'ring' ? base : base * (.3 + .7 * Math.sqrt(Math.random()));
+    sparks.push({x: r.tx, y: r.ty, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0, max: type === 'willow' ? 85 + Math.random() * 30 : 52 + Math.random() * 26,
+      col: type === 'willow' ? '#FFD36B' : (Math.random() < .14 ? '#FFFFFF' : r.col), g: (type === 'willow' ? .07 : .05) * k, drag: type === 'willow' ? .975 : .955, glitter: Math.random() < .3});
+  }
+  flashes.push({x: r.tx, y: r.ty, life: 0, col: r.col, k});
+  SFX.bang(); if (type !== 'ring') SFX.crackle();
+  if (r.cb) r.cb(r.tx, r.ty);
+}
+function drawFw(){
+  const g = fwCv.getContext('2d');
+  g.clearRect(0, 0, innerWidth, innerHeight);
+  g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+  rockets = rockets.filter(r => {
+    r.t++; const p = Math.min(1, r.t / r.dur), e = 1 - (1 - p) * (1 - p);
+    r.x = r.sx + (r.tx - r.sx) * e; r.y = r.sy + (r.ty - r.sy) * e;
+    r.trail.push([r.x, r.y]); if (r.trail.length > 12) r.trail.shift();
+    for (let i = 1; i < r.trail.length; i++){ g.globalAlpha = i / r.trail.length * .8; g.strokeStyle = '#FFE9B0'; g.lineWidth = 3; g.beginPath(); g.moveTo(r.trail[i - 1][0], r.trail[i - 1][1]); g.lineTo(r.trail[i][0], r.trail[i][1]); g.stroke(); }
+    g.globalAlpha = 1; g.fillStyle = '#fff'; g.beginPath(); g.arc(r.x, r.y, 3.2, 0, 6.283); g.fill();
+    if (p >= 1){ explode(r); return false; }
+    return true;
+  });
+  flashes = flashes.filter(f => {
+    f.life++; const a = Math.max(0, .55 - f.life / 14), R = 140 * f.k;
+    const grd = g.createRadialGradient(f.x, f.y, 0, f.x, f.y, R); grd.addColorStop(0, f.col); grd.addColorStop(1, 'rgba(0,0,0,0)');
+    g.globalAlpha = a; g.fillStyle = grd; g.beginPath(); g.arc(f.x, f.y, R, 0, 6.283); g.fill();
+    return f.life < 14;
+  });
+  sparks = sparks.filter(s => {
+    s.life++; s.vx *= s.drag; s.vy = s.vy * s.drag + s.g; s.x += s.vx; s.y += s.vy;
+    let a = Math.max(0, 1 - s.life / s.max); if (s.glitter && Math.random() < .35) a *= .25;
+    g.globalAlpha = a; g.strokeStyle = s.col; g.lineWidth = 2.8;
+    g.beginPath(); g.moveTo(s.x - s.vx * 2.6, s.y - s.vy * 2.6); g.lineTo(s.x, s.y); g.stroke();
+    return s.life < s.max;
+  });
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  if (rockets.length || sparks.length || flashes.length) requestAnimationFrame(drawFw);
+  else { fwRunning = false; g.clearRect(0, 0, innerWidth, innerHeight); }
+}
+// A few fireworks at random places in the top half of the screen
+function volley(c, n, gap = 380){
+  for (let i = 0; i < n; i++) c.later(() => firework(innerWidth * (.12 + Math.random() * .76), innerHeight * (.12 + Math.random() * .3), null, {quiet: i % 2 === 1}), i * gap);
+}
+
+const CONF = ['#FFC83D', '#FF7AB6', '#4BE08A', '#6FB7FF', '#FF6B5B', '#FFFFFF', '#B79CFF'];
+function burst(x, y, n = 70, colors = CONF){
+  if (reduced) n = Math.min(n, 20);
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * 6.283, sp = 4 + Math.random() * 9;
+    parts.push({x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4, g: .32, life: 0, max: 60 + Math.random() * 50, c: pick(colors), w: 6 + Math.random() * 8, h: 4 + Math.random() * 6, rot: Math.random() * 6, vr: (Math.random() - .5) * .4, star: Math.random() < .25});
+  }
+  if (!fxRunning){ fxRunning = true; requestAnimationFrame(drawFx); }
+}
+function burstAt(elm, n){ const r = elm.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, n); }
+function starPath(g, r){ g.beginPath(); for (let i = 0; i < 10; i++){ const rr = i % 2 ? r * .45 : r, a = i * Math.PI / 5 - Math.PI / 2; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); }
+function drawFx(){
+  const g = fxCv.getContext('2d');
+  g.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life < p.max);
+  for (const p of parts){
+    p.life++; p.vy += p.g; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    g.save(); g.globalAlpha = Math.max(0, 1 - p.life / p.max); g.translate(p.x, p.y); g.rotate(p.rot); g.fillStyle = p.c;
+    if (p.star){ starPath(g, p.w * .8); g.fill(); } else g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    g.restore();
+  }
+  if (parts.length) requestAnimationFrame(drawFx); else { fxRunning = false; g.clearRect(0, 0, innerWidth, innerHeight); }
+}
+const starcount = document.getElementById('starcount'), starnum = document.getElementById('starnum');
+function showStars(){ starnum.textContent = stars; }
+function award(fromEl, n = 1){
+  const r = fromEl.getBoundingClientRect(), t = starcount.getBoundingClientRect();
+  for (let i = 0; i < n; i++){
+    setTimeout(() => {
+      const s = document.createElement('div'); s.className = 'flystar'; s.innerHTML = ICON.star;
+      s.style.left = (r.left + r.width / 2 - 30) + 'px'; s.style.top = (r.top + r.height / 2 - 30) + 'px'; s.style.transform = 'scale(1.6)';
+      document.body.appendChild(s);
+      requestAnimationFrame(() => requestAnimationFrame(() => { s.style.left = (t.left + 10) + 'px'; s.style.top = (t.top) + 'px'; s.style.transform = 'scale(.7) rotate(360deg)'; }));
+      setTimeout(() => { s.remove(); stars++; store.set('gnps-ny-stars', stars); showStars(); starcount.classList.remove('pulse'); void starcount.offsetWidth; starcount.classList.add('pulse'); SFX.twinkle(); }, 950);
+    }, i * 250);
+  }
+}
+function replay(elm, cls){ elm.classList.remove(cls); void elm.offsetWidth; elm.classList.add(cls); }
+function flyClone(fromEl, toEl, ms = 700){
+  return new Promise(res => {
+    const a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+    const c = document.createElement('div'); c.className = 'flyer'; c.innerHTML = fromEl.querySelector('svg').outerHTML;
+    c.firstElementChild.style.cssText = 'width:100%;height:100%;overflow:visible';
+    Object.assign(c.style, {left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px'});
+    document.body.appendChild(c);
+    requestAnimationFrame(() => requestAnimationFrame(() => Object.assign(c.style, {left: b.left + 'px', top: b.top + 'px', width: b.width + 'px', height: b.height + 'px', opacity: .2})));
+    setTimeout(() => { c.remove(); res(); }, ms + 20);
+  });
+}
+
+/* =====================================================================
+   7. SLIDES
+   ===================================================================== */
+function makeCtx(){
+  const timers = new Set();
+  const c = {
+    alive: true, raf: 0,
+    later(fn, ms){ const t = setTimeout(() => { timers.delete(t); if (c.alive) fn(); }, ms); timers.add(t); return t; },
+    wait(ms){ return new Promise(r => c.later(r, ms)); },
+    every(fn, ms){ const t = setInterval(() => { if (c.alive) fn(); }, ms); timers.add(t); return t; },
+    kill(){ c.alive = false; timers.forEach(t => { clearTimeout(t); clearInterval(t); }); cancelAnimationFrame(c.raf); }
+  };
+  return c;
+}
+const $ = (s, r) => r.querySelector(s), $$ = (s, r) => Array.from(r.querySelectorAll(s));
+function tap(el, item, n = 18){ replay(el, 'boing'); SFX.pop(); Voice.say(item); burstAt(el, n); }
+function bubble(root, cls, item, style = ''){
+  const old = $('.bub.' + cls, root); if (old) old.remove();
+  const b = document.createElement('div'); b.className = 'bub ' + cls; if (style) b.style.cssText = style;
+  b.innerHTML = `${item.pa}<span class="en">${item.en}</span>`;
+  root.appendChild(b); return b;
+}
+function sylHTML(g){ return g.words.map((w, i) => `<span class="wd">${w.map(s => `<span class="sy">${s}</span>`).join('')}${i === g.words.length - 1 ? '!' : ''}</span>`).join(''); }
+
+/* ---- 1. Title: Happy New Year, and the year card turns over ---- */
+function sTitle(root, c){
+  const g = GREET(), Y = years(), words = g.pa.replace('!', '').split(' ');
+  root.innerHTML = `
+    <div class="t-left">
+      <div class="t-chip pop-in" style="--d:.1s">ਆਓ ਮਨਾਈਏ! <span class="en">Let's celebrate!</span></div>
+      <h1 class="mega${words.length > 3 ? ' long' : ''}">${words.map((w, i) => `<span class="w drop-in" style="--d:${.2 + i * .25}s">${w}${i === words.length - 1 ? '!' : ''}</span>`).join('')}</h1>
+      <p class="t-sub en pop-in" style="--d:1s">${g.en}</p>
+      <button class="pill gold cta pop-in" style="--d:1.2s" id="go">ਚੱਲੋ! <span class="en">Let's go</span></button>
+    </div>
+    <div class="t-right">
+      ${flipHTML(Y, 430, 'flip')}
+      <div class="ycap pop-in" style="--d:.6s"><span class="o">${yr(Y.old)}</span>${ARROW}<span class="n">${yr(Y.new)}</span></div>
+      <div class="hint en">Tap the year to turn it over</div>
+    </div>`;
+  const flip = $('#flip', root);
+  const turn = toNew => {
+    flip.classList.toggle('on', toNew); SFX.whoosh();
+    c.later(() => { Voice.say(YEAR(toNew ? Y.new : Y.old)); if (toNew){ burstAt(flip, 60); volley(c, 3); } }, 600);
+  };
+  flip.addEventListener('click', () => turn(!flip.classList.contains('on')));
+  $$('.mega .w', root).forEach(w => w.addEventListener('click', () => { replay(w, 'boing'); Voice.say(g); }));
+  c.later(() => turn(true), 1900);
+  $('#go', root).addEventListener('click', () => { SFX.whoosh(); c.later(() => go(cur + 1), 300); });
+}
+
+/* ---- 2. Goodbye old year, welcome new year ---- */
+function sYear(root, c){
+  const Y = years();
+  root.innerHTML = `
+    <div class="head"><div class="pa" style="font-size:64px">ਪੁਰਾਣਾ ਸਾਲ ਜਾਂਦਾ ਹੈ, ਨਵਾਂ ਸਾਲ ਆਉਂਦਾ ਹੈ!</div><div class="en">The old year goes and the new year comes!</div></div>
+    <div class="ycol" style="left:150px" id="colOld">
+      <button class="ycard" id="oldc" aria-label="${Y.old}">${yearSVG(Y.old, 'old')}</button>
+      <button class="ylab" id="oldl">ਪੁਰਾਣਾ ਸਾਲ<span class="en">Old year</span></button>
+      <div class="ydate">${DATES.old.pa}<span class="en">${DATES.old.en} ${Y.old}</span></div>
+    </div>
+    <div class="ymid">${ARROW.replace('viewBox="0 0 64 40"', 'viewBox="0 0 64 40" style="width:200px;height:110px"')}
+      <button class="pill gold" id="step">ਅਲਵਿਦਾ! <span class="en">Goodbye</span></button></div>
+    <div class="ycol" style="left:1010px" id="colNew">
+      <div class="qcard" id="newq">?</div>
+      <button class="ylab" id="newl" style="visibility:hidden">ਨਵਾਂ ਸਾਲ<span class="en">New year</span></button>
+      <div class="ydate" id="newd" style="visibility:hidden">${DATES.new.pa}<span class="en">${DATES.new.en} ${Y.new}</span></div>
+    </div>
+    <div class="chip-row" style="top:722px">
+      <button class="wchip" data-k="saal">ਸਾਲ <span class="en">= year</span></button>
+      <button class="wchip" data-k="puraana">ਪੁਰਾਣਾ <span class="en">= old</span></button>
+      <button class="wchip" data-k="navaan">ਨਵਾਂ <span class="en">= new</span></button>
+    </div>`;
+  const colOld = $('#colOld', root), colNew = $('#colNew', root), step = $('#step', root);
+  let state = 0;
+  $('#oldc', root).addEventListener('click', e => tap(e.currentTarget, YEAR(Y.old)));
+  $('#oldl', root).addEventListener('click', e => tap(e.currentTarget, W('oldyear'), 8));
+  $('#newl', root).addEventListener('click', e => tap(e.currentTarget, W('newyear'), 8));
+  $$('.wchip', root).forEach(b => b.addEventListener('click', () => tap(b, W(b.dataset.k), 10)));
+  step.addEventListener('click', async () => {
+    if (state === 0){
+      state = 1; step.disabled = true;
+      const card = $('#oldc', root); replay(card, 'wiggle'); SFX.boing();
+      bubble(colOld, 'b1', W('alvida'), 'right:-70px;top:-44px;--tail:30%');
+      await Voice.say(W('alvida'));
+      if (!c.alive) return;
+      colOld.classList.add('bye');
+      step.innerHTML = `ਜੀ ਆਇਆਂ ਨੂੰ! <span class="en">Welcome</span>`; step.disabled = false;
+    } else if (state === 1){
+      state = 2; step.disabled = true;
+      const q = $('#newq', root), b = document.createElement('button');
+      b.className = 'ycard drop-in'; b.id = 'newc'; b.setAttribute('aria-label', Y.new); b.innerHTML = yearSVG(Y.new, 'new');
+      q.replaceWith(b); SFX.whoosh();
+      b.addEventListener('click', () => tap(b, YEAR(Y.new)));
+      c.later(() => {
+        $('#newl', root).style.visibility = ''; $('#newd', root).style.visibility = '';
+        $('#newl', root).classList.add('pop-in'); $('#newd', root).classList.add('pop-in');
+        bubble(colNew, 'b2', W('welcome'), 'left:-80px;top:-44px;--tail:70%');
+        SFX.fanfare(); burstAt(b, 90); volley(c, 4); award(b, 1);
+        Voice.say(W('welcome')).then(() => { if (c.alive) c.later(() => Voice.say(YEAR(Y.new)), 250); });
+        step.innerHTML = `${ICON.again}ਦੁਬਾਰਾ <span class="en">Again</span>`; step.disabled = false;
+      }, 750);
+    } else render(cur, 0);
+  });
+}
+
+/* ---- 3. Saying Happy New Year ---- */
+function sGreet(root, c){
+  const g = GREET(), reply = W('reply');
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਆਓ ਕਹੀਏ!</div><div class="en">How do we say Happy New Year? Tap the children!</div></div>
+    <button class="kid a" id="ka" aria-label="The boy says ${g.en}"><span class="fl">${personSVG('bhra', {cloth:'#FF9933', shirt:'#4C6EF5'})}</span></button>
+    <button class="kid b" id="kb" aria-label="The girl says You too"><span class="fl">${personSVG('bhain', {cloth:'#FF7AB6', shirt:'#FCC419', skin:'#B9784F', skinD:'#9A6340'})}</span></button>
+    <div class="phrase"><button class="bigw" id="bw" aria-label="${g.en}">${sylHTML(g)}</button><div class="tr">${g.tr}</div><div class="en">${g.en}</div></div>
+    <div class="g-actions">
+      <button class="pill gold" id="listen">${ICON.speaker}ਸੁਣੋ <span class="en">Listen</span></button>
+      <button class="pill" id="clap"><span class="clap-hands">👏</span>ਤਾੜੀ ਮਾਰੋ <span class="en">Clap it</span></button>
+      <button class="pill" id="all">${ICON.kids}ਸਾਰੇ ਮਿਲ ਕੇ! <span class="en">All together</span></button>
+    </div>`;
+  const ka = $('#ka', root), kb = $('#kb', root), bw = $('#bw', root);
+  let talk = 0, awarded = false;
+  const sayA = async () => {
+    const tk = ++talk; replay(ka, 'boing'); SFX.pop();
+    const old = $('.bub.kb', root); if (old) old.remove();
+    bubble(root, 'ka', g, '--tail:30%'); replay(bw, 'shine');
+    await Voice.say(g); if (!c.alive || tk !== talk) return;
+    await c.wait(350); if (tk !== talk) return;
+    sayB(tk);
+  };
+  const sayB = async tk0 => {
+    const tk = tk0 || ++talk; replay(kb, 'boing'); SFX.pop();
+    bubble(root, 'kb', reply, '--tail:70%'); burstAt(kb, 20);
+    await Voice.say(reply);
+  };
+  ka.addEventListener('click', sayA);
+  kb.addEventListener('click', () => sayB());
+  bw.addEventListener('click', () => { replay(bw, 'shine'); SFX.pop(); Voice.say(g); });
+  $('#listen', root).addEventListener('click', () => { replay(bw, 'shine'); Voice.say(g); });
+  let clapping = false;
+  $('#clap', root).addEventListener('click', async e => {
+    if (clapping) return; clapping = true;
+    const btn = e.currentTarget, sy = $$('.sy', bw);
+    for (const s of sy){
+      s.classList.add('lit'); btn.classList.remove('clapping'); void btn.offsetWidth; btn.classList.add('clapping'); SFX.clap();
+      await c.wait(560); s.classList.remove('lit');
+    }
+    await c.wait(250); replay(bw, 'shine'); Voice.say(g); clapping = false;
+  });
+  // All together: ੩ ੨ ੧ then the whole class shouts it
+  let shouting = false;
+  $('#all', root).addEventListener('click', async () => {
+    if (shouting) return; shouting = true; Voice.stop();
+    const b = document.createElement('div'); b.className = 'banner'; root.appendChild(b);
+    for (const n of [3, 2, 1]){
+      b.innerHTML = `<div class="shout">${gn(n)}</div>`; replay(b, 'boing'); SFX.drum();
+      await c.wait(850); if (!c.alive) return;
+    }
+    b.innerHTML = `<div class="big">${g.pa}</div><div class="en">Everyone shout: ${g.en}</div>`;
+    SFX.fanfare(); burst(innerWidth / 2, innerHeight / 2, 160); volley(c, 4, 300);
+    if (!awarded){ awarded = true; award(b, 1); }
+    b.addEventListener('click', () => b.remove());
+    c.later(() => { b.remove(); shouting = false; }, 3600);
+  });
+}
+
+/* ---- 4. Thanking Vaheguru ---- */
+function sThanks(root, c){
+  const th = THANK(), ITEMS = ['parivaar', 'dost', 'ghar', 'khaana', 'paani', 'school'];
+  const POS = [[210, 232], [440, 400], [210, 580], [1390, 232], [1160, 400], [1390, 580]];
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਵਾਹਿਗੁਰੂ ਜੀ ਦਾ ਸ਼ੁਕਰ ਕਰੀਏ</div><div class="en">Let's thank Vaheguru ji for this year. Tap the things we are thankful for!</div></div>
+    ${ITEMS.map((k, i) => `<div class="th-item pop-in" style="left:${POS[i][0]}px;top:${POS[i][1]}px;--d:${i * .1}s" data-i="${i}">
+      <button class="pic" style="--s:128px;--bd:-${(i * .5).toFixed(1)}s" aria-label="${WORDS[k].en}"><span class="fl">${tileSVG(k)}</span></button>
+      <div class="label">${WORDS[k].pa}<span class="en">${WORDS[k].en}</span></div></div>`).join('')}
+    <div class="th-c" id="thc"><div class="th-glow"></div><div class="th-ring"></div><button class="pic" id="hands" aria-label="${th.en}">${tileSVG('ardas')}</button></div>
+    <div class="th-phrase" id="thp"><div class="pa">${th.pa}</div><div class="en">${th.en}</div></div>`;
+  const thc = $('#thc', root), hands = $('#hands', root), thp = $('#thp', root);
+  let n = 0;
+  const setP = () => thc.style.setProperty('--p', n / ITEMS.length);
+  hands.addEventListener('click', () => { tap(hands, th, 30); replay(thp, 'boing'); thp.classList.add('on'); });
+  thp.addEventListener('click', () => { replay(thp, 'boing'); Voice.say(th); });
+  $$('.th-item', root).forEach(it => {
+    const i = +it.dataset.i, k = ITEMS[i], btn = $('button', it);
+    btn.addEventListener('click', async () => {
+      if (it.classList.contains('done')){ tap(btn, W(k)); return; }
+      it.classList.add('done'); SFX.whoosh(); Voice.say(W(k));
+      const t = document.createElement('span'); t.className = 'tick'; t.textContent = '✓'; it.appendChild(t);
+      await flyClone(btn, hands, 700); if (!c.alive) return;
+      n++; setP(); replay(hands, 'boing'); SFX.ding(); burstAt(hands, 24);
+      if (n === ITEMS.length){
+        c.later(() => {
+          thp.classList.add('on'); replay(thp, 'boing'); SFX.fanfare(); burstAt(thp, 100); award(thc, 1);
+          Voice.say(th);
+        }, 500);
+      }
+    });
+  });
+}
+
+/* ---- 5. How do we celebrate? (with a show of hands) ---- */
+function sHow(root, c){
+  const CARDS = [{t:'gurdwara', w:'gurdwara', s:'how1', x:330}, {t:'aatish', w:'aatish', s:'how2', x:800}, {t:'parivaar', w:'parivaar', s:'how3', x:1270}];
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਨਵਾਂ ਸਾਲ ਕਿਵੇਂ ਮਨਾਉਂਦੇ ਹਾਂ?</div><div class="en">How do we celebrate the New Year? Hands up!</div></div>
+    ${CARDS.map((cd, i) => `<div class="hcard pop-in" style="left:${cd.x}px;--d:${i * .15}s" data-i="${i}">
+      ${tileBtn(cd.t, 226)}
+      <button class="hw">${WORDS[cd.w].pa}</button>
+      <button class="hs">${WORDS[cd.s].pa}<span class="en">${WORDS[cd.s].en}</span></button>
+      <div class="vote"><button class="vbtn" aria-label="Add a hand">${ICON.hand}+</button><span class="vn">${gn(0)}</span></div></div>`).join('')}
+    <button class="pill sm" id="again" style="position:absolute;right:60px;top:120px">${ICON.again}<span class="en">Reset hands</span></button>`;
+  const votes = [0, 0, 0], cards = $$('.hcard', root);
+  cards.forEach((card, i) => {
+    const cd = CARDS[i];
+    $('.pic', card).addEventListener('click', e => tap(e.currentTarget, W(cd.s), 30));
+    $('.hw', card).addEventListener('click', e => tap(e.currentTarget, W(cd.w), 10));
+    $('.hs', card).addEventListener('click', e => tap(e.currentTarget, W(cd.s), 10));
+    $('.vbtn', card).addEventListener('click', e => {
+      votes[i]++; const vn = $('.vn', card); vn.textContent = gn(votes[i]); replay(vn, 'bump'); SFX.pop(); burstAt(e.currentTarget, 10);
+      const max = Math.max(...votes); cards.forEach((k, j) => k.classList.toggle('top', votes[j] === max && max > 0));
+    });
+  });
+  $('#again', root).addEventListener('click', () => render(cur, 0));
+}
+
+/* ---- 6. At the Gurdwara with Guru ji and the Sangat ---- */
+function sGurdwara(root, c){
+  const ITEMS = [
+    {k:'sangat',  en:'Everyone together'},
+    {k:'kirtan',  en:'Singing Gurbani'},
+    {k:'ardas',   en:'Our prayer to Vaheguru ji'},
+    {k:'parshad', en:'A sweet gift from Guru ji'}
+  ];
+  const POS = [[860, 252], [1210, 252], [860, 524], [1210, 524]];
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਗੁਰੂ ਅਤੇ ਸੰਗਤ ਨਾਲ</div><div class="en">We start the new year at the Gurdwara, with Guru ji and the Sangat</div></div>
+    <div class="gscene" id="gs">${gurdwaraScene()}</div>
+    ${ITEMS.map((it, i) => `<button class="gcard pop-in" style="left:${POS[i][0]}px;top:${POS[i][1]}px;--d:${.3 + i * .12}s" data-i="${i}">
+      <span class="pic" style="--s:128px">${tileSVG(it.k)}</span><b>${WORDS[it.k].pa}</b><span class="en">${it.en}</span></button>`).join('')}`;
+  const gs = $('#gs', root), flag = $('#flag', root);
+  const seen = new Set();
+  $('#gbuild', root).addEventListener('click', () => {
+    gs.classList.add('lit'); replay(gs, 'boing'); SFX.twinkle(); Voice.say(W('gurdwara'));
+    const r = gs.getBoundingClientRect(); burst(r.left + r.width * .58, r.top + r.height * .3, 40, ['#FFE27A', '#FFC83D', '#FFFFFF']);
+  });
+  $('#nishan', root).addEventListener('click', () => {
+    flag.classList.add('fast'); c.later(() => flag.classList.remove('fast'), 2400); SFX.whoosh(); Voice.say(W('nishan'));
+  });
+  c.later(() => { gs.classList.add('lit'); SFX.twinkle(); }, 900);
+  $$('.gcard', root).forEach(card => card.addEventListener('click', () => {
+    const it = ITEMS[+card.dataset.i];
+    replay($('.pic', card), 'boing'); SFX.pop(); Voice.say(W(it.k)); burstAt(card, 16);
+    card.classList.add('seen'); seen.add(it.k);
+    if (seen.size === ITEMS.length && !gs.dataset.done){
+      gs.dataset.done = '1';
+      c.later(() => { SFX.fanfare(); award(gs, 1); const r = gs.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .4, 120); }, 900);
+    }
+  }));
+}
+
+/* ---- 7. Fireworks: tap the sky, learn the colours ---- */
+function sFireworks(root, c){
+  root.innerHTML = `
+    ${skylineSVG()}
+    <div class="head"><div class="pa">ਆਤਿਸ਼ਬਾਜ਼ੀ!</div><div class="en">Tap the sky to make fireworks! What colour is it?</div></div>
+    <div class="fw-safe">ਦੂਰੋਂ ਦੇਖੋ! <span class="en">Always watch fireworks from far away, with a grown-up.</span></div>
+    <button class="pill gold fw-show" id="show">ਵੱਡਾ ਸ਼ੋਅ! <span class="en">Big show</span></button>
+    <div class="palette" id="pal">
+      <button class="sw on" data-c="all" style="--c:conic-gradient(#FF4D4D,#FFE14D,#4BE08A,#4DA6FF,#B57BFF,#FF7AC8,#FF4D4D)" aria-label="All colours"><i></i><span>ਸਾਰੇ</span></button>
+      ${COLS.map(col => `<button class="sw" data-c="${col.k}" style="--c:${col.hex}" aria-label="${col.en}"><i></i><span>${col.pa}</span></button>`).join('')}
+    </div>`;
+  let sel = 'all', last = null, shows = 0;
+  const seenCols = new Set();
+  $$('.sw', root).forEach(b => b.addEventListener('click', () => {
+    sel = b.dataset.c; $$('.sw', root).forEach(x => x.classList.toggle('on', x === b)); SFX.pop();
+    if (sel !== 'all') Voice.say(W(sel));
+  }));
+  const wordAt = (x, y, col) => {
+    const r = stage.getBoundingClientRect(), sc = r.width / 1600;
+    const d = document.createElement('div'); d.className = 'fw-word'; d.style.left = ((x - r.left) / sc) + 'px'; d.style.top = ((y - r.top) / sc) + 'px'; d.style.color = col.hex;
+    d.innerHTML = col.pa; root.appendChild(d); setTimeout(() => d.remove(), 2100);
+  };
+  root.addEventListener('click', e => {
+    if (e.target.closest('button')) return;
+    let col = sel === 'all' ? pick(COLS.filter(x => x !== last)) : COLS.find(x => x.k === sel);
+    last = col;
+    firework(e.clientX, e.clientY, col.hex, {type: pick(['peony', 'ring']), onBurst: (x, y) => {
+      if (!c.alive) return;
+      wordAt(x, y, col); Voice.say(W(col.k));
+      seenCols.add(col.k);
+      if (seenCols.size === COLS.length && !root.dataset.done){
+        root.dataset.done = '1';
+        c.later(() => { const b = document.createElement('div'); b.className = 'banner'; b.innerHTML = `<div class="big" style="font-size:90px">ਸਾਰੇ ਰੰਗ!</div><div class="en">You made every colour!</div>`; root.appendChild(b); SFX.fanfare(); award(b, 1); b.addEventListener('click', () => b.remove()); c.later(() => b.remove(), 2600); }, 1200);
+      }
+    }});
+  });
+  $('#show', root).addEventListener('click', () => {
+    shows++;
+    for (let i = 0; i < 12; i++) c.later(() => firework(innerWidth * (.1 + Math.random() * .8), innerHeight * (.1 + Math.random() * .35), pick(COLS).hex, {quiet: i % 3 !== 0}), i * 330);
+  });
+  c.later(() => firework(innerWidth * .3, innerHeight * .3, null), 700);
+  c.later(() => firework(innerWidth * .7, innerHeight * .25, null, {quiet: true}), 1100);
+}
+
+/* ---- 8. At home with family ---- */
+function sFamily(root, c){
+  const WX = [75, 355, 635], WY = [180, 368];
+  let lights = '';
+  for (let i = 0; i <= 24; i++){ const t = i / 24, x = t * 940, y = t < .5 ? 156 - t * 2 * 148 : 8 + (t - .5) * 2 * 148; lights += `<circle class="bulb" cx="${x.toFixed(1)}" cy="${(y + 6).toFixed(1)}" r="6" fill="${CONF[i % 5]}" style="--d:-${(i * .17).toFixed(2)}s"/>`; }
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਪਰਿਵਾਰ ਨਾਲ ਘਰ</div><div class="en">At home with our family. Tap a window: who is inside?</div></div>
+    <div class="house" id="house">
+      <svg class="hs" viewBox="0 0 940 550" aria-hidden="true">
+        <rect x="700" y="20" width="56" height="110" fill="#A33B2B"/>
+        <path d="M-20 162 L470 2 L960 162Z" fill="#E03131"/>
+        <rect x="20" y="150" width="900" height="400" rx="10" fill="#FFEFD0"/>
+        <rect x="20" y="150" width="900" height="14" fill="#E8D3A8"/>
+        <circle cx="470" cy="92" r="48" fill="#FFF7E0" stroke="#B02525" stroke-width="6"/>
+        ${lights}
+        <rect x="-30" y="540" width="1000" height="18" rx="9" fill="#2E8B57"/>
+      </svg>
+      <button class="gable" id="gable" aria-label="Home">ਘਰ</button>
+      ${FAMILY.map((f, i) => `<button class="wnd" data-i="${i}" style="left:${WX[i % 3]}px;top:${WY[i / 3 | 0]}px;--cc:${f.cc};--w:${f.kid ? 112 : 136}px;--bd:-${(i * .2).toFixed(1)}s" aria-label="Window ${i + 1}">
+        <span class="who">${personSVG(f.kind, f.o)}</span><span class="cur l"></span><span class="cur r"></span><span class="wq">?</span>
+        <span class="wname">${WORDS[f.k].pa}<span class="en">${WORDS[f.k].en}</span></span></button>`).join('')}
+    </div>`;
+  const house = $('#house', root);
+  let open = 0;
+  $('#gable', root).addEventListener('click', e => tap(e.currentTarget, W('ghar'), 20));
+  $$('.wnd', root).forEach(w => w.addEventListener('click', () => {
+    const f = FAMILY[+w.dataset.i];
+    if (w.classList.contains('open')){ replay($('.who', w), 'boing'); SFX.pop(); Voice.say(W(f.k)); return; }
+    w.classList.add('open'); SFX.swish(); open++;
+    c.later(() => { SFX.pop(); burstAt(w, 24); Voice.say(W(f.k)); }, 650);
+    if (open === FAMILY.length) c.later(() => {
+      house.classList.add('party'); SFX.fanfare(); award(house, 1); burstAt(house, 120);
+      bubble(root, 'fam', W('parivaar'), 'left:1230px;top:200px;--tail:20%');
+      Voice.say(W('parivaar'));
+    }, 2000);
+  }));
+}
+
+/* ---- 9. The New Year countdown ---- */
+function clockSVG(){
+  let nums = '', ticks = '';
+  for (let i = 1; i <= 12; i++){ const a = i / 12 * 6.283 - 1.5708; nums += `<text x="${(100 + Math.cos(a) * 70).toFixed(1)}" y="${(100 + Math.sin(a) * 70 + 7).toFixed(1)}" text-anchor="middle" font-size="${i === 12 ? 22 : 19}" font-weight="800" fill="${i === 12 ? '#E8590C' : '#2B1B3D'}" ${FONT}>${gn(i)}</text>`; }
+  for (let i = 0; i < 60; i++){ const a = i / 60 * 6.283, r1 = i % 5 ? 86 : 82; ticks += `<path d="M${(100 + Math.cos(a) * r1).toFixed(1)} ${(100 + Math.sin(a) * r1).toFixed(1)} L${(100 + Math.cos(a) * 89).toFixed(1)} ${(100 + Math.sin(a) * 89).toFixed(1)}" stroke="#9AA" stroke-width="${i % 5 ? 1.2 : 2.4}"/>`; }
+  return `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97" fill="#FFC83D"/><circle cx="100" cy="100" r="91" fill="#fff"/>${ticks}${nums}
+    <g class="hand" id="hh"><rect x="96.5" y="54" width="7" height="50" rx="3.5" fill="#2B1B3D"/></g>
+    <g class="hand" id="mh"><rect x="98" y="28" width="4.5" height="76" rx="2.2" fill="#2B1B3D"/></g>
+    <g class="hand" id="sh"><rect x="99" y="18" width="2.2" height="94" rx="1" fill="#F03E3E"/><circle cx="100" cy="100" r="7" fill="#F03E3E"/></g>
+    <circle cx="100" cy="100" r="3" fill="#fff"/></svg>`;
+}
+function sCountdown(root, c){
+  const Y = years(), g = GREET(), FROM = S.cdFrom === '5' ? 5 : 10;
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਉਲਟੀ ਗਿਣਤੀ!</div><div class="en">The New Year countdown! Count down with me.</div></div>
+    <div class="clock" id="clock">${clockSVG()}</div>
+    <div class="digital" id="dig">${yr(11)}:${yr(59)}</div>
+    <div class="bignum" id="big"><b class="q">?</b></div>
+    <div class="numword" id="nw"><div class="pa">ਤਿਆਰ ਹੋ?</div><div class="en">Ready? Press Start!</div></div>
+    <div class="cd-right">
+      ${flipHTML(Y, 240, 'cflip')}
+      <div class="ycap"><span class="o">${yr(Y.old)}</span>${ARROW}<span class="n">${yr(Y.new)}</span></div>
+      <button class="pill gold" id="start">${ICON.play}ਸ਼ੁਰੂ <span class="en">Start</span></button>
+      <button class="pill sm" id="vt">${ICON.speaker}ਆਵਾਜ਼ ਨਾਲ <span class="en">Voice counts</span></button>
+    </div>`;
+  const big = $('#big', root), nw = $('#nw', root), dig = $('#dig', root), flip = $('#cflip', root), start = $('#start', root), vt = $('#vt', root);
+  const hh = $('#hh', root), mh = $('#mh', root), sh = $('#sh', root);
+  const rot = (el, d) => { el.style.transform = `rotate(${d}deg)`; };
+  let voiceOn = true, running = false;
+  const setHands = n => { rot(hh, 359.5); rot(mh, 354); rot(sh, 360 - n * 6); };
+  setHands(FROM);
+  vt.addEventListener('click', () => {
+    voiceOn = !voiceOn; SFX.pop();
+    vt.innerHTML = voiceOn ? `${ICON.speaker}ਆਵਾਜ਼ ਨਾਲ <span class="en">Voice counts</span>` : `${ICON.kids}ਬੱਚੇ ਬੋਲਣਗੇ <span class="en">Children count</span>`;
+  });
+  flip.addEventListener('click', () => { flip.classList.toggle('on'); SFX.whoosh(); Voice.say(YEAR(flip.classList.contains('on') ? Y.new : Y.old)); });
+  start.addEventListener('click', async () => {
+    if (running) return; running = true; start.disabled = true; Voice.stop();
+    flip.classList.remove('on'); dig.classList.remove('mid'); dig.textContent = `${yr(11)}:${yr(59)}`; big.classList.remove('final');
+    for (let n = FROM; n >= 1; n--){
+      if (!c.alive) return;
+      big.innerHTML = `<b>${gn(n)}</b>`; replay(big, 'tick');
+      nw.innerHTML = `<div class="pa">${NUMW[n].pa}</div><div class="en">${NUMW[n].en}</div>`;
+      rot(sh, 360 - n * 6); SFX.tick(n <= 3);
+      if (voiceOn) Voice.say(NUMW[n]);
+      await c.wait(1150);
+    }
+    if (!c.alive) return;
+    // Midnight!
+    rot(sh, 360); rot(mh, 360); rot(hh, 360);
+    dig.textContent = `${yr(12)}:${S.digits === 'pa' ? '੦੦' : '00'}`; dig.classList.add('mid');
+    big.innerHTML = `<b class="small">${yr(Y.new)}</b>`; big.classList.add('final');
+    nw.innerHTML = `<div class="pa" style="color:var(--gold)">${g.pa}</div><div class="en">${g.en}</div>`;
+    SFX.chime(0); SFX.chime(.5); SFX.chime(1);
+    flip.classList.add('on');
+    burst(innerWidth / 2, innerHeight / 2, 200); volley(c, 14, 300);
+    c.later(() => {
+      const b = document.createElement('div'); b.className = 'banner';
+      b.innerHTML = `<div class="big">${g.pa}</div><div class="yr">${yr(Y.new)}</div><div class="en">${g.en}</div><button class="pill gold" id="replay">${ICON.again}ਦੁਬਾਰਾ <span class="en">Count again</span></button>`;
+      root.appendChild(b); award(b, 2);
+      if (voiceOn) Voice.say(g);
+      $('#replay', b).addEventListener('click', () => render(cur, 0));
+      b.addEventListener('click', e => { if (e.target === b) b.remove(); });
+    }, 1400);
+    c.later(() => { running = false; start.disabled = false; }, 2000);
+  });
+}
+
+/* ---- shared game shell ---- */
+function rounds(root, total){ const r = document.createElement('div'); r.className = 'rounds'; r.innerHTML = '<i></i>'.repeat(total); root.appendChild(r); return n => $$('i', r).forEach((e, i) => e.classList.toggle('done', i < n)); }
+function finish(root, c, again){
+  SFX.fanfare(); burst(innerWidth / 2, innerHeight / 2, 180); volley(c, 4);
+  const b = document.createElement('div'); b.className = 'banner';
+  b.innerHTML = `<div class="big">ਸ਼ਾਬਾਸ਼!</div><div class="en">Well done, everyone!</div><button class="pill gold" id="replay">${ICON.again}ਦੁਬਾਰਾ <span class="en">Play again</span></button>`;
+  root.appendChild(b); c.later(() => Voice.say(W('shabash')), 300);
+  $('#replay', b).addEventListener('click', () => { b.remove(); again(); });
+}
+
+/* ---- 10. Game: listen and find the picture ---- */
+function sFind(root, c){
+  const POOL = ['gurdwara', 'aatish', 'parivaar', 'ghari', 'sangat', 'ardas', 'kirtan', 'parshad', 'ghar'], TOTAL = 5;
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਲੱਭੋ!</div><div class="en">Listen, then tap the right picture!</div></div>
+    <button class="pill hidebtn" id="hide">ਸ਼ਬਦ ਲੁਕਾਓ <span class="en">Hide word</span></button>
+    <div class="prompt" id="prompt"><button class="speak" id="say" aria-label="Say the word again">${ICON.speaker}</button><div class="pw" id="pw"></div></div>
+    <div class="row" style="top:436px;gap:90px" id="opts"></div>`;
+  const setR = rounds(root, TOTAL), prompt = $('#prompt', root);
+  let round = 0, target = null, locked = false, used = [];
+  $('#hide', root).addEventListener('click', e => { const on = prompt.classList.toggle('hide-word'); e.currentTarget.classList.toggle('on', on); });
+  $('#say', root).addEventListener('click', () => { replay($('#say', root), 'boing'); Voice.say(W(target)); });
+  function next(){
+    setR(round);
+    if (round >= TOTAL){ finish(root, c, () => { round = 0; used = []; next(); }); return; }
+    target = pick(POOL.filter(k => !used.includes(k))); used.push(target);
+    const opts = shuffle([target].concat(shuffle(POOL.filter(k => k !== target)).slice(0, 2)));
+    $('#pw', root).textContent = WORDS[target].pa; replay(prompt, 'boing');
+    $('#opts', root).innerHTML = opts.map((k, i) => `<div class="opt pop-in" style="--d:${i * .12}s">${tileBtn(k, 236)}<div class="label">${WORDS[k].pa}<span class="en">${WORDS[k].en}</span></div></div>`).join('');
+    locked = false;
+    $$('.opt', root).forEach((o, i) => $('.pic', o).addEventListener('click', e => {
+      if (locked) return; const p = e.currentTarget;
+      if (opts[i] === target){
+        locked = true; o.classList.add('right'); replay(p, 'boing'); SFX.ding(); burstAt(p, 70); award(p, 1); Voice.say(W(target));
+        $$('.opt', root).forEach(x => { if (x !== o) x.classList.add('dim'); });
+        round++; c.later(next, 1900);
+      } else { replay(p, 'wiggle'); SFX.boing(); o.classList.add('dim'); }
+    }));
+    c.later(() => Voice.say(W(target)), 700);
+  }
+  next();
+}
+
+/* ---- 11. Game: build the new year from balloons ---- */
+function sBuild(root, c){
+  const Y = years(), digits = String(Y.new).split('').map(Number);
+  const distract = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(d => !digits.includes(d))).slice(0, 3);
+  const bank = shuffle(digits.concat(distract)), BC = ['#FF6B6B', '#FFA94D', '#F0B400', '#40C057', '#339AF0', '#845EF7', '#F06595'];
+  const dg = d => S.digits === 'pa' ? gn(d) : String(d);
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਨਵਾਂ ਸਾਲ ਬਣਾਓ!</div><div class="en">Build the new year! Pop the balloons in the right order.</div></div>
+    <button class="pill hidebtn" id="hide">ਸਾਲ ਲੁਕਾਓ <span class="en">Hide year</span></button>
+    <div class="model" id="model">ਨਵਾਂ ਸਾਲ <b>${yr(Y.new)}</b></div>
+    <div class="dslots">${digits.map((d, i) => `<div class="dslot" data-i="${i}"></div>`).join('')}</div>
+    <div class="balloons">${bank.map((d, i) => `<button class="bal pop-in" data-d="${d}" style="--bd:-${(i * .37).toFixed(2)}s;--d:${(i * .08).toFixed(2)}s" aria-label="${d}">${balloonSVG(BC[i % BC.length])}<b>${dg(d)}</b></button>`).join('')}</div>`;
+  const slots = $$('.dslot', root), bals = $$('.bal', root);
+  let n = 0, misses = 0, done = false;
+  const mark = () => slots.forEach((s, i) => s.classList.toggle('next', i === n));
+  mark();
+  $('#hide', root).addEventListener('click', e => { const on = $('#model', root).classList.toggle('hide'); e.currentTarget.classList.toggle('on', on); });
+  bals.forEach(b => b.addEventListener('click', () => {
+    if (done) return; const d = +b.dataset.d;
+    if (d === digits[n]){
+      misses = 0; bals.forEach(x => x.classList.remove('hint'));
+      b.classList.add('gone'); SFX.balloon(); burstAt(b, 40);
+      const s = slots[n]; s.innerHTML = `<span class="pop-in">${dg(d)}</span>`; s.classList.add('full');
+      Voice.say(NUMW[d]); n++; mark();
+      if (n === digits.length){
+        done = true;
+        c.later(() => {
+          SFX.fanfare(); volley(c, 6, 300); award(slots[1], 2);
+          const bn = document.createElement('div'); bn.className = 'banner';
+          bn.innerHTML = `<div class="big" style="font-size:90px">ਸ਼ਾਬਾਸ਼!</div><div class="yr">${yr(Y.new)}</div><div class="en">You built the new year!</div><button class="pill gold" id="replay">${ICON.again}ਦੁਬਾਰਾ <span class="en">Play again</span></button>`;
+          root.appendChild(bn); Voice.say(YEAR(Y.new));
+          $('#replay', bn).addEventListener('click', () => render(cur, 0));
+        }, 900);
+      }
+    } else {
+      replay(b, 'wiggle'); SFX.boing(); misses++;
+      if (misses >= 2){ const h = bals.find(x => !x.classList.contains('gone') && +x.dataset.d === digits[n]); if (h){ h.classList.add('hint'); replay(h, 'boing'); } }
+    }
+  }));
+}
+
+/* ---- 12. Game: what do we say? ---- */
+function sSay(root, c){
+  const g = GREET(), th = THANK(), Y = years(), reply = W('reply'), alvida = W('alvida'), welcome = W('welcome');
+  const SC = [
+    {pic: tileSVG('ghari'), pa:'ਬਾਰਾਂ ਵੱਜ ਗਏ! ਅਸੀਂ ਕੀ ਕਹਿੰਦੇ ਹਾਂ?', en:"It's twelve o'clock at night! What do we say?", ans:g, not:[welcome]},
+    {pic: tileSVG('dost'), pa:`ਦੋਸਤ ਕਹਿੰਦਾ ਹੈ: ${g.pa}`, en:`Your friend says “${g.en}” What do you say back?`, ans:reply, not:[g]},
+    {pic: tileSVG('ardas'), pa:'ਅਰਦਾਸ ਵੇਲੇ ਅਸੀਂ ਕੀ ਕਹਿੰਦੇ ਹਾਂ?', en:'At Ardas, how do we thank Vaheguru ji?', ans:th, not:[]},
+    {pic: yearSVG(Y.old, 'old'), pa:'ਪੁਰਾਣਾ ਸਾਲ ਜਾ ਰਿਹਾ ਹੈ!', en:'The old year is leaving. What do we say?', ans:alvida, not:[]},
+    {pic: yearSVG(Y.new, 'new'), pa:'ਨਵਾਂ ਸਾਲ ਆ ਗਿਆ!', en:'The new year is here! What do we say?', ans:welcome, not:[g]}
+  ];
+  const ALL = [g, reply, th, alvida, welcome], TOTAL = SC.length;
+  root.innerHTML = `
+    <div class="head"><div class="pa">ਕੀ ਕਹੀਏ?</div><div class="en">What do we say? Tap the right bubble.</div></div>
+    <div class="sq" id="sq"></div>
+    <div class="sopts" id="opts"></div>`;
+  const setR = rounds(root, TOTAL);
+  let round = 0, order = shuffle(SC), locked = false;
+  function next(){
+    setR(round);
+    if (round >= TOTAL){ finish(root, c, () => { round = 0; order = shuffle(SC); next(); }); return; }
+    const sc = order[round];
+    const opts = shuffle([sc.ans, pick(ALL.filter(x => x !== sc.ans && !sc.not.includes(x)))]);
+    $('#sq', root).innerHTML = `<span class="pic pop-in" style="--s:250px">${sc.pic}</span><div class="q pop-in" style="--d:.15s"><div class="pa">${sc.pa}</div><div class="en">${sc.en}</div></div>`;
+    $('#opts', root).innerHTML = opts.map((o, i) => `<div class="sopt pop-in" style="--d:${.3 + i * .15}s"><button class="spk" aria-label="Listen">${ICON.speaker}</button><button class="stx">${o.pa}<span class="en">${o.en}</span></button></div>`).join('');
+    locked = false;
+    $$('.sopt', root).forEach((el, i) => {
+      $('.spk', el).addEventListener('click', e => { replay(e.currentTarget, 'boing'); Voice.say(opts[i]); });
+      $('.stx', el).addEventListener('click', () => {
+        if (locked) return;
+        if (opts[i] === sc.ans){
+          locked = true; el.classList.add('right'); replay(el, 'boing'); SFX.ding(); burstAt(el, 70); award(el, 1); Voice.say(sc.ans);
+          $$('.sopt', root).forEach(x => { if (x !== el) x.classList.add('dim'); });
+          round++; c.later(next, 2400);
+        } else { replay(el, 'wiggle'); SFX.boing(); el.classList.add('dim'); }
+      });
+    });
+  }
+  next();
+}
+
+/* ---- 13. Celebration ---- */
+function sEnd(root, c){
+  const g = GREET(), Y = years();
+  root.innerHTML = `
+    <div class="end-title drop-in">ਸ਼ਾਬਾਸ਼!</div>
+    <div class="end-sub pop-in" style="--d:.4s">${g.pa}<span class="en">${g.en} Well done, superstars!</span></div>
+    <div class="end-row">${FAMILY.map((f, i) => `<button class="fam" data-i="${i}" style="--bd:${(i * .12).toFixed(2)}s" aria-label="${WORDS[f.k].en}"><span class="fl">${personSVG(f.kind, f.o)}</span></button>`).join('')}
+      <button class="fam yc" id="yc" style="--bd:.8s" aria-label="${Y.new}"><span class="fl">${yearSVG(Y.new, 'new')}</span></button></div>
+    <div class="end-stars pop-in" style="--d:.8s">${stars ? `<span>${ICON.star.replace('<svg', '<svg width="56" height="56"')}</span><span>ਤੁਸੀਂ <b>${gn(stars)}</b> ਤਾਰੇ ਜਿੱਤੇ!</span><span class="en">You won ${stars} stars!</span>` : ''}
+      <button class="pill" id="restart">${ICON.again}ਦੁਬਾਰਾ <span class="en">Start again</span></button></div>`;
+  $$('.fam[data-i]', root).forEach(b => b.addEventListener('click', () => tap(b, W(FAMILY[+b.dataset.i].k))));
+  $('#yc', root).addEventListener('click', e => tap(e.currentTarget, YEAR(Y.new), 40));
+  $('.end-sub', root).addEventListener('click', () => Voice.say(g));
+  $('#restart', root).addEventListener('click', () => go(0));
+  c.later(() => { SFX.fanfare(); Voice.say(g); }, 500);
+  volley(c, 4, 400);
+  const fw = c.every(() => { volley(c, 2, 500); burst(innerWidth * (.15 + Math.random() * .7), innerHeight * (.15 + Math.random() * .35), 50); }, 2200);
+  c.later(() => clearInterval(fw), 14000); // let the room calm down
+}
+
+/* =====================================================================
+   8. DECK ENGINE
+   ===================================================================== */
+let SLIDES = [], cur = 0, curEl = null, curCtx = null;
+function buildSlides(){
+  SLIDES = [
+    {id:'title',     tint:'#6B3FD0', dot:'#FFC83D', fn:sTitle},
+    {id:'year',      tint:'#3B4FD0', dot:'#A5B6FF', fn:sYear},
+    {id:'greet',     tint:'#EC6AAE', dot:'#FF7AB6', fn:sGreet},
+    {id:'thanks',    tint:'#C98F00', dot:'#FFE066', fn:sThanks},
+    {id:'how',       tint:'#2F7FD6', dot:'#6FB7FF', fn:sHow},
+    {id:'gurdwara',  tint:'#E08A00', dot:'#FF9933', fn:sGurdwara},
+    {id:'fireworks', tint:'#1A2E78', dot:'#B57BFF', fn:sFireworks},
+    {id:'family',    tint:'#D7332B', dot:'#FF6B5B', fn:sFamily},
+    {id:'countdown', tint:'#8A4FD6', dot:'#FFC83D', fn:sCountdown},
+    {id:'find',      tint:'#1C9C60', dot:'#4BE08A', fn:sFind},
+    {id:'build',     tint:'#2D68D8', dot:'#4DA6FF', fn:sBuild},
+    {id:'say',       tint:'#EC6AAE', dot:'#FF7AC8', fn:sSay},
+    {id:'end',       tint:'#FF9416', dot:'#FFC83D', fn:sEnd}
+  ];
+  const dots = document.getElementById('dots');
+  dots.innerHTML = SLIDES.map((s, i) => `<button class="dot" data-i="${i}" aria-label="Slide ${i + 1}" style="--dc:${s.dot}"></button>`).join('');
+  $$('.dot', dots).forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
+}
+const slideIndex = id => Math.max(0, SLIDES.findIndex(s => s.id === id));
+const slidesEl = document.getElementById('slides'), sky = document.getElementById('sky');
+function render(i, dir){
+  Voice.stop();
+  if (curCtx) curCtx.kill();
+  const old = curEl;
+  if (old){ old.className = 'slide ' + (dir < 0 ? 'out-prev' : 'out-next'); setTimeout(() => old.remove(), 420); }
+  const el = document.createElement('section');
+  el.className = 'slide' + (dir ? (dir < 0 ? ' in-prev' : ' in-next') : '');
+  el.setAttribute('aria-label', 'Slide ' + (i + 1));
+  slidesEl.appendChild(el);
+  curEl = el; curCtx = makeCtx(); cur = i;
+  try{ SLIDES[i].fn(el, curCtx); }catch(err){ console.error(err); }
+  sky.style.setProperty('--tint', SLIDES[i].tint);
+  $$('.dot', document).forEach((d, k) => d.classList.toggle('on', k === i));
+  document.getElementById('prev').disabled = i === 0;
+  document.getElementById('next').disabled = i === SLIDES.length - 1;
+  try{ history.replaceState(null, '', '#s' + (i + 1)); }catch(e){}
+}
+function go(i){
+  i = Math.max(0, Math.min(SLIDES.length - 1, i));
+  if (i === cur && curEl) return;
+  const dir = i > cur ? 1 : -1;
+  if (Math.abs(i - cur) === 1 || i === 0) SFX.whoosh();
+  render(i, dir);
+}
+
+/* ---- fit stage to window ---- */
+const stage = document.getElementById('stage');
+function fit(){
+  const m = document.fullscreenElement ? 0 : (Math.min(innerWidth, innerHeight) < 500 ? 4 : 16);
+  const s = Math.min((innerWidth - 2 * m) / 1600, (innerHeight - 2 * m) / 900);
+  stage.style.setProperty('--scale', Math.max(.1, s));
+  sizeCanvases();
+  const rot = document.getElementById('rotate');
+  if (rot) rot.hidden = rotDismissed || !(innerHeight > innerWidth && innerWidth < 700);
+}
+let rotDismissed = false;
+
+/* ---- controls ---- */
+const btnSound = document.getElementById('btn-sound');
+function soundIcon(){ btnSound.innerHTML = S.muted ? ICON.mute : ICON.sound; btnSound.setAttribute('aria-pressed', String(!S.muted)); }
+function toggleMute(){ S.muted = !S.muted; if (S.muted) Voice.stop(); saveSettings(); soundIcon(); voiceStatus(); }
+function toggleFull(){
+  try{
+    if (document.fullscreenElement) document.exitFullscreen();
+    else (document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen() : Promise.reject())
+      .then(() => { try{ screen.orientation.lock('landscape').catch(() => {}); }catch(e){} })
+      .catch(() => {});
+  }catch(e){}
+}
+if (!document.fullscreenEnabled) document.getElementById('btn-full').hidden = true;
+btnSound.addEventListener('click', toggleMute);
+document.getElementById('btn-full').addEventListener('click', toggleFull);
+document.getElementById('prev').addEventListener('click', () => go(cur - 1));
+document.getElementById('next').addEventListener('click', () => go(cur + 1));
+document.addEventListener('fullscreenchange', fit);
+addEventListener('resize', fit);
+document.addEventListener('keydown', e => {
+  if (!panel.hidden){ if (e.key === 'Escape' || ((e.key === 't' || e.key === 'T') && e.target.tagName !== 'INPUT')) closePanel(); return; }
+  const onBtn = e.target && e.target.tagName === 'BUTTON';
+  switch (e.key){
+    case 'ArrowRight': case 'PageDown': go(cur + 1); e.preventDefault(); break;
+    case ' ': if (!onBtn){ go(cur + 1); e.preventDefault(); } break;
+    case 'ArrowLeft': case 'PageUp': case 'Backspace': go(cur - 1); e.preventDefault(); break;
+    case 'Home': go(0); break;
+    case 'End': go(SLIDES.length - 1); break;
+    case 'f': case 'F': toggleFull(); break;
+    case 'm': case 'M': toggleMute(); break;
+    case 't': case 'T': openPanel(); break;
+  }
+});
+// swipe on touch screens
+let sx = null, sy0 = null;
+stage.addEventListener('touchstart', e => { if (e.touches.length === 1){ sx = e.touches[0].clientX; sy0 = e.touches[0].clientY; } }, {passive:true});
+stage.addEventListener('touchend', e => {
+  if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy0; sx = null;
+  if (Math.abs(dx) > 120 && Math.abs(dx) > Math.abs(dy) * 2) go(cur + (dx < 0 ? 1 : -1));
+}, {passive:true});
+
+/* =====================================================================
+   9. TEACHER PANEL
+   ===================================================================== */
+const panel = document.getElementById('panel'), yrInput = document.getElementById('yr-input');
+function openPanel(){ panel.hidden = false; syncSeg(); syncYear(); renderRecList(); voiceStatus(); document.getElementById('panel-close').focus(); }
+function closePanel(){ panel.hidden = true; stopRec(); }
+document.getElementById('btn-teacher').addEventListener('click', openPanel);
+document.getElementById('panel-close').addEventListener('click', closePanel);
+panel.addEventListener('click', e => { if (e.target === panel) closePanel(); });
+function syncSeg(){ $$('.seg', panel).forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(String(S[g.dataset.set]) === b.dataset.v)))); }
+function rerender(){ const id = SLIDES[cur] && SLIDES[cur].id; buildSlides(); renderRecList(); render(slideIndex(id), 0); }
+$$('.seg', panel).forEach(g => $$('button', g).forEach(b => b.addEventListener('click', () => {
+  S[g.dataset.set] = b.dataset.v; saveSettings(); syncSeg(); applyView(); syncYear(); rerender();
+})));
+function syncYear(){ const Y = years(); yrInput.value = Y.new; document.getElementById('yr-show').textContent = `${yr(Y.old)} → ${yr(Y.new)}`; }
+function setYear(n){
+  n = parseInt(n, 10); if (!(n >= 2021 && n <= 2099)){ syncYear(); return; }
+  if (n === S.newYear) return;
+  S.newYear = n; saveSettings(); syncYear(); rerender();
+}
+document.getElementById('yr-minus').addEventListener('click', () => setYear(years().new - 1));
+document.getElementById('yr-plus').addEventListener('click', () => setYear(years().new + 1));
+yrInput.addEventListener('change', () => setYear(yrInput.value));
+yrInput.addEventListener('keydown', e => { if (e.key === 'Enter') setYear(yrInput.value); e.stopPropagation(); });
+function applyView(){ document.body.classList.toggle('no-en', S.showEn === '0'); document.body.classList.toggle('no-tr', S.showTr === '0'); }
+document.getElementById('reset-stars').addEventListener('click', () => { stars = 0; store.set('gnps-ny-stars', 0); showStars(); });
+function showMsg(t){ const m = document.getElementById('pmsg'); m.textContent = t; m.hidden = !t; }
+function voiceStatus(){
+  const el = document.getElementById('voice-status'); if (!el) return;
+  let t;
+  if (S.muted) t = 'Sound is switched off. Press the speaker button at the top (or M) to switch it on.';
+  else if (Voice.pa) t = 'Computer voice: Punjabi (' + Voice.pa.name + '). Your own recordings will be used instead where you have made them.';
+  else if (Voice.hi) t = 'No Punjabi computer voice on this device, so a Hindi voice reads the words. It sounds close, but your own recordings will sound best.';
+  else t = 'This device has no Punjabi or Hindi computer voice. Record your voice below, or simply say the words yourself while the children tap. Everything else still works.';
+  el.textContent = t;
+}
+function recGroups(){
+  const Y = years();
+  return [
+    ['Greetings', [GREET(), W('reply'), THANK(), W('alvida'), W('welcome'), W('shabash')]],
+    ['The year', [W('saal'), W('navaan'), W('puraana'), W('oldyear'), W('newyear'), YEAR(Y.old), YEAR(Y.new)]],
+    ['Celebrating', ['how1', 'how2', 'how3', 'gurdwara', 'nishan', 'sangat', 'kirtan', 'ardas', 'parshad', 'aatish', 'parivaar', 'ghar'].map(W)],
+    ['Family', FAMILY.map(f => W(f.k))],
+    ['Things we are thankful for', ['dost', 'khaana', 'paani', 'school'].map(W)],
+    ['Firework colours', COLS.map(x => W(x.k))],
+    ['Countdown', NUMW.slice(1).reverse().concat([NUMW[0], W('ghari'), W('baaraan')])]
+  ];
+}
+const recItems = () => recGroups().flatMap(g => g[1]);
+let mrec = null, mstream = null, recKey = null;
+function stopRec(){ if (mrec && mrec.state !== 'inactive') mrec.stop(); }
+async function startRec(key){
+  showMsg('');
+  if (mrec && mrec.state !== 'inactive'){ const was = recKey; stopRec(); if (was === key) return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder){ showMsg('Recording is not available in this browser. Try Chrome or Edge, or use Upload with a sound file.'); return; }
+  try{
+    mstream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks = []; mrec = new MediaRecorder(mstream); recKey = key;
+    mrec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mrec.onstop = async () => { mstream.getTracks().forEach(t => t.stop()); const blob = new Blob(chunks, {type: mrec.mimeType || 'audio/webm'}); recKey = null; if (blob.size) await Rec.save(key, blob); renderRecList(); if (blob.size) playKey(key); };
+    mrec.start(); renderRecList();
+  }catch(e){ showMsg('The microphone could not be used. Check that the browser is allowed to use it, or use Upload with a sound file.'); }
+}
+function playKey(k){ const was = S.muted; S.muted = false; Voice.say(recItems().find(x => x.key === k)).then(() => { S.muted = was; }); S.muted = was; }
+function renderRecList(){
+  const list = document.getElementById('reclist'); if (!list || panel.hidden) return;
+  const row = it => `<div class="rec"><span class="has${Rec.has(it.key) ? ' yes' : ''}" title="${Rec.has(it.key) ? 'Recorded' : 'Not recorded'}"></span><span class="nm">${it.pa}<small>${it.en}</small></span>
+    <button data-a="rec" data-k="${it.key}" class="${recKey === it.key ? 'recording' : ''}">${recKey === it.key ? '■ Stop' : '● Record'}</button>
+    <button data-a="play" data-k="${it.key}" ${Rec.has(it.key) ? '' : 'disabled style="opacity:.4"'}>▶ Play</button>
+    <label>Upload<input type="file" accept="audio/*" data-k="${it.key}"></label>
+    <button data-a="del" data-k="${it.key}" ${Rec.has(it.key) ? '' : 'disabled style="opacity:.4"'} aria-label="Delete recording">Delete</button></div>`;
+  list.innerHTML = recGroups().map(g => `<div class="rgh">${g[0]}</div>${g[1].map(row).join('')}`).join('');
+  $$('button[data-a]', list).forEach(b => b.addEventListener('click', async () => {
+    const k = b.dataset.k;
+    if (b.dataset.a === 'rec') startRec(k);
+    if (b.dataset.a === 'play') playKey(k);
+    if (b.dataset.a === 'del'){ await Rec.remove(k); renderRecList(); }
+  }));
+  $$('input[type=file]', list).forEach(inp => inp.addEventListener('change', async () => { const f = inp.files && inp.files[0]; if (f){ await Rec.save(inp.dataset.k, f); renderRecList(); playKey(inp.dataset.k); } }));
+}
+
+/* =====================================================================
+   10. START
+   ===================================================================== */
+document.getElementById('rot-ok').addEventListener('click', () => { rotDismissed = true; fit(); });
+applyView(); soundIcon(); showStars(); fit(); buildSlides();
+Voice.init(); Rec.load();
+requestAnimationFrame(drawSky);
+const fromHash = () => { const m = /^#s(\d+)$/.exec(location.hash); return m ? Math.min(SLIDES.length - 1, Math.max(0, m[1] - 1)) : 0; };
+render(fromHash(), 0);
+addEventListener('hashchange', () => { const i = fromHash(); if (i !== cur) go(i); });
+})();
+</script>
+</body>
+</html>
