@@ -586,7 +586,7 @@ const SFX = {
   ding(){ this.tone(880, .4, 'triangle', .2); this.tone(1320, .5, 'triangle', .18, .09); },
   boing(){ this.tone(320, .35, 'sine', .25, 0, 110); },
   clap(){ this.noise(.11, .9, 0, 1400, .8); this.noise(.08, .5, .012, 2400, 1.2); },
-  whoosh(){ this.noise(.8, .7, 0, 300, .7, 2600); },
+  whoosh(){ this.noise(.8, .14, 0, 300, .7, 2600); }, // slide-change sound, kept soft
   page(){ this.noise(.35, .5, 0, 2200, .6, 900); },
   drum(){ this.tone(160, .2, 'sine', .4, 0, 50); },
   bell(){ [523, 1046, 1568].forEach((f, i) => this.tone(f, 1.6 - i * .3, 'sine', .14 / (i + 1))); },

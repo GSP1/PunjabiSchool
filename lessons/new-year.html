@@ -619,7 +619,7 @@ const SFX = {
   ding(){ this.tone(880, .4, 'triangle', .2); this.tone(1320, .5, 'triangle', .18, .09); },
   boing(){ this.tone(320, .35, 'sine', .25, 0, 110); },
   clap(){ this.noise(.11, .9, 0, 1400, .8); this.noise(.08, .5, .012, 2400, 1.2); },
-  whoosh(){ this.noise(.8, .7, 0, 300, .7, 2600); },
+  whoosh(){ this.noise(.8, .14, 0, 300, .7, 2600); }, // slide-change sound, kept soft
   swish(){ this.noise(.45, .45, 0, 900, .8, 3200); },
   tick(hi){ this.tone(hi ? 1250 : 900, .07, 'square', .06); this.tone(hi ? 160 : 120, .18, 'sine', .35, 0, 50); },
   drum(){ this.tone(160, .2, 'sine', .4, 0, 50); },

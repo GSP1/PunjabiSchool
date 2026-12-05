@@ -555,7 +555,7 @@ const SFX = {
   pop(){ this.tone(380, .12, 'sine', .28, 0, 950); },
   ding(){ this.tone(880, .4, 'triangle', .2); this.tone(1320, .5, 'triangle', .18, .09); },
   boing(){ this.tone(320, .35, 'sine', .25, 0, 110); },
-  whoosh(){ this.noise(.8, .7, 0, 300, .7, 2600); },
+  whoosh(){ this.noise(.8, .14, 0, 300, .7, 2600); }, // slide-change sound, kept soft
   tick(){ this.tone(1500, .035, 'square', .04); },
   click(){ this.tone(2200, .025, 'square', .06); this.tone(900, .05, 'square', .04, .03); },
   light(){ this.click(); this.tone(660, .3, 'triangle', .14, .05, 1320); },
