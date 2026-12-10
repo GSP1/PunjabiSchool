@@ -396,6 +396,85 @@ button.pic:hover svg{filter:drop-shadow(0 0 22px rgba(255,255,255,.45)) drop-sha
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
 }
+/* WRITING ACTIVITY CSS (built by tools/writing/build.py) */
+/* ---------- writing activity (end of lesson) ---------- */
+.act-top{position:absolute;top:96px;left:0;right:0;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.act-trow{display:flex;align-items:center;gap:22px}
+.act-top > *{pointer-events:auto}
+.act-chip{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:24px;background:var(--gold,#FFC83D);color:var(--face,#2B1B3D);font-size:24px;font-weight:800}
+.act-chip .en{font-size:18px;font-weight:600;color:#5a4100}
+.act-title{font-size:60px;font-weight:800;line-height:1.3;margin-top:2px}
+.act-sub{font-size:26px;color:var(--ink-soft,#CFD8FF);font-weight:500;line-height:1.1}
+.act-left{position:absolute;left:44px;top:226px;width:604px;bottom:122px;border-radius:30px;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.24);padding:14px 22px;display:flex;flex-direction:column;gap:6px}
+.act-h{font-size:28px;font-weight:800;line-height:1.3}
+.act-h .en{font-size:20px;font-weight:500;color:var(--ink-soft,#CFD8FF);margin-left:6px}
+.act-tools{display:flex;gap:6px;justify-content:space-between}
+.act-tool{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 0;border-radius:18px;transition:background .15s}
+.act-tool:hover{background:rgba(255,255,255,.12)}
+.act-tool svg{width:48px;height:48px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.act-tool b{font-size:23px;line-height:1.3;font-weight:700}
+.act-tool .en{font-size:15px;color:var(--ink-soft,#CFD8FF);line-height:1}
+.act-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;flex:1;min-height:0}
+.act-step{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:4px 8px;border-radius:18px;transition:background .15s}
+.act-step:hover{background:rgba(255,255,255,.12)}
+.act-n{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--gold,#FFC83D);color:var(--face,#2B1B3D);font-size:32px;font-weight:800;box-shadow:0 4px 0 var(--gold-deep,#C98F00)}
+.act-st{display:flex;flex-direction:column;line-height:1.2}
+.act-st b{font-size:28px;font-weight:800;line-height:1.2}
+.act-st .en{font-size:18px;color:var(--ink-soft,#CFD8FF);font-weight:500}
+.act-tip{font-size:16px;line-height:1.3;color:var(--ink-soft,#CFD8FF);padding:6px 12px;border-radius:14px;background:rgba(0,0,0,.18)}
+.act-tip b{color:var(--gold,#FFC83D)}
+.act-board{position:absolute;left:668px;right:44px;top:226px;bottom:122px;border-radius:30px;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.24);padding:14px 20px;display:flex;flex-direction:column;gap:10px}
+.act-bhead{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+.act-hint{font-size:18px;color:var(--ink-soft,#CFD8FF);white-space:nowrap}
+.act-tabs{display:flex;gap:10px}
+.act-tab{height:52px;padding:0 20px;border-radius:28px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.24);font-size:24px;font-weight:700;white-space:nowrap}
+.act-tab .en{font-size:17px;font-weight:500;color:var(--ink-soft,#CFD8FF)}
+.act-tab.on{background:#fff;color:var(--face,#2B1B3D);border-color:#fff}
+.act-tab.on .en{color:#4b456e}
+.act-cards{flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:14px 16px;overflow:hidden;padding:4px}
+.wcard{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:20px;background:rgba(255,255,255,.08);transition:transform .15s,background .15s}
+.wcard:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+.wcard .wtxt{display:flex;flex-direction:column;align-items:center;gap:2px}
+.wcard .en{font-size:18px;color:var(--ink-soft,#CFD8FF);font-weight:500;line-height:1.1}
+.wpic{flex:none;display:grid;place-items:center}
+.wsvg{display:block;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.wsvg .wink{fill:#2B2850}
+/* the writing view */
+.wv-open .act-top,.wv-open .act-left,.wv-open .act-board{visibility:hidden}
+.wview{position:absolute;left:40px;right:40px;top:92px;bottom:118px;z-index:4;border-radius:32px;background:rgba(10,16,52,.97);border:2px solid rgba(255,255,255,.24);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 24px 18px;animation:wvIn .35s ease both}
+.wv-top{align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wv-top .pill{height:64px;font-size:28px}
+.wv-word{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:600}
+.wv-word .en{font-size:30px;color:var(--gold,#FFC83D)}
+.wv-paper{display:grid;place-items:center}
+.wv-paper .wsvg{border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.wv-paper .wsvg.shine{animation:boing .7s ease}
+.ws{transition:fill .35s}
+.ws.todo{fill:#E3E0F1}
+.ws.done{fill:#2B2850}
+.ws.cur{fill:#F0600F;animation:wpen .55s ease both}
+.wsvg.all .ws{fill:#2B2850}
+.wh{fill:#FFE16A;opacity:0;transition:opacity .3s}
+.wh.on{opacity:.55}
+@keyframes wpen{from{opacity:0}to{opacity:1}}
+.wv-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:100%}
+.wpiece{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 6px 4px;border-radius:16px;border:3px solid transparent;transition:transform .15s,border-color .15s,background .15s}
+.wpiece:hover{background:rgba(255,255,255,.1)}
+.wpiece .wsvg{box-shadow:none;border-radius:4px}
+.wpiece .wink{fill:#2B2850}
+.wpiece.on{border-color:var(--gold,#FFC83D);background:rgba(255,200,61,.16);transform:translateY(-4px)}
+.wpiece.on .wink{fill:#F0600F}
+.wpiece.done{opacity:.9}
+.wc-n{position:absolute;top:-8px;left:-6px;width:30px;height:30px;border-radius:50%;background:var(--gold,#FFC83D);color:var(--face,#2B1B3D);font-size:18px;font-weight:800;display:grid;place-items:center;z-index:1}
+.wc-l{font-size:20px;font-weight:700;line-height:1.3;white-space:nowrap}
+.wv-acts{display:flex;gap:18px;align-items:center}
+.wv-acts .pill{height:70px}
+.wv-acts .pill[disabled]{opacity:.35;cursor:default}
+.wv-acts #wv-prev{width:84px;padding:0;justify-content:center}
+@keyframes wvIn{from{opacity:0;transform:scale(.97)}}
+.act-emoji{font-size:46px;line-height:1;font-family:'Noto Color Emoji','Segoe UI Emoji','Apple Color Emoji',sans-serif}
+.wpic svg{display:block}
+/* END WRITING ACTIVITY CSS */
 </style>
 </head>
 <body>
@@ -559,6 +638,25 @@ const FAMILY = [
   {k:'bhain', kind:'bhain', o:{cloth:'#FF7AB6', shirt:'#20C997', skin:'#C68A5E'}, cc:'#D6336C', kid:true},
   {k:'bhra',  kind:'bhra',  o:{cloth:'#4C6EF5', shirt:'#FD7E14', skin:'#B9784F', skinD:'#9A6340'}, cc:'#F08C00', kid:true}
 ];
+
+// End-of-lesson activity (the slide before ਸ਼ਾਬਾਸ਼): a New Year card for the family.
+// steps: v = cut | colour | write | glue | draw | fold | tell | give. need: paper | pencil | colours | scissors | glue
+// The board shows the greeting and the year chosen in the teacher settings. Every word it can show is listed
+// here: after changing one, run tools/writing/build.py so it is drawn on the handwriting lines letter by letter.
+const ACTIVITY = {
+  title: {key:'act', pa:'ਨਵੇਂ ਸਾਲ ਦਾ ਕਾਰਡ', hi:'नवें साल दा कारड', en:'Make a New Year card for your family!'},
+  need:  ['paper', 'pencil', 'colours'],
+  steps: [
+    {v:'fold',  en:'Fold your paper in half to make a card.'},
+    {v:'draw',  en:'Draw bright fireworks and the new year on the front.'},
+    {v:'write', en:'Inside, write the greeting and who the card is for.'},
+    {v:'give',  en:'Give it to your family and wish them a happy new year!'}
+  ],
+  tip: 'The greeting and the year follow the teacher settings (gear button).',
+  write: ['ਨਵਾਂ ਸਾਲ ਮੁਬਾਰਕ', 'ਨਵੇਂ ਸਾਲ ਦੀਆਂ ਵਧਾਈਆਂ'],
+  family: ['daada', 'daadi', 'mummy', 'papa', 'bhain', 'bhra'],   // who the card is for, in this order
+  words: {daada:'ਦਾਦਾ ਜੀ', daadi:'ਦਾਦੀ ਜੀ', mummy:'ਮੰਮੀ', papa:'ਪਾਪਾ', bhain:'ਭੈਣ', bhra:'ਭਰਾ'}
+}; // END ACTIVITY
 
 /* =====================================================================
    2. SETTINGS + STORAGE
@@ -1075,7 +1173,7 @@ function flyClone(fromEl, toEl, ms = 700){
 function makeCtx(){
   const timers = new Set();
   const c = {
-    alive: true, raf: 0,
+    alive: true, raf: 0, onNext: null, onPrev: null,
     later(fn, ms){ const t = setTimeout(() => { timers.delete(t); if (c.alive) fn(); }, ms); timers.add(t); return t; },
     wait(ms){ return new Promise(r => c.later(r, ms)); },
     every(fn, ms){ const t = setInterval(() => { if (c.alive) fn(); }, ms); timers.add(t); return t; },
@@ -1601,7 +1699,19 @@ function sSay(root, c){
   next();
 }
 
-/* ---- 13. Celebration ---- */
+/* ---- 13. Activity: a New Year card ---- */
+function sMake(root, c){
+  const g = GREET(), Y = years();
+  const face = k => { const f = FAMILY.find(x => x.k === k); return f ? `<span style="display:block;width:58px;height:64px">${personSVG(f.kind, f.o)}</span>` : ''; };
+  const items = [
+    {t: g.pa, en: g.en, say: g, pic:'<span class="act-emoji">🎆</span>'},
+    {t: yr(Y.new), en: S.digits === 'pa' ? String(Y.new) : 'The new year', say: YEAR(Y.new), pic:'<span class="act-emoji">🗓️</span>'},
+    ...ACTIVITY.family.map(k => { const w = W(k); return {t: ACTIVITY.words[k] || w.pa, en: w.en, say: w, pic: face(k)}; })
+  ];
+  writingActivity(root, c, Object.assign({}, ACTIVITY, {boards: [{pa:'ਲਿਖੋ', en:'Words for your card', items}]}));
+}
+
+/* ---- 14. Celebration ---- */
 function sEnd(root, c){
   const g = GREET(), Y = years();
   root.innerHTML = `
@@ -1621,6 +1731,246 @@ function sEnd(root, c){
   c.later(() => clearInterval(fw), 14000); // let the room calm down
 }
 
+/* WRITING ACTIVITY JS (built by tools/writing/build.py) */
+/* =====================================================================
+   WRITING ACTIVITY (the same in every lesson; edit tools/writing/activity.js, then run build.py)
+   The slide before ਸ਼ਾਬਾਸ਼: what to make, what you need, the steps, and the words to copy
+   on handwriting lines. Tap a word to see it written one letter at a time, like a
+   handwriting book: each new letter (or vowel sign) appears in orange in its place.
+   ===================================================================== */
+// handwriting lines, in font units (1000 = letter size), baseline at 0, y goes down
+const WL = {top:-1000, head:-552, mid:-276, base:0, bot:330, gap:300};
+// names of the letters and vowel signs, said as each one is written: [Punjabi, Hindi letters]
+const WNAMES = {
+  'ੳ':['ਊੜਾ','ऊड़ा'], 'ਅ':['ਐੜਾ','ऐड़ा'], 'ੲ':['ਈੜੀ','ईड़ी'], 'ਸ':['ਸੱਸਾ','सस्सा'], 'ਹ':['ਹਾਹਾ','हाहा'],
+  'ਕ':['ਕੱਕਾ','कक्का'], 'ਖ':['ਖੱਖਾ','खख्खा'], 'ਗ':['ਗੱਗਾ','गग्गा'], 'ਘ':['ਘੱਗਾ','घग्गा'], 'ਙ':['ਙੰਙਾ','ङंङा'],
+  'ਚ':['ਚੱਚਾ','चच्चा'], 'ਛ':['ਛੱਛਾ','छच्छा'], 'ਜ':['ਜੱਜਾ','जज्जा'], 'ਝ':['ਝੱਜਾ','झज्जा'], 'ਞ':['ਞੰਞਾ','ञंञा'],
+  'ਟ':['ਟੈਂਕਾ','टैंका'], 'ਠ':['ਠੱਠਾ','ठट्ठा'], 'ਡ':['ਡੱਡਾ','डड्डा'], 'ਢ':['ਢੱਡਾ','ढड्डा'], 'ਣ':['ਣਾਣਾ','णाणा'],
+  'ਤ':['ਤੱਤਾ','तत्ता'], 'ਥ':['ਥੱਥਾ','थत्था'], 'ਦ':['ਦੱਦਾ','दद्दा'], 'ਧ':['ਧੱਦਾ','धद्दा'], 'ਨ':['ਨੰਨਾ','नन्ना'],
+  'ਪ':['ਪੱਪਾ','पप्पा'], 'ਫ':['ਫੱਫਾ','फफ्फा'], 'ਬ':['ਬੱਬਾ','बब्बा'], 'ਭ':['ਭੱਬਾ','भब्बा'], 'ਮ':['ਮੱਮਾ','मम्मा'],
+  'ਯ':['ਯੱਯਾ','यय्या'], 'ਰ':['ਰਾਰਾ','रारा'], 'ਲ':['ਲੱਲਾ','लल्ला'], 'ਵ':['ਵਾਵਾ','वावा'], 'ੜ':['ੜਾੜਾ','ड़ाड़ा'],
+  'ਸ਼':['ਸ਼ੱਸ਼ਾ','शश्शा'], 'ਖ਼':['ਖ਼ੱਖ਼ਾ','ख़ख़्ख़ा'], 'ਗ਼':['ਗ਼ੱਗ਼ਾ','ग़ग़्ग़ा'], 'ਜ਼':['ਜ਼ੱਜ਼ਾ','ज़ज़्ज़ा'], 'ਫ਼':['ਫ਼ੱਫ਼ਾ','फ़फ़्फ़ा'], 'ਲ਼':['ਲ਼ੱਲ਼ਾ','ळळ्ळा'],
+  'ਾ':['ਕੰਨਾ','कन्ना'], 'ਿ':['ਸਿਹਾਰੀ','सिहारी'], 'ੀ':['ਬਿਹਾਰੀ','बिहारी'], 'ੁ':['ਔਂਕੜ','औंकड़'], 'ੂ':['ਦੁਲੈਂਕੜ','दुलैंकड़'],
+  'ੇ':['ਲਾਂ','लां'], 'ੈ':['ਦੁਲਾਵਾਂ','दुलावां'], 'ੋ':['ਹੋੜਾ','होड़ा'], 'ੌ':['ਕਨੌੜਾ','कनौड़ा'],
+  'ੰ':['ਟਿੱਪੀ','टिप्पी'], 'ਂ':['ਬਿੰਦੀ','बिंदी'], 'ੱ':['ਅੱਧਕ','अद्धक'], '਼':['ਪੈਰ ਬਿੰਦੀ','पैर बिंदी'],
+  'ਆ':['ਐੜਾ ਕੰਨਾ','ऐड़ा कन्ना'], 'ਇ':['ਈੜੀ ਸਿਹਾਰੀ','ईड़ी सिहारी'], 'ਈ':['ਈੜੀ ਬਿਹਾਰੀ','ईड़ी बिहारी'], 'ਏ':['ਈੜੀ ਲਾਂ','ईड़ी लां'],
+  'ਐ':['ਐੜਾ ਦੁਲਾਵਾਂ','ऐड़ा दुलावां'], 'ਉ':['ਊੜਾ ਔਂਕੜ','ऊड़ा औंकड़'], 'ਊ':['ਊੜਾ ਦੁਲੈਂਕੜ','ऊड़ा दुलैंकड़'], 'ਓ':['ਊੜਾ ਹੋੜਾ','ऊड़ा होड़ा'], 'ਔ':['ਐੜਾ ਕਨੌੜਾ','ऐड़ा कनौड़ा'],
+  '੦':['ਸਿਫ਼ਰ','सिफ़र'], '੧':['ਇੱਕ','इक्क'], '੨':['ਦੋ','दो'], '੩':['ਤਿੰਨ','तिन्न'], '੪':['ਚਾਰ','चार'],
+  '੫':['ਪੰਜ','पंज'], '੬':['ਛੇ','छे'], '੭':['ਸੱਤ','सत्त'], '੮':['ਅੱਠ','अट्ठ'], '੯':['ਨੌਂ','नौं']
+};
+'0123456789'.split('').forEach((d, i) => { WNAMES[d] = WNAMES['੦੧੨੩੪੫੬੭੮੯'[i]]; });
+const WMARK = /^[ਁ-ਃ਼-੍ੰੱ]$/;
+// what to do, said when a step is tapped
+const ACT_VERBS = {
+  cut:    {key:'act-cut',    pa:'ਕੱਟੋ',         hi:'कट्टो'},
+  colour: {key:'act-colour', pa:'ਰੰਗ ਭਰੋ',       hi:'रंग भरो'},
+  write:  {key:'act-write',  pa:'ਲਿਖੋ',          hi:'लिखो'},
+  glue:   {key:'act-glue',   pa:'ਚਿਪਕਾਓ',        hi:'चिपकाओ'},
+  draw:   {key:'act-draw',   pa:'ਤਸਵੀਰ ਬਣਾਓ',    hi:'तसवीर बणाओ'},
+  fold:   {key:'act-fold',   pa:'ਮੋੜੋ',          hi:'मोड़ो'},
+  tell:   {key:'act-tell',   pa:'ਦੱਸੋ',          hi:'दस्सो'},
+  give:   {key:'act-give',   pa:'ਦਿਓ',           hi:'दिओ'}
+};
+// the things on the table
+const ACT_TOOLS = {
+  paper:   {key:'tool-paper',    pa:'ਕਾਗ਼ਜ਼',  hi:'काग़ज़', en:'Paper',
+            svg:'<path d="M14 6h26l12 12v40H14z" fill="#fff" stroke="#C9C4E8" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 6v12h12" fill="#E7E3FA" stroke="#C9C4E8" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 28h26M20 36h26M20 44h26M20 52h16" stroke="#8CC4FF" stroke-width="2.6" stroke-linecap="round"/><path d="M18 28v26" stroke="#FF8A8A" stroke-width="2"/>'},
+  pencil:  {key:'tool-pencil',   pa:'ਪੈਨਸਿਲ', hi:'पैनसिल', en:'Pencil',
+            svg:'<g transform="rotate(-45 32 32)"><rect x="12" y="25" width="34" height="14" fill="#FFC83D"/><rect x="12" y="25" width="34" height="5" fill="#FFE08A"/><path d="M46 25l13 7-13 7z" fill="#F3D2A2"/><path d="M54.5 29.6l4.5 2.4-4.5 2.4z" fill="#3B3355"/><rect x="4" y="25" width="8" height="14" rx="3" fill="#FF7AB6"/><rect x="10" y="25" width="4" height="14" fill="#B9B3E0"/></g>'},
+  colours: {key:'tool-colours',  pa:'ਰੰਗ',    hi:'रंग',    en:'Colours',
+            svg:['#FF5A5A', '#FFC83D', '#3FC06A', '#4D8DFF'].map((col, i) => `<g transform="rotate(${-27 + i * 18} 32 62)"><rect x="28" y="16" width="8" height="38" fill="${col}"/><path d="M28 16l4-10 4 10z" fill="#F3D2A2"/><path d="M30.4 10l1.6-4 1.6 4z" fill="${col}"/></g>`).join('')},
+  scissors:{key:'tool-scissors', pa:'ਕੈਂਚੀ',  hi:'कैंची',  en:'Scissors',
+            svg:'<path d="M26 40L46 6M38 40L18 6" stroke="#9AA3C7" stroke-width="5.5" stroke-linecap="round"/><g fill="none" stroke="#FF6B5B" stroke-width="5.5"><circle cx="21" cy="48" r="9"/><circle cx="43" cy="48" r="9"/></g><circle cx="32" cy="23" r="3" fill="#5C5785"/>'},
+  glue:    {key:'tool-glue',     pa:'ਗੂੰਦ',   hi:'गूंद',   en:'Glue',
+            svg:'<rect x="23" y="8" width="18" height="12" rx="4" fill="#FFF6C8" stroke="#E6D9A0" stroke-width="2"/><rect x="20" y="18" width="24" height="40" rx="5" fill="#4DA6FF"/><rect x="20" y="18" width="24" height="9" fill="#2F7FD6"/><rect x="25" y="33" width="14" height="16" rx="3" fill="#fff" opacity=".85"/>'}
+};
+
+let wDefs = null;
+function wEnsureDefs(){
+  if (wDefs) return;
+  wDefs = {};
+  let s = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>';
+  Object.keys(WGLYPHS.glyph).forEach((n, i) => { wDefs[n] = 'wg' + i; s += `<path id="wg${i}" d="${WGLYPHS.glyph[n][0]}"/>`; });
+  document.body.insertAdjacentHTML('beforeend', s + '</defs></svg>');
+}
+// Lay a word (or a few words) out on the lines. Words built by build.py use the stored letter
+// shapes; numbers are put together from their digits; anything else falls back to the font.
+function wInfo(text){
+  wEnsureDefs();
+  const toks = String(text).normalize('NFC').replace(/[!?,.।"“”]/g, '').trim().split(/\s+/).filter(Boolean);
+  const g = [], steps = [], box = [];
+  let x = 0;
+  toks.forEach((tk, ti) => {
+    if (ti) x += WL.gap;
+    let parts = WGLYPHS.word[tk] ? [WGLYPHS.word[tk]] : /^[੦-੯0-9]+$/.test(tk) ? [...tk].map(d => WGLYPHS.word[d]) : null;
+    if (!parts || parts.some(p => !p)){
+      const w = Math.max(600, [...tk].reduce((t, ch) => t + ('ਾਿੀ'.includes(ch) ? 300 : WMARK.test(ch) ? 0 : 680), 0));   // a guess: not built, so drawn in the browser's font
+      g.push({text: tk, x, w, s: steps.length}); box.push([x, WL.head - 40, x + w, WL.base + 20]); steps.push(tk); x += w;
+      return;
+    }
+    parts.forEach(p => {
+      const base = steps.length;
+      p.s.forEach(() => box.push(null));
+      p.s.forEach(l => steps.push(l));
+      p.g.forEach(([n, gx, gy, si]) => {
+        const b = WGLYPHS.glyph[n][1], k = base + si, r = [x + gx + b[0], gy + b[1], x + gx + b[2], gy + b[3]];
+        g.push({n, x: x + gx, y: gy, s: k});
+        box[k] = box[k] ? [Math.min(box[k][0], r[0]), Math.min(box[k][1], r[1]), Math.max(box[k][2], r[2]), Math.max(box[k][3], r[3])] : r;
+      });
+      x += p.w;
+    });
+  });
+  steps.forEach((l, i) => { if (!box[i]) box[i] = [0, 0, 0, 0]; });
+  return {text, g, steps, box, w: Math.max(x, 1)};
+}
+// the paper: red frame, blue headline and base lines, dotted middle line (like a handwriting book)
+function wPaper(x0, x1, k){
+  return `<rect x="${x0}" y="${WL.top}" width="${x1 - x0}" height="${WL.bot - WL.top}" fill="#FFFEF8"/>
+    <path d="M${x0} ${WL.head}H${x1}M${x0} ${WL.base}H${x1}" stroke="#6FB3F5" stroke-width="${2.6 * k}"/>
+    <path d="M${x0} ${WL.mid}H${x1}" stroke="#A9D2FA" stroke-width="${2.2 * k}" stroke-dasharray="${7 * k} ${7 * k}"/>
+    <rect x="${x0}" y="${WL.top}" width="${x1 - x0}" height="${WL.bot - WL.top}" fill="none" stroke="#E5484D" stroke-width="${3.2 * k}"/>`;
+}
+function wGlyph(q){
+  if (q.text != null) return `<text x="${q.x}" y="0" font-size="1000" font-family="${WFONT}">${q.text}</text>`;
+  return `<use href="#${wDefs[q.n]}" x="${q.x}" y="${q.y}"/>`;
+}
+const WFONT = "'Baloo Paaji 2','Noto Sans Gurmukhi','Raavi',sans-serif";
+// One SVG of a word on its paper. o.px = height in px. o.only = draw just that step (for the step boxes).
+function wSVG(w, o = {}){
+  const pad = o.pad != null ? o.pad : 260;
+  let x0 = -pad, x1 = w.w + pad, list = w.g;
+  if (o.only != null){
+    const b = w.box[o.only], cx = (b[0] + b[2]) / 2, half = Math.max(330, (b[2] - b[0]) / 2 + 170);
+    x0 = cx - half; x1 = cx + half; list = w.g.filter(q => q.s === o.only);
+  }
+  const vh = WL.bot - WL.top, vw = x1 - x0;
+  let hpx = o.px || 100, wpx = hpx * vw / vh;
+  if (o.maxW && wpx > o.maxW){ wpx = o.maxW; hpx = wpx * vh / vw; }
+  const k = vh / hpx;
+  let body;
+  if (o.steps){
+    const hl = w.box.map((b, i) => `<rect class="wh" data-s="${i}" x="${b[0] - 70}" y="${b[1] - 70}" width="${b[2] - b[0] + 140}" height="${b[3] - b[1] + 140}" rx="90"/>`).join('');
+    body = hl + w.steps.map((l, i) => `<g class="ws" data-s="${i}">${list.filter(q => q.s === i).map(wGlyph).join('')}</g>`).join('');
+  } else body = `<g class="wink">${list.map(wGlyph).join('')}</g>`;
+  return `<svg class="wsvg" viewBox="${x0} ${WL.top} ${vw} ${vh}" width="${Math.round(wpx)}" height="${Math.round(hpx)}" aria-hidden="true">${wPaper(x0, x1, k)}${body}</svg>`;
+}
+const WICON = {
+  left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',
+  pencil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 20l1.2-4.8L16 4.4a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.8 18.8z" fill="currentColor" fill-opacity=".25"/><path d="M14 6.5l3.5 3.5"/></svg>'
+};
+const wName = l => { const n = WNAMES[l]; return n ? {key:'L-' + l, pa:n[0], hi:n[1]} : null; };
+
+// The activity slide. A = {title:{key,pa,hi,en}, need:[tool ids], steps:[{v:verb id, en}], tip,
+// boards:[{pa, en, items:[{t: text to write, en, say:{key,pa,hi}, pic: html}]}]}
+function writingActivity(root, c, A){
+  const boards = A.boards.filter(b => b.items.length);
+  let bi = 0, open = null;
+  root.innerHTML = `
+    <div class="act-top"><div class="act-trow"><span class="act-chip pop-in">ਆਓ ਬਣਾਈਏ! <span class="en">Activity time</span></span>
+      <button class="act-title drop-in" style="--d:.1s">${A.title.pa}</button></div><div class="act-sub en pop-in" style="--d:.2s">${A.title.en}</div></div>
+    <div class="act-left pop-in" style="--d:.25s">
+      <div class="act-h">ਸਾਨੂੰ ਚਾਹੀਦਾ ਹੈ <span class="en">You need</span></div>
+      <div class="act-tools">${A.need.map(id => { const t = ACT_TOOLS[id]; return `<button class="act-tool" data-t="${id}"><svg viewBox="0 0 64 64">${t.svg}</svg><b>${t.pa}</b><span class="en">${t.en}</span></button>`; }).join('')}</div>
+      <ol class="act-steps">${A.steps.map((s, i) => `<li><button class="act-step" data-i="${i}"><span class="act-n">${gn(i + 1)}</span><span class="act-st"><b>${ACT_VERBS[s.v].pa}</b><span class="en">${s.en}</span></span></button></li>`).join('')}</ol>
+      ${A.tip ? `<div class="act-tip en"><b>Teacher tip:</b> ${A.tip}</div>` : ''}
+    </div>
+    <div class="act-board pop-in" style="--d:.35s">
+      <div class="act-bhead">${boards.length > 1
+        ? `<div class="act-tabs">${boards.map((b, i) => `<button class="act-tab" data-b="${i}">${b.pa} <span class="en">${b.en}</span></button>`).join('')}</div>`
+        : `<div class="act-h">${boards[0].pa || 'ਲਿਖੋ'} <span class="en">${boards[0].en || 'Words to copy'}</span></div>`}
+        <span class="act-hint en">Tap a word to see how to write it</span></div>
+      <div class="act-cards"></div>
+    </div>
+    <div class="wview" hidden></div>`;
+  const cards = $('.act-cards', root), wv = $('.wview', root);
+  $('.act-title', root).addEventListener('click', e => { replay(e.currentTarget, 'boing'); SFX.pop(); Voice.say(A.title); });
+  $$('.act-tool', root).forEach(b => b.addEventListener('click', () => { replay(b, 'boing'); SFX.pop(); Voice.say(ACT_TOOLS[b.dataset.t]); }));
+  $$('.act-step', root).forEach(b => b.addEventListener('click', () => { replay($('.act-n', b), 'boing'); SFX.pop(); Voice.say(ACT_VERBS[A.steps[+b.dataset.i].v]); }));
+  $$('.act-tab', root).forEach(b => b.addEventListener('click', () => { SFX.pop(); showBoard(+b.dataset.b); }));
+
+  function showBoard(i){
+    bi = i;
+    $$('.act-tab', root).forEach(t => t.classList.toggle('on', +t.dataset.b === i));
+    const items = boards[i].items, infos = items.map(it => wInfo(it.t));
+    // biggest letters that still fit every card on the board
+    for (let px = 104; px >= 54; px -= 6){
+      cards.innerHTML = items.map((it, j) => `<button class="wcard pop-in" style="--d:${(j * .05).toFixed(2)}s" data-j="${j}">${it.pic ? `<span class="wpic">${it.pic}</span>` : ''}<span class="wtxt">${wSVG(infos[j], {px, maxW: 760})}${it.en ? `<span class="en">${it.en}</span>` : ''}</span></button>`).join('');
+      if (cards.scrollHeight <= cards.clientHeight + 2) break;
+    }
+    $$('.wcard', cards).forEach(b => b.addEventListener('click', () => { SFX.pop(); showWord(items[+b.dataset.j]); }));
+  }
+
+  // ---- the writing view: one word, written step by step ----
+  function showWord(it){
+    const w = wInfo(it.t), n = w.steps.length;
+    let k = 0, run = 0;
+    open = {next, prev, close};
+    wv.hidden = false; root.classList.add('wv-open');
+    wv.innerHTML = `
+      <div class="wv-top"><button class="pill" id="wv-back">${WICON.left}ਸਾਰੇ ਸ਼ਬਦ <span class="en">All words</span></button>
+        <div class="wv-word">${it.pic ? `<span class="wpic">${it.pic}</span>` : ''}${it.en ? `<span class="en">${it.en}</span>` : ''}</div>
+        <button class="pill" id="wv-say">${ICON.speaker}ਸੁਣੋ <span class="en">Listen</span></button></div>
+      <div class="wv-paper">${wSVG(w, {px: 340, maxW: 1440, steps: true, pad: 300})}</div>
+      <div class="wv-chips">${w.steps.map((l, i) => { const nm = wName(l); return `<button class="wpiece" data-i="${i}"><span class="wc-n">${gn(i + 1)}</span>${wSVG(w, {px: 92, only: i})}<span class="wc-l">${nm ? nm.pa : l}</span></button>`; }).join('')}</div>
+      <div class="wv-acts">
+        <button class="pill" id="wv-prev" aria-label="Back one letter">${WICON.left}</button>
+        <button class="pill gold" id="wv-play">${WICON.pencil}ਲਿਖੋ <span class="en">Write it</span></button>
+        <button class="pill" id="wv-next">ਅਗਲਾ <span class="en">Next</span>${WICON.right}</button>
+      </div>`;
+    const svg = $('.wv-paper svg', wv);
+    function set(nk, speak){
+      k = Math.max(0, Math.min(n, nk));
+      $$('.ws', svg).forEach(g => { const s = +g.dataset.s; g.setAttribute('class', 'ws ' + (s < k - 1 ? 'done' : s === k - 1 ? 'cur' : 'todo')); });
+      $$('.wh', svg).forEach(r => r.classList.toggle('on', +r.dataset.s === k - 1));
+      $$('.wpiece', wv).forEach(b => { const i = +b.dataset.i; b.classList.toggle('on', i === k - 1); b.classList.toggle('done', i < k - 1); });
+      $('#wv-prev', wv).disabled = k === 0;
+      svg.classList.remove('all');
+      if (speak && k > 0){ SFX.pop(); const nm = wName(w.steps[k - 1]); if (nm) return Voice.say(nm); }
+      return Promise.resolve();
+    }
+    function finished(){
+      $$('.ws', svg).forEach(g => g.setAttribute('class', 'ws done'));
+      $$('.wh', svg).forEach(r => r.classList.remove('on'));
+      svg.classList.add('all'); replay(svg, 'shine');
+      SFX.ding(); burstAt(svg, 50);
+      if (!c.praised) c.praised = new Set();
+      if (!c.praised.has('w:' + it.t)){ c.praised.add('w:' + it.t); award(svg, 1); }
+      c.later(() => Voice.say(it.say), 350);
+    }
+    async function play(){
+      const my = ++run;
+      set(0); await c.wait(450);
+      for (let i = 1; i <= n; i++){
+        if (my !== run || !c.alive) return;
+        await Promise.all([set(i, true), c.wait(1000)]);
+      }
+      if (my === run && c.alive) finished();
+    }
+    function next(){ run++; if (k >= n){ close(); return; } set(k + 1, true); if (k === n) c.later(finished, 700); }
+    function prev(){ run++; if (k <= 0){ close(); return; } set(k - 1); }
+    function close(){ run++; Voice.stop(); open = null; wv.hidden = true; wv.innerHTML = ''; root.classList.remove('wv-open'); }
+    $('#wv-back', wv).addEventListener('click', () => { SFX.pop(); close(); });
+    $('#wv-say', wv).addEventListener('click', () => { replay(svg, 'shine'); Voice.say(it.say); });
+    $('#wv-play', wv).addEventListener('click', play);
+    $('#wv-next', wv).addEventListener('click', next);
+    $('#wv-prev', wv).addEventListener('click', prev);
+    $$('.wpiece', wv).forEach(b => b.addEventListener('click', () => { run++; set(+b.dataset.i + 1, true); if (k === n) c.later(finished, 700); }));
+    set(0);
+    Voice.say(it.say);
+    c.later(() => { if (open && open.next === next && run === 0) play(); }, 1300);   // writes itself once, unless the teacher has already started
+  }
+  // the clicker / arrow keys step through the letters while a word is open
+  c.onNext = () => { if (open){ open.next(); return true; } return false; };
+  c.onPrev = () => { if (open){ open.prev(); return true; } return false; };
+  showBoard(0);
+  c.later(() => Voice.say(A.title), 700);
+}
+// letter outlines (Baloo Paaji 2) for the words on the writing board
+const WGLYPHS = {"glyph":{"Na.gm":["M189 8Q162 8 130 -12Q98 -32 75 -73Q52 -114 52 -175Q52 -241 80 -289Q108 -337 155 -368Q202 -399 258 -412V-518H1Q-15 -518 -22 -528Q-30 -537 -30 -555Q-30 -562 -28 -572Q-27 -582 -24 -590H610Q627 -590 634 -580Q642 -571 642 -553Q642 -545 640 -536Q638 -526 636 -518H349V-412Q408 -400 456 -368Q503 -336 532 -287Q560 -238 560 -174Q560 -115 538 -74Q517 -34 485 -13Q453 8 424 8Q399 8 387 -7Q375 -22 375 -45V-52Q393 -58 414 -72Q434 -87 448 -114Q463 -140 463 -181Q463 -226 440 -260Q417 -295 381 -316Q345 -337 304 -340Q264 -336 228 -315Q193 -294 170 -260Q148 -226 148 -181Q148 -141 163 -114Q178 -88 199 -73Q220 -58 237 -52V-45Q237 -23 226 -8Q216 8 189 8Z",[-30,-590,642,8]],"Va.gm":["M396 10Q300 10 238 -44Q179 -93 161 -174Q109 -178 74 -206Q34 -238 34 -299Q34 -355 72 -386Q109 -418 173 -418H404V-518H1Q-15 -518 -22 -528Q-30 -537 -30 -555Q-30 -563 -28 -572Q-27 -582 -24 -590H565Q582 -590 589 -580Q596 -571 596 -553Q596 -545 594 -536Q593 -526 591 -518H496V-398Q496 -371 486 -359Q476 -347 448 -347H183Q157 -347 144 -335Q130 -323 130 -301Q130 -279 144 -264Q157 -250 183 -250H486Q491 -243 494 -234Q496 -224 496 -213Q496 -202 493 -192Q490 -183 486 -176H253Q269 -123 307 -95Q349 -63 401 -63Q432 -63 452 -70Q471 -76 487 -84Q495 -79 502 -68Q509 -57 509 -44Q509 -17 478 -4Q446 10 396 10Z",[-30,-590,596,10]],"MatraEeBindi.gm":["M-162 -548Q-180 -615 -222 -662Q-263 -708 -318 -734Q-372 -761 -430 -764Q-432 -771 -434 -778Q-435 -784 -435 -792Q-435 -814 -420 -829Q-404 -844 -375 -844Q-331 -844 -284 -822Q-238 -801 -196 -762Q-155 -723 -124 -669Q-94 -615 -81 -548ZM-81 -731Q-102 -731 -116 -746Q-131 -761 -131 -781Q-131 -804 -116 -817Q-101 -830 -81 -830Q-61 -830 -46 -817Q-31 -804 -31 -781Q-31 -761 -45 -746Q-59 -731 -81 -731Z",[-435,-844,-31,-548]],"Sa.gm":["M98 -69Q74 -69 58 -85Q41 -101 38 -122Q59 -138 76 -166Q92 -193 102 -237Q113 -281 113 -346Q113 -386 108 -437Q103 -483 92 -518H1Q-15 -518 -22 -528Q-30 -537 -30 -555Q-30 -563 -28 -572Q-27 -582 -24 -590H591Q608 -590 615 -580Q622 -570 622 -553Q622 -545 620 -536Q619 -526 617 -518H510V0Q503 1 492 3Q480 5 469 5Q444 5 430 -5Q417 -15 417 -39V-233H203Q192 -152 165 -111Q137 -69 98 -69ZM187 -518Q193 -495 197 -467Q202 -433 206 -399Q209 -365 208 -337Q208 -324 208 -312H417V-518Z",[-30,-590,622,5]],"MatraAa.gm":["M131 -209Q106 -209 92 -218Q79 -228 79 -253V-518H1Q-15 -518 -22 -528Q-30 -537 -30 -555Q-30 -563 -28 -572Q-27 -582 -24 -590H249Q265 -590 272 -581Q280 -572 280 -554Q280 -546 278 -536Q277 -526 274 -518H171V-214Q164 -213 154 -211Q143 -209 131 -209Z",[-30,-590,280,-209]],"La.gm":["M353 -197Q319 -212 281 -247Q252 -272 230 -304Q213 -297 198 -284Q177 -267 164 -242Q151 -216 151 -182Q151 -136 170 -110Q188 -84 212 -72Q237 -59 256 -54Q257 -50 257 -46V-39Q257 -19 245 -5Q233 9 208 9Q187 9 161 -1Q135 -11 111 -34Q87 -56 71 -91Q55 -126 55 -176Q55 -223 69 -258Q83 -293 106 -318Q129 -342 154 -358Q171 -368 187 -375Q172 -409 163 -447Q153 -483 148 -518H1Q-15 -518 -22 -528Q-30 -537 -30 -555Q-30 -562 -28 -572Q-27 -582 -24 -590H701Q717 -590 724 -580Q732 -571 732 -553Q732 -545 731 -536Q730 -526 727 -518H548Q543 -482 536 -447Q529 -410 514 -376Q532 -369 552 -357Q577 -342 600 -318Q622 -293 636 -258Q651 -223 651 -175Q651 -127 636 -92Q620 -57 596 -34Q572 -12 546 -2Q519 9 497 9Q473 9 460 -6Q448 -20 448 -40V-47Q448 -51 449 -55Q469 -59 494 -72Q519 -84 536 -110Q554 -136 554 -181Q554 -215 541 -241Q528 -267 508 -284Q491 -298 473 -306Q450 -271 420 -243Q383 -208 353 -197ZM243 -518Q248 -474 262 -430Q277 -381 302 -343Q326 -305 354 -285Q382 -307 404 -344Q426 -382 440 -430Q452 -473 455 -518Z",[-30,-590,732,9]],"Da.gm":["M0 -518Q-17 -518 -24 -528Q-31 -537 -31 -555Q-31 -563 -30 -572Q-28 -582 -26 -590H598Q615 -590 622 -580Q629 -571 629 -553Q629 -545 628 -536Q626 -526 624 -518H523V-325Q523 -297 512 -284Q501 -271 470 -271H189Q193 -196 219 -153Q245 -108 288 -90Q331 -72 381 -72Q419 -72 445 -81Q471 -90 488 -102Q506 -115 517 -127Q532 -122 544 -109Q555 -96 555 -79Q555 -66 548 -53Q540 -40 522 -27Q501 -13 466 -2Q430 9 380 9Q307 9 246 -17Q184 -43 144 -102Q105 -161 97 -261Q72 -264 51 -282Q30 -301 30 -334Q30 -373 57 -396Q84 -418 122 -418Q140 -418 155 -412Q170 -407 179 -401L183 -348H432V-518Z",[-31,-590,629,9]],"Ka.gm":["M478 10Q465 10 454 7Q442 4 434 -1Q435 -17 436 -34Q436 -51 436 -69Q436 -94 434 -130Q433 -156 428 -181Q413 -164 391 -148Q361 -126 321 -113Q281 -100 233 -100Q173 -100 129 -120Q85 -140 60 -176Q35 -212 35 -261Q35 -310 59 -347Q83 -384 127 -404Q171 -424 230 -424Q304 -424 359 -392Q398 -369 426 -338Q431 -354 435 -373Q442 -410 446 -451Q449 -486 449 -518H1Q-15 -518 -22 -528Q-30 -537 -30 -555Q-30 -562 -28 -572Q-27 -582 -24 -590H610Q626 -590 634 -580Q641 -571 641 -553Q641 -545 640 -536Q638 -527 635 -518H545Q544 -471 536 -425Q526 -370 510 -321Q499 -290 486 -264Q508 -222 520 -173Q533 -118 533 -70Q533 -22 518 -6Q503 10 478 10ZM396 -262Q384 -281 365 -298Q339 -319 306 -332Q274 -345 239 -345Q187 -345 160 -320Q132 -295 132 -261Q132 -226 160 -204Q187 -181 241 -181Q277 -181 308 -194Q340 -206 364 -226Q384 -243 396 -262Z",[-30,-590,641,10]],"Ra.gm":["M289 8Q223 8 166 -20Q109 -47 74 -98Q40 -150 40 -222Q40 -299 87 -344Q134 -388 222 -388H390V-518H1Q-15 -518 -22 -528Q-30 -537 -30 -555Q-30 -562 -28 -572Q-27 -582 -24 -590H561Q578 -590 586 -580Q593 -571 593 -553Q593 -545 592 -536Q590 -526 587 -518H483V-155Q483 -82 436 -37Q389 8 289 8ZM390 -310H227Q181 -310 158 -284Q136 -259 136 -221Q136 -173 158 -140Q181 -107 216 -90Q251 -74 289 -74Q341 -74 366 -96Q390 -119 390 -162Z",[-30,-590,593,8]],"Dda.gm":["M260 11Q152 11 95 -28Q38 -68 38 -130Q38 -183 76 -215Q114 -247 177 -247Q235 -247 280 -226Q324 -204 355 -168Q376 -143 390 -114Q405 -126 415 -143Q431 -171 431 -205Q431 -251 409 -279Q387 -307 363 -318Q332 -310 296 -305Q261 -300 214 -300Q147 -300 116 -314Q86 -328 86 -361Q86 -374 91 -384Q96 -395 101 -401Q170 -399 236 -397Q301 -395 366 -394Q383 -412 401 -451Q415 -483 420 -518H3Q-14 -518 -22 -528Q-29 -537 -29 -555Q-29 -562 -28 -572Q-26 -582 -23 -590H579Q595 -590 602 -580Q610 -571 610 -553Q610 -545 608 -536Q607 -526 604 -518H516Q514 -492 504 -465Q492 -431 474 -403Q457 -375 437 -359Q472 -339 498 -300Q524 -260 524 -200Q524 -138 492 -90Q459 -43 400 -16Q340 11 260 11ZM324 -76Q306 -118 274 -142Q234 -172 185 -172Q163 -172 148 -161Q132 -150 132 -127Q132 -102 162 -84Q192 -66 256 -66Q276 -66 297 -70Q311 -72 324 -76Z",[-29,-590,610,11]],"Bindi.gm":["M-127 -661Q-154 -661 -172 -680Q-190 -698 -190 -724Q-190 -752 -171 -769Q-152 -786 -127 -786Q-102 -786 -84 -769Q-65 -752 -65 -724Q-65 -698 -82 -680Q-100 -661 -127 -661Z",[-190,-786,-65,-661]],"Ma.gm":["M101 -69Q75 -69 60 -85Q44 -101 41 -122Q61 -138 78 -166Q95 -195 106 -240Q116 -284 116 -350Q116 -389 110 -436Q105 -483 94 -518H4Q-12 -518 -20 -528Q-27 -537 -27 -555Q-27 -562 -26 -572Q-24 -582 -21 -590H164Q174 -569 186 -530Q197 -490 204 -441Q211 -392 211 -343Q211 -330 211 -318H416V-536Q416 -564 427 -577Q438 -590 468 -590H590Q606 -590 614 -580Q621 -571 621 -553Q621 -545 620 -536Q618 -526 615 -518H509V0Q502 1 490 3Q479 5 468 5Q443 5 430 -5Q416 -15 416 -39V-238H205Q195 -153 167 -112Q138 -69 101 -69Z",[-27,-590,621,5]],"MatraU.gm":["M-288 166Q-364 166 -410 146Q-455 125 -455 96Q-455 80 -446 70Q-438 60 -426 55Q-410 67 -376 79Q-343 91 -288 91Q-234 91 -200 79Q-166 67 -150 55Q-138 60 -130 70Q-122 80 -122 96Q-122 125 -166 146Q-210 166 -288 166Z",[-455,55,-122,166]],"Ba.gm":["M-1 -518Q-17 -519 -24 -528Q-32 -538 -32 -555Q-32 -563 -30 -572Q-28 -582 -26 -590H598Q615 -590 622 -580Q630 -570 630 -553Q630 -545 628 -536Q627 -526 625 -518H518V0Q511 1 500 3Q489 5 478 5Q452 5 438 -4Q425 -14 425 -38V-104Q408 -96 386 -90Q351 -80 309 -80Q237 -80 184 -101Q132 -122 98 -156Q64 -191 50 -232Q57 -267 83 -302Q107 -336 143 -351Q111 -373 90 -412Q65 -456 61 -518ZM425 -183V-308H275Q226 -308 196 -288Q166 -267 154 -236Q167 -204 205 -180Q243 -157 311 -157Q356 -157 389 -168Q410 -175 425 -183ZM425 -382V-518H158Q162 -462 183 -430Q204 -395 227 -382Z",[-32,-590,630,5]],"MatraIi.gm":["M134 5Q109 5 96 -5Q82 -15 82 -39V-518H3Q-14 -518 -22 -528Q-29 -537 -29 -555Q-29 -563 -27 -572Q-25 -582 -23 -590H82V-679Q82 -730 55 -754Q28 -778 -11 -778Q-51 -778 -74 -754Q-96 -730 -96 -693Q-96 -683 -96 -674Q-95 -666 -94 -658Q-102 -653 -114 -650Q-125 -646 -138 -646Q-161 -646 -174 -662Q-188 -679 -188 -710Q-188 -751 -166 -784Q-145 -818 -105 -838Q-65 -858 -9 -858Q72 -858 123 -813Q174 -768 174 -682V-590H256Q272 -590 280 -581Q287 -572 287 -554Q287 -546 286 -536Q284 -526 281 -518H175V0Q168 1 157 3Q146 5 134 5Z",[-188,-858,287,5]],"VowelAa.gm":["M621 5Q595 5 581 -5Q567 -15 567 -39V-233H439Q429 -162 399 -122Q368 -80 328 -80Q303 -80 287 -94Q271 -107 268 -131Q299 -158 324 -204Q348 -250 348 -317Q348 -343 345 -366Q342 -390 336 -410Q316 -401 288 -382Q260 -364 231 -339Q211 -321 192 -300Q181 -256 159 -228Q129 -190 93 -190Q68 -190 52 -204Q37 -219 35 -242Q52 -259 70 -282Q88 -306 100 -340Q111 -374 111 -420Q111 -449 106 -472Q102 -495 94 -518H1Q-15 -518 -22 -528Q-30 -539 -30 -557Q-30 -564 -28 -574Q-27 -583 -24 -590H161Q175 -567 189 -521Q200 -480 203 -422Q227 -443 254 -461Q287 -482 322 -498Q356 -513 387 -523Q407 -494 425 -438Q442 -382 443 -312H567V-538Q567 -565 579 -578Q591 -590 621 -590H990Q1006 -590 1014 -581Q1021 -572 1021 -554Q1021 -546 1020 -536Q1018 -526 1015 -518H912V-214Q905 -213 894 -211Q884 -209 872 -209Q847 -209 834 -218Q820 -228 820 -253V-518H660V0Q653 1 642 3Q632 5 621 5Z",[-30,-590,1021,5]],"Dha.gm":["M1 -518Q-15 -518 -22 -528Q-30 -537 -30 -555Q-30 -563 -28 -572Q-27 -582 -24 -590H600Q617 -590 624 -580Q631 -570 631 -553Q631 -545 630 -536Q628 -526 625 -518H518V0Q511 1 500 3Q490 5 478 5Q453 5 439 -5Q425 -15 425 -39V-130Q408 -119 378 -110Q343 -99 297 -99Q197 -99 134 -140Q71 -181 43 -247Q68 -286 84 -332Q101 -378 101 -437Q101 -459 97 -487Q93 -505 89 -518ZM425 -221V-518H186Q190 -502 193 -485Q197 -459 197 -436Q197 -371 182 -328Q167 -285 150 -252Q165 -225 204 -204Q244 -182 299 -182Q348 -182 381 -196Q409 -207 425 -221Z",[-30,-590,631,5]],"VowelIi.gm":["M1 -518Q-15 -518 -22 -528Q-30 -537 -30 -555Q-30 -563 -28 -572Q-27 -582 -24 -590H664V-679Q664 -730 637 -754Q610 -778 571 -778Q531 -778 508 -754Q486 -730 486 -693Q486 -683 486 -674Q487 -666 488 -658Q480 -653 468 -650Q457 -646 444 -646Q421 -646 408 -662Q394 -679 394 -710Q394 -751 416 -784Q437 -818 477 -838Q517 -858 573 -858Q654 -858 705 -813Q756 -768 756 -682V-590H838Q854 -590 862 -581Q869 -572 869 -554Q869 -546 868 -536Q866 -526 863 -518H757V0Q750 1 739 3Q728 5 716 5Q691 5 678 -5Q664 -15 664 -39V-518H508V-330Q508 -303 496 -290Q485 -278 454 -278H324Q281 -278 246 -264Q211 -250 188 -226Q165 -203 156 -175Q167 -144 193 -120Q219 -97 256 -84Q294 -72 337 -72Q402 -72 443 -90Q484 -109 504 -125Q521 -118 530 -106Q539 -95 539 -78Q539 -63 530 -51Q522 -39 509 -30Q483 -14 440 -2Q398 11 334 11Q259 11 200 -13Q142 -37 104 -78Q66 -120 52 -173Q65 -226 106 -269Q139 -304 180 -323Q158 -336 138 -357Q109 -386 92 -430Q77 -469 74 -518ZM275 -355Q296 -357 315 -357H416V-518H172Q177 -460 206 -416Q232 -375 275 -355Z",[-30,-858,869,11]],"Ja.gm":["M1 -518Q-15 -518 -22 -528Q-30 -537 -30 -555Q-30 -563 -28 -572Q-27 -582 -24 -590H599Q615 -590 622 -581Q630 -572 630 -554Q630 -546 628 -536Q627 -526 624 -518H518V0Q511 1 500 3Q489 5 478 5Q453 5 439 -5Q425 -15 425 -39V-257H202Q203 -253 203 -249Q205 -225 205 -193Q205 -120 192 -76Q180 -33 160 -14Q139 6 114 6Q90 6 76 -6Q63 -19 58 -38Q82 -60 100 -106Q117 -153 119 -216Q119 -233 118 -245Q118 -247 118 -250Q91 -253 72 -270Q49 -290 49 -325Q49 -360 73 -382Q97 -404 133 -404Q151 -404 165 -399Q179 -394 186 -388L195 -334H425V-518Z",[-30,-590,630,6]],"Tippi.gm":["M-210 -643Q-230 -643 -244 -656Q-258 -669 -258 -703Q-258 -741 -240 -767Q-222 -793 -192 -807Q-163 -821 -128 -821Q-93 -821 -64 -806Q-35 -792 -18 -766Q0 -740 0 -703Q0 -668 -13 -656Q-26 -643 -46 -643Q-66 -643 -79 -655Q-75 -660 -74 -670Q-72 -680 -72 -688Q-72 -718 -88 -733Q-105 -748 -128 -748Q-153 -748 -169 -732Q-185 -716 -185 -688Q-185 -680 -183 -670Q-181 -660 -179 -655Q-184 -650 -192 -646Q-200 -643 -210 -643Z",[-258,-821,0,-643]],"Pa.gm":["M428 -536Q428 -564 440 -577Q452 -590 481 -590H603Q620 -590 627 -580Q634 -571 634 -553Q634 -545 632 -536Q631 -526 628 -518H521V0Q514 1 504 3Q493 5 481 5Q456 5 442 -5Q428 -15 428 -39V-137Q413 -130 383 -120Q347 -109 300 -109Q200 -109 137 -150Q74 -191 46 -256Q69 -292 86 -339Q104 -386 104 -438Q104 -459 100 -482Q97 -504 92 -518H4Q-12 -518 -20 -528Q-27 -537 -27 -555Q-27 -563 -26 -572Q-24 -582 -21 -590H164Q178 -563 189 -524Q200 -485 200 -437Q200 -377 184 -332Q167 -287 153 -262Q168 -235 208 -213Q247 -191 302 -191Q352 -191 384 -204Q413 -216 428 -227Z",[-27,-590,634,5]],"Bha.gm":["M268 10Q204 10 154 -4Q105 -18 76 -37Q59 -49 52 -61Q44 -73 44 -87Q44 -105 56 -118Q68 -132 83 -137Q110 -112 156 -91Q202 -70 267 -70Q352 -70 398 -108Q444 -147 444 -201Q444 -226 438 -242Q436 -247 432 -254Q404 -223 363 -205Q315 -183 256 -183Q201 -183 160 -200Q120 -217 98 -247Q76 -277 76 -317Q76 -376 123 -413Q170 -450 248 -450Q307 -450 356 -429Q397 -411 425 -387Q434 -412 439 -446Q443 -482 444 -518H10Q-7 -518 -14 -527Q-21 -536 -21 -554Q-21 -562 -20 -572Q-18 -582 -16 -590H603Q619 -590 626 -580Q633 -570 633 -552Q633 -544 632 -535Q630 -526 627 -518H538Q538 -457 524 -406Q511 -358 491 -323Q503 -307 514 -287Q535 -248 535 -196Q535 -132 502 -86Q469 -40 409 -15Q349 10 268 10ZM392 -318Q370 -342 336 -358Q294 -376 255 -376Q214 -376 192 -360Q171 -343 171 -317Q171 -292 193 -276Q215 -259 258 -259Q301 -259 340 -277Q371 -291 392 -318Z",[-21,-590,633,10]],"MatraAi.gm":["M-169 -567Q-194 -595 -238 -618Q-282 -641 -334 -656Q-387 -670 -438 -670Q-440 -677 -442 -684Q-443 -691 -443 -699Q-443 -722 -430 -734Q-416 -747 -389 -747Q-353 -747 -316 -735Q-279 -723 -245 -703Q-211 -683 -184 -660Q-158 -637 -143 -615L-141 -616Q-154 -672 -187 -714Q-220 -757 -266 -784Q-312 -811 -364 -820L-366 -830Q-367 -835 -367 -841Q-367 -863 -352 -874Q-338 -886 -315 -886Q-280 -886 -239 -866Q-198 -846 -162 -808Q-126 -771 -104 -716Q-81 -660 -81 -588Q-81 -581 -82 -574Q-82 -566 -84 -560L-169 -533Z",[-443,-886,-81,-533]],"Nna.gm":["M322 10Q242 10 182 -14Q123 -38 84 -80Q45 -121 27 -173Q56 -241 114 -278Q173 -315 243 -315Q269 -315 290 -310Q310 -305 326 -298L347 -351Q292 -370 246 -406Q192 -447 163 -518H1Q-15 -518 -22 -528Q-30 -537 -30 -555Q-30 -562 -28 -572Q-27 -582 -24 -590H573Q590 -590 597 -580Q604 -571 604 -553Q604 -545 602 -536Q601 -526 599 -518H270Q287 -486 319 -461Q355 -432 404 -416Q453 -400 507 -400H533Q536 -395 538 -387Q540 -379 540 -370Q540 -352 528 -339Q515 -326 484 -326Q469 -326 450 -328Q440 -329 430 -331L377 -200Q351 -216 320 -227Q288 -238 257 -238Q214 -238 180 -220Q146 -202 131 -171Q154 -125 206 -98Q259 -70 325 -70Q391 -70 431 -89Q471 -108 495 -126Q508 -120 518 -108Q529 -96 529 -80Q529 -66 522 -55Q515 -44 500 -33Q478 -16 432 -3Q386 10 322 10Z",[-30,-590,604,10]],"zero.gm":["M320 -8Q239 -8 178 -41Q116 -74 82 -136Q48 -199 48 -283Q48 -369 82 -432Q117 -496 178 -531Q239 -566 319 -566Q400 -566 460 -531Q520 -496 554 -434Q587 -371 587 -287Q587 -201 554 -138Q521 -75 461 -42Q401 -8 320 -8ZM320 -88Q373 -88 411 -113Q449 -138 470 -182Q490 -227 490 -287Q490 -347 469 -392Q448 -436 410 -461Q371 -486 319 -486Q241 -486 193 -432Q145 -377 145 -284Q145 -225 166 -181Q188 -137 228 -112Q267 -88 320 -88Z",[48,-566,587,-8]],"one.gm":["M383 9Q358 9 344 0Q331 -10 331 -34V-278Q321 -267 294 -255Q266 -243 227 -243Q183 -243 140 -261Q98 -279 72 -318Q45 -357 45 -417Q45 -473 70 -513Q94 -553 136 -575Q178 -597 232 -597Q288 -597 330 -574Q373 -552 397 -512Q421 -473 421 -418V4Q415 5 404 7Q394 9 383 9ZM234 -318Q274 -318 302 -342Q331 -366 331 -417Q331 -469 302 -494Q273 -520 234 -520Q193 -520 165 -494Q137 -467 137 -418Q137 -370 165 -344Q193 -318 234 -318Z",[45,-597,421,9]],"two.gm":["M348 22Q307 -23 271 -63Q235 -103 201 -141Q163 -141 130 -152Q96 -162 75 -182Q54 -203 54 -233Q54 -255 66 -271Q77 -287 89 -292Q110 -284 132 -272Q155 -261 178 -248Q200 -236 219 -224Q255 -229 289 -246Q323 -263 346 -294Q368 -326 368 -372Q368 -414 349 -446Q330 -479 297 -497Q264 -515 221 -515Q180 -515 148 -504Q117 -492 101 -481Q92 -488 84 -500Q77 -512 77 -527Q77 -556 118 -576Q160 -596 227 -596Q294 -596 348 -570Q401 -544 432 -495Q464 -446 464 -376Q464 -314 438 -270Q413 -226 373 -199Q333 -172 289 -159Q307 -145 328 -128Q350 -112 370 -94Q390 -77 403 -60Q416 -44 416 -29Q416 -2 398 10Q379 22 348 22Z",[54,-596,464,22]],"three.gm":["M349 132Q341 132 334 132Q328 131 323 129Q291 93 266 62Q240 30 214 0Q173 -1 136 -13Q98 -25 74 -47Q51 -69 51 -102Q51 -125 65 -142Q79 -158 99 -162Q130 -143 160 -124Q189 -106 229 -81Q235 -80 243 -80Q251 -79 258 -79Q318 -79 356 -106Q393 -132 393 -181Q393 -214 376 -238Q358 -261 336 -272Q311 -266 284 -262Q257 -259 221 -259Q161 -259 140 -274Q118 -288 118 -315Q118 -328 122 -336Q125 -345 130 -353Q154 -353 181 -352Q208 -351 236 -350Q264 -349 291 -348Q318 -348 341 -348Q384 -371 384 -422Q384 -445 371 -468Q358 -490 328 -504Q298 -518 248 -518Q194 -518 158 -504Q123 -489 101 -472Q90 -477 82 -490Q74 -503 74 -516Q74 -536 94 -554Q113 -573 154 -585Q194 -597 256 -597Q326 -597 376 -576Q426 -554 452 -516Q479 -478 479 -429Q479 -380 458 -352Q437 -324 415 -307Q442 -291 465 -258Q488 -226 488 -177Q488 -126 464 -90Q441 -54 402 -34Q364 -15 317 -11Q347 15 372 40Q398 65 398 87Q398 110 384 121Q370 132 349 132Z",[51,-597,488,132]],"four.gm":["M308 9Q243 9 194 -10Q145 -29 118 -66Q91 -102 91 -154Q91 -192 106 -220Q120 -248 142 -267Q165 -286 188 -295Q160 -306 130 -327Q101 -348 81 -382Q61 -415 61 -461Q61 -505 78 -534Q95 -564 120 -580Q145 -596 171 -596Q187 -596 198 -588Q208 -580 213 -568Q218 -556 218 -543Q192 -533 174 -513Q157 -493 157 -457Q157 -416 194 -379Q230 -342 308 -331Q362 -337 394 -356Q427 -376 442 -403Q458 -430 458 -457Q458 -493 441 -512Q424 -532 397 -543Q398 -553 401 -565Q404 -577 414 -586Q425 -596 446 -596Q473 -596 498 -580Q523 -564 539 -534Q555 -504 555 -459Q555 -416 536 -384Q517 -351 488 -330Q459 -308 426 -295Q451 -285 473 -266Q495 -246 510 -218Q524 -191 524 -154Q524 -101 496 -64Q469 -28 420 -10Q371 9 308 9ZM308 -70Q369 -70 398 -95Q428 -120 428 -159Q428 -197 396 -226Q364 -255 307 -264Q247 -255 217 -226Q187 -198 187 -159Q187 -118 220 -94Q252 -70 308 -70Z",[61,-596,555,9]],"five.gm":["M473 -594Q498 -594 512 -584Q526 -575 526 -550V0Q519 1 508 3Q497 5 486 5Q461 5 447 -5Q433 -15 433 -39V-136Q419 -129 390 -120Q354 -109 308 -109Q209 -109 146 -150Q82 -191 54 -256Q78 -293 94 -338Q111 -384 111 -429Q111 -473 100 -505Q88 -537 69 -559Q76 -577 92 -587Q107 -597 124 -597Q149 -597 168 -578Q187 -558 198 -522Q208 -485 208 -434Q208 -374 192 -329Q175 -284 161 -262Q176 -234 216 -212Q256 -191 311 -191Q359 -191 392 -204Q419 -215 433 -225V-589Q440 -591 451 -592Q462 -594 473 -594Z",[54,-597,526,5]],"six.gm":["M315 9Q243 9 187 -12Q131 -33 100 -75Q68 -117 68 -179Q68 -227 88 -260Q108 -292 136 -311Q110 -328 92 -356Q75 -385 75 -425Q75 -504 136 -548Q198 -591 300 -591H305Q302 -596 300 -602Q290 -626 290 -646Q290 -681 306 -706Q323 -730 351 -744Q379 -757 412 -757Q454 -757 474 -740Q493 -724 493 -701Q493 -688 488 -678Q482 -669 476 -664Q469 -669 457 -672Q445 -676 433 -676Q409 -676 394 -663Q379 -650 379 -625Q379 -608 387 -595Q390 -589 393 -584Q414 -580 433 -573Q460 -562 478 -546Q495 -531 495 -512Q495 -493 484 -478Q472 -464 456 -459L353 -511Q341 -513 329 -514Q317 -514 306 -514Q241 -514 206 -488Q172 -461 172 -419Q172 -392 184 -374Q195 -357 214 -343L443 -346Q449 -339 454 -328Q458 -317 458 -304Q458 -279 438 -266Q419 -252 368 -252Q318 -252 280 -259Q243 -266 212 -273Q195 -264 180 -239Q166 -214 166 -184Q166 -130 208 -100Q251 -71 324 -71Q375 -71 412 -87Q448 -103 468 -120Q482 -115 491 -104Q500 -92 500 -77Q500 -55 478 -36Q457 -16 416 -4Q374 9 315 9Z",[68,-757,500,9]],"seven.gm":["M131 8Q92 8 70 -4Q47 -16 47 -43Q47 -54 52 -66Q56 -77 62 -83Q74 -80 88 -78Q102 -76 118 -76Q174 -76 226 -96Q278 -115 319 -152Q360 -188 384 -240Q409 -292 409 -357Q409 -432 370 -474Q331 -515 271 -515Q230 -515 202 -498Q175 -482 162 -456Q148 -429 148 -397Q148 -384 150 -375Q151 -366 153 -357Q146 -351 136 -346Q126 -342 111 -342Q89 -342 72 -358Q54 -374 54 -413Q54 -464 80 -506Q105 -547 154 -571Q202 -595 271 -595Q340 -595 392 -566Q445 -538 475 -485Q505 -432 505 -356Q505 -275 476 -208Q446 -142 394 -94Q342 -45 274 -18Q207 8 131 8Z",[47,-595,505,8]],"eight.gm":["M428 7Q362 7 304 -12Q246 -32 201 -75Q156 -118 129 -188Q102 -259 98 -359Q74 -362 54 -381Q34 -400 34 -434Q34 -459 46 -478Q57 -496 78 -506Q98 -516 124 -516Q142 -516 158 -511Q174 -506 182 -499L186 -445H506Q523 -445 530 -435Q538 -425 538 -406Q538 -400 536 -388Q535 -377 532 -368H190Q194 -265 225 -200Q256 -135 310 -105Q363 -75 431 -75Q465 -75 489 -82Q513 -90 527 -97Q536 -93 544 -80Q553 -68 553 -53Q553 -39 546 -30Q538 -20 525 -13Q512 -4 486 2Q459 7 428 7Z",[34,-516,553,7]],"nine.gm":["M428 7Q362 7 304 -12Q246 -32 201 -75Q156 -118 129 -188Q102 -259 98 -359Q74 -362 54 -381Q34 -400 34 -434Q34 -459 46 -478Q57 -496 78 -506Q98 -516 124 -516Q142 -516 158 -511Q174 -506 182 -499L186 -445H415Q404 -456 397 -472Q387 -492 387 -518Q387 -550 402 -574Q417 -599 444 -612Q472 -626 507 -626Q546 -626 566 -610Q586 -594 586 -571Q586 -559 580 -550Q574 -540 568 -535Q561 -540 551 -544Q541 -547 529 -547Q504 -547 489 -534Q474 -520 474 -494Q474 -476 482 -462Q487 -452 494 -445H506Q523 -445 530 -435Q538 -425 538 -406Q538 -400 536 -388Q535 -377 532 -368H190Q194 -265 225 -200Q256 -135 310 -105Q363 -75 431 -75Q465 -75 489 -82Q513 -90 527 -97Q536 -93 544 -80Q553 -68 553 -53Q553 -39 546 -30Q538 -20 525 -13Q512 -4 486 2Q459 7 428 7Z",[34,-626,586,7]],"L:zero":["M294 14Q222 14 166 -21Q111 -56 80 -126Q49 -197 49 -304Q49 -416 83 -486Q117 -555 173 -588Q229 -621 294 -621Q360 -621 416 -588Q472 -554 506 -484Q540 -415 540 -304Q540 -198 508 -128Q477 -57 422 -22Q367 14 294 14ZM294 -71Q361 -71 398 -131Q435 -191 435 -304Q435 -386 416 -437Q397 -488 366 -512Q334 -536 294 -536Q255 -536 223 -512Q191 -487 172 -436Q154 -384 154 -304Q154 -191 191 -131Q228 -71 294 -71Z",[49,-621,540,14]],"L:one":["M169 -264V-509L48 -456Q34 -463 24 -475Q14 -487 14 -506Q14 -543 59 -560L192 -615H216Q241 -615 256 -600Q272 -585 272 -559V0Q265 3 252 6Q239 8 224 8Q196 8 182 -3Q169 -14 169 -40Z",[14,-615,272,8]],"L:two":["M58 -539Q58 -561 81 -580Q104 -599 143 -610Q182 -621 231 -621Q298 -621 346 -598Q394 -576 420 -536Q445 -497 445 -444Q445 -389 414 -337Q384 -285 314 -222L159 -83H442Q446 -77 450 -66Q453 -56 453 -42Q453 -21 443 -10Q433 0 416 0H64Q51 -9 44 -23Q37 -37 37 -54Q37 -74 46 -90Q54 -105 67 -116L236 -276Q296 -330 318 -366Q340 -403 340 -441Q340 -483 310 -510Q280 -536 222 -536Q179 -536 145 -522Q111 -507 89 -491Q76 -498 67 -510Q58 -522 58 -539Z",[37,-621,453,0]],"L:three":["M221 -622Q321 -622 380 -579Q439 -536 439 -453Q439 -415 424 -388Q408 -360 386 -343Q365 -326 345 -320Q373 -311 398 -292Q423 -273 440 -243Q456 -213 456 -170Q456 -110 426 -70Q397 -30 344 -9Q292 12 224 12Q165 12 122 0Q78 -12 54 -31Q30 -50 30 -73Q30 -90 39 -102Q48 -115 62 -123Q86 -105 122 -89Q159 -73 218 -73Q280 -73 317 -99Q354 -125 354 -175Q354 -221 320 -248Q287 -275 221 -275H135Q131 -281 128 -292Q124 -303 124 -316Q124 -330 128 -341Q131 -352 135 -359H216Q281 -359 309 -383Q337 -407 337 -447Q337 -491 304 -514Q271 -537 213 -537Q167 -537 132 -524Q97 -510 74 -494Q62 -501 53 -514Q44 -526 44 -542Q44 -564 68 -582Q91 -600 131 -611Q171 -622 221 -622Z",[30,-622,456,12]],"L:four":["M37 -241 313 -607Q324 -610 339 -612Q354 -614 366 -614Q384 -614 400 -609Q416 -604 426 -592Q437 -579 437 -554V-225H532Q535 -219 539 -208Q543 -197 543 -184Q543 -163 532 -152Q522 -141 505 -141H437V1Q431 2 418 5Q405 8 392 8Q365 8 351 -2Q337 -11 337 -36V-141H61Q48 -148 38 -164Q28 -179 28 -199Q28 -211 30 -222Q33 -232 37 -241ZM340 -225 341 -509H339L142 -225Z",[28,-614,543,8]],"L:five":["M214 -608H453Q457 -602 460 -591Q464 -580 464 -568Q464 -546 454 -534Q444 -523 426 -523H187L172 -364Q190 -372 218 -380Q245 -387 278 -387Q341 -387 388 -364Q435 -340 462 -296Q489 -252 489 -191Q489 -133 462 -87Q436 -41 384 -14Q333 14 256 14Q198 14 154 1Q111 -12 86 -32Q62 -53 62 -75Q62 -94 74 -108Q86 -122 99 -128Q122 -108 160 -89Q198 -70 253 -70Q317 -70 350 -104Q384 -139 384 -190Q384 -243 350 -274Q316 -304 258 -304Q225 -304 199 -294Q173 -284 148 -271Q116 -273 96 -290Q77 -307 77 -337Q77 -342 78 -350Q78 -359 79 -369L94 -550Q97 -577 111 -592Q125 -608 152 -608Z",[62,-608,489,14]],"L:six":["M462 -554Q462 -540 455 -528Q448 -515 437 -508Q414 -520 386 -528Q358 -536 327 -536Q254 -536 206 -486Q157 -436 152 -332Q172 -350 212 -370Q251 -390 306 -390Q395 -390 451 -339Q507 -288 507 -190Q507 -129 480 -83Q454 -37 406 -12Q357 14 288 14Q218 14 164 -18Q110 -50 80 -116Q49 -182 49 -286Q49 -377 71 -441Q93 -505 131 -544Q169 -584 218 -602Q267 -621 320 -621Q360 -621 392 -613Q424 -605 443 -590Q462 -576 462 -554ZM288 -70Q340 -70 372 -102Q404 -135 404 -191Q404 -249 372 -278Q339 -306 289 -306Q243 -306 208 -286Q173 -267 152 -239L154 -238Q154 -161 190 -116Q226 -70 288 -70Z",[49,-621,507,14]],"L:seven":["M61 -608H418Q431 -601 439 -588Q447 -575 447 -558Q447 -547 444 -536Q441 -524 435 -511L195 5Q187 6 180 6H165Q140 6 122 -6Q105 -17 105 -40Q105 -55 111 -70Q117 -84 127 -104L333 -523H34Q31 -529 27 -540Q23 -551 23 -564Q23 -586 34 -597Q44 -608 61 -608Z",[23,-608,447,6]],"L:eight":["M284 14Q215 14 162 -7Q110 -28 81 -68Q52 -107 52 -163Q52 -213 75 -248Q98 -282 134 -304Q149 -312 163 -319Q127 -334 103 -360Q67 -396 67 -454Q67 -506 94 -544Q122 -581 171 -601Q220 -621 284 -621Q385 -621 444 -576Q502 -531 502 -452Q502 -391 462 -356Q435 -331 399 -318Q418 -310 437 -300Q472 -280 494 -246Q516 -213 516 -162Q516 -107 487 -68Q458 -28 406 -7Q354 14 284 14ZM284 -68Q342 -68 378 -94Q414 -119 414 -167Q414 -219 369 -251Q332 -276 274 -284Q222 -274 191 -247Q155 -215 155 -166Q155 -120 190 -94Q224 -68 284 -68ZM296 -351Q341 -363 367 -383Q400 -408 400 -450Q400 -492 369 -516Q338 -539 284 -539Q232 -539 200 -515Q169 -491 169 -451Q169 -417 187 -396Q205 -375 236 -365Q263 -355 296 -351Z",[52,-621,516,14]],"L:nine":["M79 -55Q79 -69 86 -82Q93 -96 104 -102Q125 -91 156 -82Q186 -72 223 -72Q273 -72 314 -92Q354 -112 378 -157Q401 -202 401 -274Q391 -264 371 -251Q351 -238 322 -229Q294 -220 257 -220Q200 -220 152 -240Q104 -260 75 -304Q46 -347 46 -416Q46 -477 74 -524Q102 -570 151 -596Q200 -621 264 -621Q336 -621 390 -588Q443 -556 474 -490Q504 -424 504 -322Q504 -203 470 -129Q435 -55 374 -20Q313 14 231 14Q166 14 122 -4Q79 -22 79 -55ZM275 -302Q318 -302 353 -323Q387 -344 400 -371Q399 -447 365 -492Q329 -537 264 -537Q214 -537 182 -505Q149 -473 149 -418Q149 -358 186 -330Q223 -302 275 -302Z",[46,-621,504,14]]},"word":{"ਨਵੇਂ":{"w":1170,"g":[["Na.gm",0,0,0],["Va.gm",605,0,1],["MatraEeBindi.gm",1178,0,2]],"s":["ਨ","ਵ","ੇਂ"]},"ਸਾਲ":{"w":1540,"g":[["Sa.gm",0,0,0],["MatraAa.gm",591,0,1],["La.gm",838,0,2]],"s":["ਸ","ਾ","ਲ"]},"ਦਾ":{"w":849,"g":[["Da.gm",0,0,0],["MatraAa.gm",599,0,1]],"s":["ਦ","ਾ"]},"ਕਾਰਡ":{"w":1997,"g":[["Ka.gm",0,0,0],["MatraAa.gm",605,0,1],["Ra.gm",855,0,2],["Dda.gm",1417,0,3]],"s":["ਕ","ਾ","ਰ","ਡ"]},"ਨਵਾਂ":{"w":1421,"g":[["Na.gm",0,0,0],["Va.gm",605,0,1],["MatraAa.gm",1171,0,2],["Bindi.gm",1421,0,3]],"s":["ਨ","ਵ","ਾ","ਂ"]},"ਮੁਬਾਰਕ":{"w":2607,"g":[["Ma.gm",0,0,0],["MatraU.gm",615,0,1],["Ba.gm",591,0,2],["MatraAa.gm",1190,0,3],["Ra.gm",1440,0,4],["Ka.gm",2002,0,5]],"s":["ਮ","ੁ","ਬ","ਾ","ਰ","ਕ"]},"ਦੀਆਂ":{"w":1849,"g":[["Da.gm",0,0,0],["MatraIi.gm",599,0,1],["VowelAa.gm",856,0,2],["Bindi.gm",1845,0,3]],"s":["ਦ","ੀ","ਆ","ਂ"]},"ਵਧਾਈਆਂ":{"w":3250,"g":[["Va.gm",0,0,0],["Dha.gm",567,0,1],["MatraAa.gm",1167,0,2],["VowelIi.gm",1417,0,3],["VowelAa.gm",2257,0,4],["Bindi.gm",3246,0,5]],"s":["ਵ","ਧ","ਾ","ਈ","ਆ","ਂ"]},"ਦਾਦਾ":{"w":1701,"g":[["Da.gm",0,0,0],["MatraAa.gm",599,0,1],["Da.gm",852,0,2],["MatraAa.gm",1451,0,3]],"s":["ਦ","ਾ","ਦ","ਾ"]},"ਜੀ":{"w":857,"g":[["Ja.gm",0,0,0],["MatraIi.gm",600,0,1]],"s":["ਜ","ੀ"]},"ਦਾਦੀ":{"w":1708,"g":[["Da.gm",0,0,0],["MatraAa.gm",599,0,1],["Da.gm",852,0,2],["MatraIi.gm",1451,0,3]],"s":["ਦ","ਾ","ਦ","ੀ"]},"ਮੰਮੀ":{"w":1439,"g":[["Ma.gm",0,0,0],["Tippi.gm",590,0,1],["Ma.gm",591,0,2],["MatraIi.gm",1182,0,3]],"s":["ਮ","ੰ","ਮ","ੀ"]},"ਪਾਪਾ":{"w":1706,"g":[["Pa.gm",0,0,0],["MatraAa.gm",603,0,1],["Pa.gm",853,0,2],["MatraAa.gm",1456,0,3]],"s":["ਪ","ਾ","ਪ","ਾ"]},"ਭੈਣ":{"w":1179,"g":[["Bha.gm",0,0,0],["MatraAi.gm",613,0,1],["Nna.gm",605,0,2]],"s":["ਭ","ੈ","ਣ"]},"ਭਰਾ":{"w":1412,"g":[["Bha.gm",0,0,0],["Ra.gm",600,0,1],["MatraAa.gm",1162,0,2]],"s":["ਭ","ਰ","ਾ"]},"੦":{"w":635,"g":[["zero.gm",0,0,0]],"s":["੦"]},"੧":{"w":506,"g":[["one.gm",0,0,0]],"s":["੧"]},"੨":{"w":523,"g":[["two.gm",0,0,0]],"s":["੨"]},"੩":{"w":555,"g":[["three.gm",0,0,0]],"s":["੩"]},"੪":{"w":615,"g":[["four.gm",0,0,0]],"s":["੪"]},"੫":{"w":610,"g":[["five.gm",0,0,0]],"s":["੫"]},"੬":{"w":551,"g":[["six.gm",0,0,0]],"s":["੬"]},"੭":{"w":554,"g":[["seven.gm",0,0,0]],"s":["੭"]},"੮":{"w":598,"g":[["eight.gm",0,0,0]],"s":["੮"]},"੯":{"w":611,"g":[["nine.gm",0,0,0]],"s":["੯"]},"0":{"w":589,"g":[["L:zero",0,0,0]],"s":["0"]},"1":{"w":366,"g":[["L:one",0,0,0]],"s":["1"]},"2":{"w":512,"g":[["L:two",0,0,0]],"s":["2"]},"3":{"w":509,"g":[["L:three",0,0,0]],"s":["3"]},"4":{"w":562,"g":[["L:four",0,0,0]],"s":["4"]},"5":{"w":534,"g":[["L:five",0,0,0]],"s":["5"]},"6":{"w":552,"g":[["L:six",0,0,0]],"s":["6"]},"7":{"w":464,"g":[["L:seven",0,0,0]],"s":["7"]},"8":{"w":567,"g":[["L:eight",0,0,0]],"s":["8"]},"9":{"w":554,"g":[["L:nine",0,0,0]],"s":["9"]}}};
+/* END WRITING ACTIVITY JS */
+
 /* =====================================================================
    8. DECK ENGINE
    ===================================================================== */
@@ -1639,6 +1989,7 @@ function buildSlides(){
     {id:'find',      tint:'#1C9C60', dot:'#4BE08A', fn:sFind},
     {id:'build',     tint:'#2D68D8', dot:'#4DA6FF', fn:sBuild},
     {id:'say',       tint:'#EC6AAE', dot:'#FF7AC8', fn:sSay},
+    {id:'make',      tint:'#1C9C60', dot:'#4BE08A', fn:sMake},
     {id:'end',       tint:'#FF9416', dot:'#FFC83D', fn:sEnd}
   ];
   const dots = document.getElementById('dots');
@@ -1672,6 +2023,12 @@ function go(i){
   render(i, dir);
 }
 
+// Next/back from arrows, keys, clicker and swipes: a slide (the writing activity) may use it to move inside itself first.
+function step(d){
+  if (curCtx){ const h = d > 0 ? curCtx.onNext : curCtx.onPrev; if (h && h()) return; }
+  go(cur + d);
+}
+
 /* ---- fit stage to window ---- */
 const stage = document.getElementById('stage');
 function fit(){
@@ -1699,17 +2056,17 @@ function toggleFull(){
 if (!document.fullscreenEnabled) document.getElementById('btn-full').hidden = true;
 btnSound.addEventListener('click', toggleMute);
 document.getElementById('btn-full').addEventListener('click', toggleFull);
-document.getElementById('prev').addEventListener('click', () => go(cur - 1));
-document.getElementById('next').addEventListener('click', () => go(cur + 1));
+document.getElementById('prev').addEventListener('click', () => step(-1));
+document.getElementById('next').addEventListener('click', () => step(1));
 document.addEventListener('fullscreenchange', fit);
 addEventListener('resize', fit);
 document.addEventListener('keydown', e => {
   if (!panel.hidden){ if (e.key === 'Escape' || ((e.key === 't' || e.key === 'T') && e.target.tagName !== 'INPUT')) closePanel(); return; }
   const onBtn = e.target && e.target.tagName === 'BUTTON';
   switch (e.key){
-    case 'ArrowRight': case 'PageDown': go(cur + 1); e.preventDefault(); break;
-    case ' ': if (!onBtn){ go(cur + 1); e.preventDefault(); } break;
-    case 'ArrowLeft': case 'PageUp': case 'Backspace': go(cur - 1); e.preventDefault(); break;
+    case 'ArrowRight': case 'PageDown': step(1); e.preventDefault(); break;
+    case ' ': if (!onBtn){ step(1); e.preventDefault(); } break;
+    case 'ArrowLeft': case 'PageUp': case 'Backspace': step(-1); e.preventDefault(); break;
     case 'Home': go(0); break;
     case 'End': go(SLIDES.length - 1); break;
     case 'f': case 'F': toggleFull(); break;
@@ -1722,7 +2079,7 @@ let sx = null, sy0 = null;
 stage.addEventListener('touchstart', e => { if (e.touches.length === 1){ sx = e.touches[0].clientX; sy0 = e.touches[0].clientY; } }, {passive:true});
 stage.addEventListener('touchend', e => {
   if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy0; sx = null;
-  if (Math.abs(dx) > 120 && Math.abs(dx) > Math.abs(dy) * 2) go(cur + (dx < 0 ? 1 : -1));
+  if (Math.abs(dx) > 120 && Math.abs(dx) > Math.abs(dy) * 2) step(dx < 0 ? 1 : -1);
 }, {passive:true});
 
 /* =====================================================================

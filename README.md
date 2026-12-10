@@ -15,12 +15,26 @@ lessons/
   chaar-sahibzade.html
   new-year.html
   thumbnails/               ← the pictures shown in the library
+tools/writing/              ← the shared end-of-lesson activity, and the script that builds it into each lesson
 ```
 
 ## Adding a new lesson
 1. Put the lesson file in `lessons/`, with a home button linking to `../index.html` like the existing lesson has.
 2. Add a 16:9 picture for it in `lessons/thumbnails/` (a screenshot of its title slide works well).
-3. Open `index.html` in a text editor and copy the block in the `LESSONS` list near the bottom, then change the title, year, date, picture and description. Lessons are grouped into a row per year (Year R, Year 1, …). The newest lesson is featured at the top, and lessons from the last 30 days get a NEW badge.
+3. To give it the end-of-lesson activity, copy the `ACTIVITY` block and `sMake` slide from another lesson, add the two `WRITING ACTIVITY` marker pairs, and run `tools/writing/build.py`.
+4. Open `index.html` in a text editor and copy the block in the `LESSONS` list near the bottom, then change the title, year, date, picture and description. Lessons are grouped into a row per year (Year R, Year 1, …). The newest lesson is featured at the top, and lessons from the last 30 days get a NEW badge.
+
+## The activity at the end of every lesson
+Every lesson ends with an **ਆਓ ਬਣਾਈਏ! (Activity time)** slide, just before ਸ਼ਾਬਾਸ਼. It uses only what is already in the classroom: paper, pencils, colouring pencils, scissors and glue.
+
+- **Left side:** what you need (tap a picture to hear its Punjabi name: ਕਾਗ਼ਜ਼, ਪੈਨਸਿਲ, ਰੰਗ, ਕੈਂਚੀ, ਗੂੰਦ) and the steps, numbered ੧ ੨ ੩ ੪ (ਕੱਟੋ, ਰੰਗ ਭਰੋ, ਲਿਖੋ …). Tap a step to hear it. The teacher tip at the bottom is in English.
+- **Right side:** the words for the children to copy, each on handwriting lines like a handwriting book. The red frame, blue headline and base lines and the dotted middle line show exactly where each letter sits.
+- **Tap a word** to see how to write it. The word appears faintly on big handwriting lines, then writes itself one letter or vowel sign at a time, in order. The newest part is shown in orange and its name is said (ਰਾਰਾ, ਸੱਸਾ, ਹੋੜਾ, ਈੜੀ ਬਿਹਾਰੀ …). The numbered boxes underneath show each part on its own, in the order to write it. Tap a box to jump to that part.
+- While a word is open, the clicker, the big arrows and the → ← keys move one letter at a time. At the end of the word, the next press goes back to all the words, and the press after that goes to ਸ਼ਾਬਾਸ਼. Each word finished wins a star.
+
+Leave the activity slide on the board while the children work, so they can copy the words.
+
+The letters are drawn from the lessons' own font (Baloo Paaji 2), so they look the same with or without internet. If you change a word in a lesson's `ACTIVITY` list in Notepad, the new word still appears on the lines, written in the computer's font, but it is not written letter by letter. To get that back, someone with Python runs the build script in `tools/writing/build.py` (instructions at the top of that file). The same script copies the shared activity code from `tools/writing/` into every lesson.
 
 ## ਹਫ਼ਤੇ ਦੇ ਦਿਨ (Days of the Week) · Year R
 
@@ -39,7 +53,7 @@ No internet is needed. If the computer is online, it uses a rounder, friendlier 
 - On a touch screen or interactive whiteboard you can tap everything and swipe left or right.
 - The dots at the bottom jump straight to any slide.
 
-### What is in the lesson (16 slides)
+### What is in the lesson (17 slides)
 | # | Slide | What the children do |
 |---|-------|----------------------|
 | 1 | ਹਫ਼ਤੇ ਦੇ ਦਿਨ | The seven day cards circle a big ੭ ਦਿਨ. Tap a card to hear its day. Press ਚੱਲੋ! to start. |
@@ -51,7 +65,8 @@ No internet is needed. If the computer is online, it uses a rounder, friendlier 
 | 13 | ਕਿਹੜਾ ਦਿਨ ਗੁਆਚ ਗਿਆ? (game) | One day is missing from the week. Pick it from three. |
 | 14 | ਹਫ਼ਤਾ ਬਣਾਓ! (game) | Tap the days in the right order to build the week. A hint glows after two wrong taps. |
 | 15 | ਅੱਜ ਕਿਹੜਾ ਦਿਨ ਹੈ? | Spin the wheel. **Today** lands on today's real day. **Spin** lands anywhere so the class can guess before you press **Tell me**. |
-| 16 | ਸ਼ਾਬਾਸ਼! | Celebration, with the number of stars the class won. |
+| 16 | ਦਿਨਾਂ ਦੀ ਲੜੀ (activity) | Make a paper chain of the week: cut 7 strips, colour each in its day's colour, write ੧ to ੭ (and the day name, for confident writers) and glue them into a chain in order. The board shows ੧ ਐਤਵਾਰ … in the order and spelling chosen in the settings. |
+| 17 | ਸ਼ਾਬਾਸ਼! | Celebration, with the number of stars the class won. |
 
 Right answers send a gold star flying up to the class star counter at the top.
 
@@ -86,7 +101,7 @@ It works just like Days of the Week: the same arrows, clicker, keys, full screen
 ### The pink “ਤੁਸੀਂ ਬੋਲੋ / Your turn” button
 It says the word, then the button turns red with a microphone and counts three dots while the class says it back. The first time for each word on a slide, the class wins a star. In the teacher settings you can switch on the **parrot echo**: the computer records the class during those three seconds and plays them straight back in a squeaky parrot voice. Nothing is saved. The parrot needs the browser to be allowed to use the microphone.
 
-### What is in the lesson (14 slides)
+### What is in the lesson (15 slides)
 | # | Slide | What the children do |
 |---|-------|----------------------|
 | 1 | ਮੇਰਾ ਘਰ | Title. Tap the house to hear ਮੇਰਾ ਘਰ, tap Moti the puppy to hear him bark. |
@@ -98,7 +113,8 @@ It says the word, then the button turns red with a microphone and counts three d
 | 11 | ਮੇਰਾ ਆਂਢ-ਗੁਆਂਢ | A street with ਮੇਰਾ ਘਰ in the middle. Tap a place and Moti walks there; its word, letter and sentence appear. A tick marks each place visited. |
 | 12 | ਸੁਣੋ ਤੇ ਲੱਭੋ! (game) | Hear a place and tap it. **Hide word** makes it a listening-only challenge. 5 rounds. |
 | 13 | ਜਾਦੂ ਦਾ ਡੱਬਾ (game) | Open the magic box: a room, thing or place pops out. The class says what it is (**Your turn**), then **Tell me** shows and says the answer. **Another** closes the box again. |
-| 14 | ਸ਼ਾਬਾਸ਼! | Celebration, with the number of stars the class won. |
+| 14 | ਮੇਰਾ ਘਰ ਬਣਾਓ! (activity) | Draw your house and its rooms, or a map of your street, colour it in and copy the Punjabi words into the right places. Two sets of words: **ਮੇਰਾ ਘਰ** (ਘਰ, ਬੈਠਕ, ਰਸੋਈ, ਬਗੀਚਾ, ਦਰਵਾਜ਼ਾ, ਖਿੜਕੀ, ਮੇਜ਼, ਮੰਜਾ) and **ਮੇਰਾ ਆਂਢ-ਗੁਆਂਢ** (ਘਰ, ਸਕੂਲ, ਦੁਕਾਨ, ਪਾਰਕ, ਗੁਰਦੁਆਰਾ, ਹਸਪਤਾਲ, ਡਾਕਖ਼ਾਨਾ). Then tell a friend: ਇਹ ਰਸੋਈ ਹੈ। |
+| 15 | ਸ਼ਾਬਾਸ਼! | Celebration, with the number of stars the class won. |
 
 ### Teacher settings (gear button, or press **T**)
 - **Bathroom:** choose ਗੁਸਲਖ਼ਾਨਾ or ਬਾਥਰੂਮ.
@@ -118,7 +134,7 @@ A Sikh history lesson about the four sons of Guru Gobind Singh Ji: who they were
 
 Each person is a friendly cartoon portrait drawn inside the lesson file (no picture files needed). The elder two brothers wear armour, the younger two wear blue dastaars with a white plume, Guru Gobind Singh Ji has his kalgi, and the Matas wear chunnis. The four brothers also carry their number, ੧ for the eldest to ੪ for the youngest. Their names are always given in full with **ਬਾਬਾ** in front, e.g. ਬਾਬਾ ਅਜੀਤ ਸਿੰਘ ਜੀ.
 
-### What is in the lesson (19 slides)
+### What is in the lesson (20 slides)
 | # | Slide | What the children do |
 |---|-------|----------------------|
 | 1 | ਚਾਰ ਸਾਹਿਬਜ਼ਾਦੇ | The four brothers circle a big ੪ ਚਾਰ. Tap one to hear his name. |
@@ -136,7 +152,8 @@ Each person is a friendly cartoon portrait drawn inside the lesson file (no pict
 | 16 | ਅਸੀਂ ਕੀ ਸਿੱਖਦੇ ਹਾਂ? | Flip four cards: ਬਹਾਦਰ (brave), ਸੱਚ (truth), ਦਇਆ (kindness), ਮਾਣ (pride). |
 | 17 | ਇਹ ਕੌਣ ਹੈ? (game) | Six questions such as “Who is the youngest?” or “Who is their Dadi ji?”. Tap the right person. |
 | 18 | ਵੱਡੇ ਤੋਂ ਛੋਟੇ ਤੱਕ (game) | Line the brothers up from the oldest to the youngest. A hint glows after two wrong taps. |
-| 19 | ਸ਼ਾਬਾਸ਼! | Celebration, with the number of stars the class won. |
+| 19 | ਚਾਰ ਸਾਹਿਬਜ਼ਾਦੇ (activity) | Fold the paper into 4 boxes, draw one Sahibzada in each from the eldest to the youngest, write his number ੧ ੨ ੩ ੪ and ਸਿੰਘ underneath, and colour them in. A second set of words for early finishers: ਬਹਾਦਰ, ਸੱਚ, ਦਇਆ, ਮਾਣ. |
+| 20 | ਸ਼ਾਬਾਸ਼! | Celebration, with the number of stars the class won. |
 
 ### Notes for the teacher
 - The story says the Sahibzade **became shaheed** (gave their lives standing up for what is right) but does not describe how. Add or leave out detail as suits your class.
@@ -151,7 +168,7 @@ File: `lessons/new-year.html`
 
 It works the same way as Days of the Week: the same arrows, keys, clicker, full-screen button, class stars, voice recording and phone support.
 
-### What is in the lesson (13 slides)
+### What is in the lesson (14 slides)
 | # | Slide | What the children do |
 |---|-------|----------------------|
 | 1 | ਨਵਾਂ ਸਾਲ ਮੁਬਾਰਕ! | The old year's calendar card turns over into the new year, with fireworks. Tap it to turn it back and forth. |
@@ -166,7 +183,8 @@ It works the same way as Days of the Week: the same arrows, keys, clicker, full-
 | 10 | ਲੱਭੋ! (game) | Hear a word and tap the right picture. 5 rounds. |
 | 11 | ਨਵਾਂ ਸਾਲ ਬਣਾਓ! (game) | Pop the number balloons in the right order to build the new year (੨ ੦ ੨ ੭). |
 | 12 | ਕੀ ਕਹੀਏ? (game) | What do we say? At midnight, when a friend says Happy New Year, at Ardas, to the old year and to the new year. Pick the right speech bubble. |
-| 13 | ਸ਼ਾਬਾਸ਼! | Celebration with the family, fireworks and the class stars. |
+| 13 | ਨਵੇਂ ਸਾਲ ਦਾ ਕਾਰਡ (activity) | Fold the paper into a card, draw fireworks and the new year on the front, write the greeting and who it is for inside, and give it to the family. The greeting and the year follow the teacher settings. |
+| 14 | ਸ਼ਾਬਾਸ਼! | Celebration with the family, fireworks and the class stars. |
 
 ### Teacher settings (gear button, or press **T**)
 - **The new year:** type it in or use − and +. It starts at **2027** (so the lesson shows 2026 → 2027). The old year is always one before. Every slide, game and the countdown use it.
